@@ -277,3 +277,14 @@ dialog.device::backdrop { background: rgba(0, 0, 0, 0.6); }
   .nav { order: 3; width: 100%; margin-left: 0; gap: 12px; overflow-x: auto; flex-wrap: nowrap; }
   .tools { margin-left: auto; }
 }
+
+/* ---------- Rumore · bagliore arancione che segue il cursore ---------- */
+[data-dir='rumore'] .fx-light {
+  display: block;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+}
+[data-dir='rumore'][data-mode='dark'] .fx-light {
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+}
+@media (hover: none) { .fx-light { display: none !important; } }
+[data-framed] .fx-light { display: none !important; }
