@@ -1,0 +1,7 @@
+kind: furniture
+placeholder: true
+title: { it: Spazi in cemento e vetrocemento, en: Concrete and glass-block spaces }
+typology: [spaces]
+material: [concrete, glass-block]
+japan: true
+note: { it: "Idea da sviluppare: pareti e divisori che filtrano la luce.", en: "Idea to develop: walls and partitions that filter light." }

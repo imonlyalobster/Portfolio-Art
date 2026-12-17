@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { DISCIPLINES } from '../../data/disciplines';
+import { SITE } from '../../data/site';
+import { getWorks, langPaths } from '../../lib/content';
+import { tr, ui, href, type Locale } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const works = await getWorks();
+const featured = works.filter((w) => w.data.featured).slice(0, 6);
+const count = (id: string) => works.filter((w) => w.data.discipline === id).length;
+---
+<Base lang={lang}>
+  <section class="hero wrap">
+    <p class="label">{lang === 'it' ? 'Portfolio · 2021 — oggi' : 'Portfolio · 2021 — present'}</p>
+    <h1>Mattia<br />Piraccini</h1>
+    <p class="lead">{tr(SITE.tagline, lang)}</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{ui('works', lang)}</h2><span class="meta">{works.length} {ui('results', lang)}</span></div>
+    <ol class="disc-list">
+      {DISCIPLINES.map((d) => (
+        <li>
+          <a href={href(lang, `works/${d.id}`)}>
+            <span class="head">{tr(d.label, lang)}</span>
+            <span class="meta">{count(d.id) || '—'}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head"><h2>{ui('selected', lang)}</h2></div>
+      <div class="grid">{featured.map((w) => <WorkCard work={w} lang={lang} showDiscipline />)}</div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{ui('research', lang)}</h2><a class="meta" href={href(lang, 'research')}>→</a></div>
+    <div class="work-layout">
+      <p class="prose" style="font-size:1.1rem;margin:0">
+        {lang === 'it'
+          ? 'Dove sta andando il lavoro: materiali e fabbricazione, luce e suono, spazio e abitare, recupero. In particolare arredo e interni in metallo e cemento, con lo sguardo rivolto al Giappone.'
+          : 'Where the work is heading: materials and fabrication, light and sound, space and dwelling, reuse. In particular furniture and interiors in metal and concrete, with an eye on Japan.'}
+      </p>
+      <div>
+        <p class="label">{ui('openCall', lang)}</p>
+        <ul style="margin:8px 0 0;padding-left:18px">{SITE.openCall.map((c) => <li>{tr(c, lang)}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Base>

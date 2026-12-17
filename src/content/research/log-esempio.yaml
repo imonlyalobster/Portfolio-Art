@@ -1,0 +1,5 @@
+kind: log
+placeholder: true
+date: 2026-12-17
+title: { it: "Avvio della galleria", en: "Gallery kick-off" }
+note: { it: "Prima voce del log: qui andranno test, prototipi e appunti datati.", en: "First log entry: dated tests, prototypes and notes will go here." }

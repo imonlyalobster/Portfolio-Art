@@ -1,0 +1,27 @@
+---
+import Media from './Media.astro';
+import { tr, ui, href, type Locale } from '../i18n';
+import { getDiscipline } from '../data/disciplines';
+interface Props { work: any; lang: Locale; showDiscipline?: boolean }
+const { work, lang, showDiscipline } = Astro.props;
+const d = work.data;
+const disc = getDiscipline(d.discipline);
+const sub = disc?.subsections.find((s) => s.id === d.subsection);
+---
+<a class="card" href={href(lang, `work/${work.id}`)}>
+  <Media item={d.embargo ? undefined : d.cover} lang={lang} label={d.embargo ? '—' : `${disc?.label.en ?? ''} / ${d.year}`} ratio="4 / 3" />
+  <div class="body">
+    <div class="meta">
+      {d.year}
+      {showDiscipline && disc && <> · {tr(disc.label, lang)}</>}
+      {sub && <> · {tr(sub.label, lang)}</>}
+    </div>
+    <h3>{tr(d.title, lang)}</h3>
+    <p>{tr(d.summary, lang)}</p>
+    <div style="margin-top:8px">
+      {d.context === 'rumore-b' && <span class="tag">rumore b</span>}
+      {d.status !== 'completed' && <span class="tag accent">{ui(d.status, lang)}</span>}
+      {d.placeholder && <span class="tag dashed placeholder-badge">{ui('placeholder', lang)}</span>}
+    </div>
+  </div>
+</a>

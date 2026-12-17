@@ -1,0 +1,110 @@
+---
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, ui, type Locale } from '../i18n';
+
+interface Props { lang: Locale; title?: string; description?: string; section?: string }
+const { lang, title, description, section } = Astro.props;
+const pageTitle = title ? `${title} — ${SITE.name}` : SITE.name;
+const desc = description ?? SITE.tagline[lang as 'it' | 'en'] ?? SITE.tagline.en;
+
+// percorso della stessa pagina nelle altre lingue
+const rest = Astro.url.pathname.slice(BASE.length).replace(/^[a-z]{2}\//, '');
+const nav = [
+  { key: 'works', path: 'works' },
+  { key: 'research', path: 'research' },
+  { key: 'archive', path: 'archive' },
+  { key: 'about', path: 'about' },
+  { key: 'recognitions', path: 'recognitions' },
+  { key: 'contact', path: 'contact' },
+] as const;
+---
+<!doctype html>
+<html lang={lang} data-dir={SITE.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    {ACTIVE_LOCALES.map((l) => <link rel="alternate" hreflang={l} href={`${BASE}${l}/${rest}`} />)}
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    {SITE.SHOW_THEME_SWITCHER && (
+      <script is:inline>
+        try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('mp-theme'); if (t) document.documentElement.dataset.dir = t; } catch (e) {}
+      </script>
+    )}
+  </head>
+  <body>
+    <div class="fx-grain" aria-hidden="true"></div>
+    <div class="fx-light" aria-hidden="true"></div>
+    <div class="fx-coords" aria-hidden="true">X 0000 · Y 0000</div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href(lang)}>{SITE.name}</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={href(lang, n.path)} aria-current={section === n.key ? 'page' : undefined}>{ui(n.key, lang)}</a>
+          ))}
+        </nav>
+        <div class="langs">
+          {ACTIVE_LOCALES.map((l) => (
+            <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span class="meta">© {new Date().getFullYear()} {SITE.name} · {ui('allRights', lang)}</span>
+        <span class="meta"><a href={href(lang, 'contact')}>{ui('contact', lang)}</a> · <a href={asset(SITE.portfolioPdf)}>{ui('portfolioPdf', lang)}</a></span>
+      </div>
+    </footer>
+
+    {SITE.SHOW_THEME_SWITCHER && (
+      <div class="theme-switch" role="group" aria-label="Direzione visiva">
+        <span class="label">Direzione</span>
+        <button type="button" data-t="rumore">A · Rumore</button>
+        <button type="button" data-t="lux">B · Lux</button>
+        <button type="button" data-t="cantiere">C · Cantiere</button>
+      </div>
+    )}
+
+    <script>
+      const root = document.documentElement;
+      const sw = document.querySelector('.theme-switch');
+      const sync = () => sw?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === root.dataset.dir)));
+      sw?.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('button');
+        if (!b?.dataset.t) return;
+        root.dataset.dir = b.dataset.t;
+        try { localStorage.setItem('mp-theme', b.dataset.t); } catch {}
+        sync();
+      });
+      sync();
+
+      // Dettagli: luce che segue il cursore (lux) e coordinate da disegno tecnico (cantiere)
+      const coords = document.querySelector('.fx-coords');
+      let raf = 0;
+      window.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          root.style.setProperty('--mx', e.clientX + 'px');
+          root.style.setProperty('--my', e.clientY + 'px');
+          if (coords) coords.textContent = `X ${String(Math.round(e.pageX)).padStart(4, '0')} · Y ${String(Math.round(e.pageY)).padStart(4, '0')}`;
+        });
+      }, { passive: true });
+    </script>
+  </body>
+</html>

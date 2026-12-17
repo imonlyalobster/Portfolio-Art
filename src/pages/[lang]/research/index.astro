@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../data/site';
+import { TYPOLOGIES, MATERIALS, TYPOLOGY_LABELS, MATERIAL_LABELS } from '../../../data/furniture';
+import { langPaths } from '../../../lib/content';
+import { tr, ui, href, type Locale } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const items = await getCollection('research');
+const log = items.filter((i) => i.data.kind === 'log').sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+const projects = items.filter((i) => i.data.kind === 'project');
+const furniture = items.filter((i) => i.data.kind === 'furniture');
+---
+<Base lang={lang} title={ui('research', lang)} section="research">
+  <section class="hero wrap">
+    <p class="label">{lang === 'it' ? 'Statement di ricerca' : 'Research statement'} · <span class="placeholder-badge">TODO</span></p>
+    <h1>{ui('research', lang)}</h1>
+    <div class="prose lead" style="font-size:1.1rem">
+      {lang === 'it' ? (
+        <p>[Bozza da scrivere insieme] Quattro direzioni: materiali e fabbricazione · luce e suono · spazio e abitare · sostenibilità e recupero. Il filo che le lega è ancora da formulare a parole: lo ricaviamo dalle opere.</p>
+      ) : (
+        <p>[Draft to be written together] Four directions: materials and fabrication · light and sound · space and dwelling · sustainability and reuse.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{ui('furniture', lang)}</h2><a class="meta" href={href(lang, 'research/furniture')}>{furniture.length} → </a></div>
+    <p class="prose">{lang === 'it'
+      ? 'Arredo e interni come prossimo campo di lavoro, letto su due assi: la tipologia dell’oggetto e il materiale. Focus su metallo e cemento, in vista di un periodo in Giappone.'
+      : 'Furniture and interiors as the next field of work, read on two axes: the object’s typology and its material. Focus on metal and concrete, ahead of a period in Japan.'}</p>
+    <div class="chips">
+      {TYPOLOGIES.map((t) => <a class="tag" href={href(lang, `research/furniture`) + `?t=${t}`}>{tr(TYPOLOGY_LABELS[t], lang)}</a>)}
+    </div>
+    <div class="chips" style="margin-top:-8px">
+      {MATERIALS.map((m) => <a class="tag dashed" href={href(lang, `research/furniture`) + `?m=${m}`}>{tr(MATERIAL_LABELS[m], lang)}</a>)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{ui('projects', lang)}</h2></div>
+    {projects.length ? (
+      <div class="grid">{projects.map((p) => (
+        <div class="card"><div class="body"><span class="tag accent">{p.data.status}</span><h3>{tr(p.data.title, lang)}</h3><p>{tr(p.data.note, lang)}</p></div></div>
+      ))}</div>
+    ) : <p class="meta">{ui('emptySection', lang)}</p>}
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{ui('log', lang)}</h2></div>
+    {log.length ? log.map((e) => (
+      <div style="display:grid;grid-template-columns:8em 1fr;gap:16px;padding:12px 0;border-bottom:var(--rule)">
+        <span class="meta">{e.data.date}</span>
+        <div><h3>{tr(e.data.title, lang)}</h3><p style="margin:6px 0 0">{tr(e.data.note, lang)}</p></div>
+      </div>
+    )) : <p class="meta">{ui('emptySection', lang)}</p>}
+  </section>
+
+  <section class="wrap section">
+    <div class="notice accent">
+      <p class="label" style="margin-top:0">{ui('openCall', lang)}</p>
+      <ul style="margin:8px 0 12px;padding-left:18px">{SITE.openCall.map((c) => <li>{tr(c, lang)}</li>)}</ul>
+      <a href={href(lang, 'contact')}>{ui('contact', lang)} →</a>
+    </div>
+  </section>
+</Base>

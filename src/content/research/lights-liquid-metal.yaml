@@ -1,0 +1,7 @@
+kind: furniture
+placeholder: true
+title: { it: Lampade in metallo colato, en: Cast-metal lamps }
+typology: [lights]
+material: [liquid-metal]
+japan: true
+note: { it: "Idea da sviluppare: la fusione come forma della luce.", en: "Idea to develop: casting as the shape of light." }

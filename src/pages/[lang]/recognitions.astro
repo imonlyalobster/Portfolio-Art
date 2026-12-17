@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../lib/content';
+import { tr, ui, href, asset, type Locale } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const items = (await getCollection('recognitions')).sort((a, b) => String(b.data.year).localeCompare(String(a.data.year)));
+const KIND = {
+  exhibition: { it: 'Esposizioni', en: 'Exhibitions' },
+  participation: { it: 'Partecipazioni', en: 'Participations' },
+  award: { it: 'Premi e selezioni', en: 'Awards & selections' },
+  certificate: { it: 'Attestati e certificazioni', en: 'Certificates' },
+} as const;
+---
+<Base lang={lang} title={ui('recognitions', lang)} section="recognitions">
+  <section class="hero wrap" style="padding-bottom:24px"><h1>{ui('recognitions', lang)}</h1></section>
+  {(Object.keys(KIND) as (keyof typeof KIND)[]).map((k) => {
+    const list = items.filter((i) => i.data.kind === k);
+    return (
+      <section class="wrap section">
+        <div class="section-head"><h2>{tr(KIND[k], lang)}</h2></div>
+        {list.length ? list.map((i) => (
+          <div style="display:grid;grid-template-columns:6em 1fr auto;gap:16px;padding:10px 0;border-bottom:var(--rule)">
+            <span class="meta">{i.data.year}</span>
+            <span>{tr(i.data.title, lang)}{i.data.issuer && <span class="meta"> — {i.data.issuer}</span>}{i.data.placeholder && <span class="meta placeholder-badge"> · {ui('placeholder', lang)}</span>}</span>
+            <span>{i.data.file && <a class="meta" href={asset(i.data.file)}>PDF ↓</a>} {i.data.url && <a class="meta" href={i.data.url}>↗</a>}</span>
+          </div>
+        )) : <p class="meta">{ui('emptySection', lang)}</p>}
+      </section>
+    );
+  })}
+  <p class="wrap section"><a href={href(lang, 'contact')}>{ui('contact', lang)} →</a></p>
+</Base>

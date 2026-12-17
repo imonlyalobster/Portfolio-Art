@@ -1,0 +1,20 @@
+---
+// La radice reindirizza alla lingua del browser (italiano, altrimenti inglese).
+import { BASE, DEFAULT_LOCALE } from '../i18n';
+const to = `${BASE}${DEFAULT_LOCALE}/`;
+const en = `${BASE}en/`;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mattia Piraccini</title>
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={to} />
+    <script is:inline define:vars={{ to, en }}>
+      const pref = (navigator.language || 'it').slice(0, 2);
+      location.replace(pref === 'it' ? to : en);
+    </script>
+  </head>
+  <body><a href={to}>Mattia Piraccini</a></body>
+</html>

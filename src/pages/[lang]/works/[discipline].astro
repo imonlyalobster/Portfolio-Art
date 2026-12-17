@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import WorkCard from '../../../components/WorkCard.astro';
+import { DISCIPLINES } from '../../../data/disciplines';
+import { getWorks } from '../../../lib/content';
+import { ACTIVE_LOCALES, tr, ui, href, type Locale } from '../../../i18n';
+
+export function getStaticPaths() {
+  return ACTIVE_LOCALES.flatMap((lang) => DISCIPLINES.map((d) => ({ params: { lang, discipline: d.id }, props: { lang, d } })));
+}
+const { lang, d } = Astro.props as { lang: Locale; d: (typeof DISCIPLINES)[number] };
+const works = (await getWorks()).filter((w) => w.data.discipline === d.id);
+const idx = DISCIPLINES.findIndex((x) => x.id === d.id);
+const prev = DISCIPLINES[idx - 1];
+const next = DISCIPLINES[idx + 1];
+---
+<Base lang={lang} title={tr(d.label, lang)} section="works">
+  <section class="hero wrap" style="padding-bottom:24px">
+    <p class="label"><a href={href(lang, 'works')}>{ui('works', lang)}</a> / {String(idx + 1).padStart(2, '0')}</p>
+    <h1>{tr(d.label, lang)}</h1>
+    <p class="lead">{tr(d.intro, lang)}</p>
+  </section>
+
+  <section class="wrap" data-filter>
+    {d.subsections.length > 0 && (
+      <div class="chips" role="group">
+        <button type="button" data-sub="" aria-pressed="true">{ui('all', lang)}</button>
+        {d.subsections.map((s) => <button type="button" data-sub={s.id} aria-pressed="false">{tr(s.label, lang)}</button>)}
+      </div>
+    )}
+    {works.length ? (
+      <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''}><WorkCard work={w} lang={lang} /></div>)}</div>
+    ) : (
+      <p class="meta">{ui('emptySection', lang)}</p>
+    )}
+  </section>
+
+  <nav class="wrap section" style="display:flex;justify-content:space-between" aria-label="Disciplines">
+    {prev ? <a class="meta" href={href(lang, `works/${prev.id}`)}>← {tr(prev.label, lang)}</a> : <span></span>}
+    {next ? <a class="meta" href={href(lang, `works/${next.id}`)}>{tr(next.label, lang)} →</a> : <span></span>}
+  </nav>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
+      const btns = root.querySelectorAll<HTMLButtonElement>('.chips button');
+      btns.forEach((b) => b.addEventListener('click', () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        root.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
+          it.hidden = !!b.dataset.sub && it.dataset.sub !== b.dataset.sub;
+        });
+      }));
+    });
+  </script>
+</Base>

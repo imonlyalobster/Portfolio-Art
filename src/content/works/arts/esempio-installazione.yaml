@@ -1,0 +1,23 @@
+title: { it: "Installazione (esempio)", en: "Installation (sample)" }
+year: 2024
+discipline: arts
+subsection: installations
+context: rumore-b
+placeholder: true
+featured: true
+summary:
+  it: Scheda di esempio. Qui andrà un'installazione di rumore b, con luce e suono nello spazio.
+  en: Sample entry. A rumore b installation with light and sound in space will go here.
+concept:
+  it: |
+    Testo lungo di concept, 1–3 paragrafi.
+
+    Si scrive qui, separando i paragrafi con una riga vuota.
+medium: { it: Installazione site-specific, luce e suono, en: Site-specific installation, light and sound }
+materials: [TouchDesigner, DMX, legno, bambù]
+dimensions: dimensioni variabili
+place: Luogo, Città
+event: { it: Nome dell'evento o festival, en: Event or festival name }
+credits:
+  - name: rumore b
+    role: { it: "concept, sviluppo tecnico, suono e luce, allestimento", en: "concept, technical development, sound and light, set-up" }

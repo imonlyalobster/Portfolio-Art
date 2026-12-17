@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getDiscipline } from '../../data/disciplines';
+import { getWorks, langPaths } from '../../lib/content';
+import { tr, ui, href, type Locale } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const works = await getWorks({ archive: true });
+---
+<Base lang={lang} title={ui('archive', lang)} section="archive">
+  <section class="hero wrap" style="padding-bottom:24px">
+    <h1>{ui('archive', lang)}</h1>
+    <p class="lead">{lang === 'it' ? 'Lavori minori, studi e materiali di percorso, fuori dalla selezione principale.' : 'Minor works, studies and material from along the way, outside the main selection.'}</p>
+  </section>
+  <section class="wrap">
+    {works.length ? works.map((w) => (
+      <a href={href(lang, `work/${w.id}`)} style="display:grid;grid-template-columns:6em 1fr 14em;gap:16px;padding:12px 0;border-bottom:var(--rule);text-decoration:none">
+        <span class="meta">{w.data.year}</span><span>{tr(w.data.title, lang)}</span><span class="meta">{tr(getDiscipline(w.data.discipline)!.label, lang)}</span>
+      </a>
+    )) : <p class="meta">{ui('emptySection', lang)}</p>}
+  </section>
+</Base>

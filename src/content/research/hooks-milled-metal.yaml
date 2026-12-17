@@ -1,0 +1,7 @@
+kind: furniture
+placeholder: true
+title: { it: Ganci in lamiera piegata, en: Folded sheet-metal hooks }
+typology: [hooks]
+material: [milled-metal]
+japan: true
+note: { it: "Idea da sviluppare: ganci da lamiere e profili, piegatura e taglio.", en: "Idea to develop: hooks from sheets and strips, folding and cutting." }

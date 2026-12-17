@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Media from '../../../components/Media.astro';
+import { getDiscipline } from '../../../data/disciplines';
+import { ACTIVE_LOCALES, tr, ui, href, isFallback, type Locale } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return ACTIVE_LOCALES.flatMap((lang) => works.map((w) => ({ params: { lang, slug: w.id }, props: { lang, work: w } })));
+}
+const { lang, work } = Astro.props as { lang: Locale; work: any };
+const d = work.data;
+const disc = getDiscipline(d.discipline)!;
+const sub = disc.subsections.find((s) => s.id === d.subsection);
+const paras = (s: string) => s.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const specs = [
+  [ui('year', lang), d.year],
+  [ui('medium', lang), tr(d.medium, lang)],
+  [ui('materials', lang), d.materials.join(', ')],
+  [ui('dimensions', lang), d.dimensions],
+  [ui('place', lang), d.place],
+  [ui('event', lang), tr(d.event, lang)],
+  [ui('context', lang), ui(d.context, lang)],
+  [ui('status', lang), ui(d.status, lang)],
+].filter(([, v]) => v);
+---
+<Base lang={lang} title={tr(d.title, lang)} description={tr(d.summary, lang)} section="works">
+  <article class="wrap">
+    <header class="work-head">
+      <p class="label">
+        <a href={href(lang, `works/${disc.id}`)}>{tr(disc.label, lang)}</a>{sub && <> / {tr(sub.label, lang)}</>}
+        {d.placeholder && <span class="placeholder-badge"> · {ui('placeholder', lang)}</span>}
+      </p>
+      <h1 style="font-size:clamp(2.2rem,6vw,5.5rem)">{tr(d.title, lang)}</h1>
+      <p class="lead prose" style="font-size:1.1rem;margin:0">{tr(d.summary, lang)}</p>
+    </header>
+
+    {!d.embargo && <Media item={d.cover} lang={lang} label="cover" ratio="16 / 9" />}
+
+    <div class="work-layout section">
+      <div>
+        {d.embargo && <div class="notice accent">{tr(d.embargo, lang)}</div>}
+        {d.concept && (
+          <section class="prose">
+            <p class="label">{ui('concept', lang)}</p>
+            {isFallback(d.concept, lang) && <p class="meta">{ui('fallbackNote', lang)}</p>}
+            {paras(tr(d.concept, lang)).map((p) => <p>{p}</p>)}
+          </section>
+        )}
+        {!d.embargo && d.gallery.length > 0 && <div class="gallery">{d.gallery.map((m: any) => <Media item={m} lang={lang} />)}</div>}
+        {!d.embargo && d.process.length > 0 && (
+          <section class="section">
+            <p class="label">{ui('process', lang)}</p>
+            <div class="grid">{d.process.map((m: any) => <Media item={m} lang={lang} ratio="4 / 3" />)}</div>
+          </section>
+        )}
+      </div>
+
+      <aside>
+        <dl class="specs">
+          {specs.map(([k, v]) => <div><dt class="meta">{k}</dt><dd>{v}</dd></div>)}
+          {d.credits.length > 0 && (
+            <div><dt class="meta">{ui('credits', lang)}</dt><dd>{d.credits.map((c: any) => <div>{c.url ? <a href={c.url}>{c.name}</a> : c.name}{c.role && <span class="meta"> — {tr(c.role, lang)}</span>}</div>)}</dd></div>
+          )}
+          {d.code && (
+            <div><dt class="meta">{ui('code', lang)}</dt><dd>
+              {d.code.tools.length > 0 && <div>{d.code.tools.map((t: string) => <span class="tag">{t}</span>)}</div>}
+              {d.code.repo && <div><a href={d.code.repo}>{ui('sourceCode', lang)} ↗</a></div>}
+              {d.code.demo && <div><a href={d.code.demo}>{ui('liveDemo', lang)} ↗</a></div>}
+            </dd></div>
+          )}
+          {d.links.map((l: any) => <div><dt class="meta">→</dt><dd><a href={l.url}>{tr(l.label, lang)} ↗</a></dd></div>)}
+        </dl>
+      </aside>
+    </div>
+
+    <p class="section"><a class="meta" href={href(lang, `works/${disc.id}`)}>{ui('back', lang)}</a></p>
+  </article>
+</Base>

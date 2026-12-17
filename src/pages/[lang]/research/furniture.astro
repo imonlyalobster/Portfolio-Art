@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { TYPOLOGIES, MATERIALS, TYPOLOGY_LABELS, MATERIAL_LABELS, JAPAN_FOCUS } from '../../../data/furniture';
+import { langPaths } from '../../../lib/content';
+import { tr, ui, href, type Locale } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const items = (await getCollection('research')).filter((i) => i.data.kind === 'furniture');
+const cell = (t: string, m: string) => items.filter((i) => i.data.typology.includes(t as any) && i.data.material.includes(m as any)).length;
+---
+<Base lang={lang} title={ui('furniture', lang)} section="research">
+  <section class="hero wrap" style="padding-bottom:24px">
+    <p class="label"><a href={href(lang, 'research')}>{ui('research', lang)}</a> /</p>
+    <h1>Furniture &amp;<br />Interior</h1>
+    <p class="lead">{lang === 'it'
+      ? 'Idee, riferimenti e prototipi incrociati per tipologia e materiale. Clicca una cella della matrice o usa i filtri.'
+      : 'Ideas, references and prototypes crossed by typology and material. Click a matrix cell or use the filters.'}</p>
+  </section>
+
+  <section class="wrap" data-furn>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>{ui('typology', lang)} ↓ / {ui('material', lang)} →</th>{MATERIALS.map((m) => <th>{tr(MATERIAL_LABELS[m], lang)}</th>)}</tr></thead>
+        <tbody>
+          {TYPOLOGIES.map((t) => (
+            <tr>
+              <th>{tr(TYPOLOGY_LABELS[t], lang)}</th>
+              {MATERIALS.map((m) => {
+                const n = cell(t, m);
+                return <td class:list={[{ has: n > 0, jp: (JAPAN_FOCUS as readonly string[]).includes(m) }]}><button type="button" data-cell={`${t}|${m}`}>{n || '·'}</button></td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="meta" style="margin-top:8px">▍ {ui('japanFocus', lang)}: metal + concrete</p>
+
+    <p class="label" style="margin-top:28px">{ui('typology', lang)}</p>
+    <div class="chips" data-axis="t">
+      <button type="button" data-v="" aria-pressed="true">{ui('all', lang)}</button>
+      {TYPOLOGIES.map((t) => <button type="button" data-v={t} aria-pressed="false">{tr(TYPOLOGY_LABELS[t], lang)}</button>)}
+    </div>
+    <p class="label">{ui('material', lang)}</p>
+    <div class="chips" data-axis="m">
+      <button type="button" data-v="" aria-pressed="true">{ui('all', lang)}</button>
+      {MATERIALS.map((m) => <button type="button" data-v={m} aria-pressed="false">{tr(MATERIAL_LABELS[m], lang)}</button>)}
+    </div>
+    <div class="chips" data-axis="j">
+      <button type="button" data-v="" aria-pressed="true">{ui('all', lang)}</button>
+      <button type="button" data-v="1" aria-pressed="false">{ui('japanFocus', lang)}</button>
+    </div>
+    <p class="meta"><span data-count>{items.length}</span> {ui('results', lang)}</p>
+
+    <div class="grid" style="margin-top:12px">
+      {items.map((i) => (
+        <div class="card" data-item data-t={i.data.typology.join(' ')} data-m={i.data.material.join(' ')} data-j={i.data.japan ? '1' : ''}>
+          <div class="ph" style="aspect-ratio:4/3"><span>{i.data.status}</span></div>
+          <div class="body">
+            <div>
+              {i.data.typology.map((t) => <span class="tag">{tr(TYPOLOGY_LABELS[t], lang)}</span>)}
+              {i.data.material.map((m) => <span class="tag dashed">{tr(MATERIAL_LABELS[m], lang)}</span>)}
+              {i.data.japan && <span class="tag accent">JP</span>}
+            </div>
+            <h3>{tr(i.data.title, lang)}</h3>
+            <p>{tr(i.data.note, lang)}</p>
+            {i.data.sources.length > 0 && <p class="meta" style="margin-top:6px">{ui('sources', lang)}: {i.data.sources.map((s, k) => <>{k > 0 && ', '}<a href={s.url}>{s.label}</a></>)}</p>}
+            {i.data.placeholder && <span class="tag dashed placeholder-badge" style="margin-top:6px">{ui('placeholder', lang)}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-furn]')!;
+    const state: Record<string, string> = { t: '', m: '', j: '' };
+    const params = new URLSearchParams(location.search);
+    if (params.get('t')) state.t = params.get('t')!;
+    if (params.get('m')) state.m = params.get('m')!;
+    function render() {
+      let n = 0;
+      root.querySelectorAll<HTMLElement>('[data-item]').forEach((el) => {
+        const ok = (!state.t || el.dataset.t!.split(' ').includes(state.t)) && (!state.m || el.dataset.m!.split(' ').includes(state.m)) && (!state.j || el.dataset.j === '1');
+        el.hidden = !ok; if (ok) n++;
+      });
+      root.querySelector('[data-count]')!.textContent = String(n);
+      root.querySelectorAll<HTMLElement>('[data-axis]').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === state[g.dataset.axis!]))));
+    }
+    root.querySelectorAll<HTMLElement>('[data-axis]').forEach((g) => g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+      state[g.dataset.axis!] = b.dataset.v ?? ''; render();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-cell]').forEach((b) => b.addEventListener('click', () => {
+      const [t, m] = b.dataset.cell!.split('|'); state.t = t; state.m = m; render();
+    }));
+    render();
+  </script>
+</Base>

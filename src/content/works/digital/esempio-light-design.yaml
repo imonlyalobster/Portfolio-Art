@@ -1,0 +1,14 @@
+title: { it: "Light design (esempio)", en: "Light design (sample)" }
+year: 2025
+discipline: digital
+subsection: coding-light
+placeholder: true
+featured: true
+summary:
+  it: Scheda di esempio per un lavoro di luce reattiva al suono.
+  en: Sample entry for a sound-reactive light work.
+medium: { it: Light design generativo, en: Generative light design }
+materials: [TouchDesigner, Processing]
+code:
+  tools: [TouchDesigner, Processing]
+  repo: https://github.com/imonlyalobster

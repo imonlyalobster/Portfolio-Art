@@ -1,0 +1,38 @@
+title:
+  it: Circular Design 3MT
+  en: Circular Design 3MT
+year: 2026–2027
+discipline: contests
+status: in-competition
+featured: true
+order: 1
+summary:
+  it: Concorso di SuperForma (1ª edizione) per un oggetto stampato in 3D in grande formato con pellet di PLA riciclato su WASP Delta 3MT.
+  en: SuperForma competition (1st edition) for a large-format 3D-printed object made from recycled PLA pellets on a WASP Delta 3MT.
+concept:
+  it: |
+    SuperForma è uno studio fondato nel 2018 e specializzato nella stampa 3D di grande formato da pellet. Il concorso chiede di progettare un oggetto pensato fin dall'inizio per la stampa additiva di grande formato.
+
+    Il brief impone vincoli rigidi: volume massimo Ø 100 × h 100 cm; nessun supporto e nessuna finitura dopo la stampa; solo PLA riciclato, senza cariche né additivi. Lo strato di stampa resta visibile e diventa la texture dell'oggetto.
+
+    Criteri di valutazione: fattibilità in stampa additiva di grande formato 40%, ottimizzazione del PLA riciclato 25%, impatto formale e commerciale 20%, funzionalità e tenuta strutturale 15%.
+
+    Calendario: consegna 17 gennaio 2027 · selezione anonima della giuria entro il 14 febbraio · per i selezionati, revisione tecnica con SuperForma e stampa del prototipo tra febbraio e marzo 2027.
+  en: |
+    SuperForma is a studio founded in 2018, specialised in large-format pellet 3D printing. The competition asks for an object designed from the outset for large-format additive manufacturing.
+
+    The brief sets strict constraints: maximum volume Ø 100 × h 100 cm; no supports and no post-print finishing; recycled PLA only, with no fillers or additives. The visible print layer becomes the object's texture.
+
+    Evaluation criteria: large-format additive feasibility 40%, optimisation of recycled PLA 25%, formal and commercial impact 20%, function and structural integrity 15%.
+
+    Timeline: submission 17 January 2027 · anonymous jury selection by 14 February · for selected entries, technical review with SuperForma and prototype printing between February and March 2027.
+medium:
+  it: Stampa 3D a pellet (LFAM)
+  en: Pellet 3D printing (LFAM)
+materials: [rPLA (recycled PLA), WASP Delta 3MT, Rhino]
+embargo:
+  it: Il progetto sarà pubblicato al termine della selezione anonima (febbraio 2027).
+  en: The project will be published once the anonymous selection is over (February 2027).
+links:
+  - label: { it: SuperForma, en: SuperForma }
+    url: https://superforma.xyz/

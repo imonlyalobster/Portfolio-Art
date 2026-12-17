@@ -1,0 +1,6 @@
+kind: furniture
+placeholder: true
+title: { it: Arredi da mattoni, en: Brick furniture }
+typology: [cheapest]
+material: [stones]
+note: { it: "Soluzioni economiche: mattoni, blocchi e pietre come moduli.", en: "Cheap solutions: bricks, blocks and stones as modules." }
