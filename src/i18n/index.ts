@@ -79,6 +79,17 @@ const UI = {
   results: { it: 'risultati', en: 'results', es: 'resultados', pt: 'resultados' },
   sources: { it: 'Riferimenti', en: 'References', es: 'Referencias', pt: 'Referências' },
   selected: { it: 'Selezione', en: 'Selected works', es: 'Selección', pt: 'Seleção' },
+  geotag: { it: 'Luogo (geotag)', en: 'Place (geotag)', es: 'Lugar', pt: 'Local' },
+  period: { it: 'Periodo', en: 'Period', es: 'Periodo', pt: 'Período' },
+  printPick: { it: 'Selezione per la stampa', en: 'Selected for print', es: 'Selección para imprimir', pt: 'Seleção para impressão' },
+  mockups: { it: 'Installazione della stampa', en: 'Print installation', es: 'Instalación de la impresión', pt: 'Instalação da impressão' },
+  originalPost: { it: 'Post originale', en: 'Original post', es: 'Post original', pt: 'Post original' },
+  'mk-glass': { it: 'Dietro vetro', en: 'Behind glass' },
+  'mk-plexi': { it: 'Dietro plexiglass', en: 'Behind plexiglass' },
+  'mk-dibond': { it: 'Su dibond', en: 'On dibond' },
+  'mk-canvas': { it: 'Su tela', en: 'On canvas' },
+  'mk-unframed': { it: 'Senza cornice', en: 'Unframed' },
+  'mk-other': { it: 'Altro', en: 'Other' },
   allRights: { it: 'Opere © tutti i diritti riservati · Codice sotto licenza MIT', en: 'Works © all rights reserved · Code under MIT licence' },
 } as const;
 

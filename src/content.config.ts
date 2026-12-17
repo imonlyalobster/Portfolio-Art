@@ -54,6 +54,20 @@ const works = defineCollection({
     code: z.object({ repo: z.string().optional(), demo: z.string().optional(), tools: z.array(z.string()).default([]) }).optional(),
     links: z.array(z.object({ label: t, url: z.string() })).default([]),
     embargo: t.optional(),                           // nota mostrata al posto dei contenuti (es. concorsi anonimi)
+
+    // --- Fotografia: ogni carosello Instagram = un viaggio / una ricerca ---
+    trip: z.object({
+      place: z.string(),                             // dal geotag del post, es. "Lisbona, Portogallo"
+      coords: z.tuple([z.number(), z.number()]).optional(), // [lat, lng] se disponibili
+      period: z.string().optional(),                 // es. "agosto 2024"
+      source: z.string().optional(),                 // link al post originale
+    }).optional(),
+    printPick: media.optional(),                     // la foto scelta del progetto, da stampare
+    mockups: z.array(z.object({                      // 2–3 alternative di installazione della stampa (fase successiva)
+      variant: z.enum(['glass', 'plexi', 'dibond', 'canvas', 'unframed', 'other']),
+      label: t.optional(),
+      media: media.optional(),
+    })).default([]),
   }),
 });
 

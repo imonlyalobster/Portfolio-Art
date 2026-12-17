@@ -76,12 +76,12 @@ export const DISCIPLINES = [
     id: 'photography',
     label: { it: 'Photography', en: 'Photography' },
     intro: {
-      it: 'Un archivio fotografico e una selezione limitata di stampe, ciascuna pensata con la sua cornice.',
-      en: 'A photographic archive and a limited selection of prints, each designed with its own frame.',
+      it: 'Viaggi e ricerche: ogni serie nasce da un luogo. Da ognuna una sola fotografia diventa stampa, pensata con il suo supporto.',
+      en: 'Journeys and research: each series starts from a place. From each, a single photograph becomes a print, designed with its own mount.',
     },
     subsections: [
+      { id: 'journeys', label: { it: 'Viaggi e ricerche', en: 'Journeys & research' } },
       { id: 'prints', label: { it: 'Prints', en: 'Prints' } },
-      { id: 'archive', label: { it: 'Archive', en: 'Archive' } },
     ],
   },
 ] as const satisfies readonly Discipline[];

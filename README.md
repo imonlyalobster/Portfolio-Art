@@ -75,6 +75,27 @@ code: { tools: [Processing], repo: "https://github.com/…", demo: "https://…"
 Le schede con `placeholder: true` sono esempi da sostituire o cancellare.
 Il campo `embargo` nasconde immagini e processo e mostra una nota (usato per il concorso Circular 3MT fino alla selezione anonima).
 
+## Fotografia: viaggi e stampe
+
+Ogni carosello Instagram di imonlyalobster.archivio è un viaggio o una ricerca: una scheda in
+`works/photography/` con `subsection: journeys`, il luogo dal geotag in `trip.place`, la galleria
+del carosello in `gallery`. Da ogni serie una sola foto va in `printPick`; in `mockups` si
+mettono 2–3 alternative di installazione della stampa (vetro, plexiglass, dibond, tela…).
+
+```yaml
+trip: { place: "Lisbona, Portogallo", period: "agosto 2024", source: "https://www.instagram.com/p/…" }
+printPick: { src: /media/lisbona/stampa.jpg }
+mockups:
+  - { variant: glass, media: { src: /media/lisbona/mock-vetro.jpg } }
+  - { variant: plexi }
+```
+
+## Tema chiaro/scuro e vista per dispositivo
+
+Due pulsanti nell'intestazione: ◐ alterna chiaro e scuro (ricordato nel browser; all'inizio segue
+il sistema), ▯ apre la pagina corrente in un riquadro Mobile / Tablet / Desktop.
+Per nascondere la vista dispositivo: `SHOW_DEVICE_PREVIEW: false` in `src/data/site.ts`.
+
 ## Direzioni visive
 
 Tre proposte, attivabili dal selettore in basso a sinistra (solo in anteprima):
@@ -83,7 +104,7 @@ Tre proposte, attivabili dal selettore in basso a sinistra (solo in anteprima):
 - **B · Lux**: buio, serif editoriale (Instrument Serif), ambra, luce che segue il cursore.
 - **C · Cantiere**: cemento, condensato (Archivo), blu tecnico, coordinate da disegno tecnico.
 
-Scelta la direzione: in `src/data/site.ts` imposta `theme` e `SHOW_THEME_SWITCHER: false`.
+Direzione scelta: **A · Rumore** (`theme: 'rumore'` in `src/data/site.ts`). Le altre restano nel CSS come riferimento.
 
 ## Sviluppo e pubblicazione
 

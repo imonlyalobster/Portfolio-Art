@@ -36,11 +36,16 @@ const nav = [
     <meta name="description" content={desc} />
     {ACTIVE_LOCALES.map((l) => <link rel="alternate" hreflang={l} href={`${BASE}${l}/${rest}`} />)}
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
-    {SITE.SHOW_THEME_SWITCHER && (
-      <script is:inline>
-        try { const t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('mp-theme'); if (t) document.documentElement.dataset.dir = t; } catch (e) {}
-      </script>
-    )}
+    <script is:inline define:vars={{ switcher: SITE.SHOW_THEME_SWITCHER }}>
+      // prima del disegno: direzione (solo anteprima), chiaro/scuro, modalità "dentro la vista dispositivo"
+      try {
+        const d = document.documentElement, q = new URLSearchParams(location.search);
+        const t = switcher && (q.get('theme') || localStorage.getItem('mp-theme')); if (t) d.dataset.dir = t;
+        const m = localStorage.getItem('mp-mode') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        d.dataset.mode = m;
+        if (q.get('frame') === '1') d.dataset.framed = '';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div class="fx-grain" aria-hidden="true"></div>
@@ -55,6 +60,10 @@ const nav = [
             <a href={href(lang, n.path)} aria-current={section === n.key ? 'page' : undefined}>{ui(n.key, lang)}</a>
           ))}
         </nav>
+        <div class="tools">
+          <button type="button" class="tool" data-mode-toggle aria-label={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'} title={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'}>◐</button>
+          {SITE.SHOW_DEVICE_PREVIEW && <button type="button" class="tool" data-device-open aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'} title={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>▯</button>}
+        </div>
         <div class="langs">
           {ACTIVE_LOCALES.map((l) => (
             <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>
@@ -71,6 +80,20 @@ const nav = [
         <span class="meta"><a href={href(lang, 'contact')}>{ui('contact', lang)}</a> · <a href={asset(SITE.portfolioPdf)}>{ui('portfolioPdf', lang)}</a></span>
       </div>
     </footer>
+
+    {SITE.SHOW_DEVICE_PREVIEW && (
+      <dialog class="device" aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>
+        <div class="device-bar">
+          <div class="chips" role="group" style="margin:0">
+            <button type="button" data-w="390" data-h="844" aria-pressed="true">Mobile · 390</button>
+            <button type="button" data-w="820" data-h="1180" aria-pressed="false">Tablet · 820</button>
+            <button type="button" data-w="1440" data-h="900" aria-pressed="false">Desktop · 1440</button>
+          </div>
+          <button type="button" class="tool" data-device-close aria-label="Chiudi">✕</button>
+        </div>
+        <div class="device-stage"><iframe title="device preview" loading="lazy"></iframe></div>
+      </dialog>
+    )}
 
     {SITE.SHOW_THEME_SWITCHER && (
       <div class="theme-switch" role="group" aria-label="Direzione visiva">
@@ -93,6 +116,38 @@ const nav = [
         sync();
       });
       sync();
+
+      // Tema chiaro/scuro
+      root.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {
+        const m = root.dataset.mode === 'dark' ? 'light' : 'dark';
+        root.dataset.mode = m;
+        try { localStorage.setItem('mp-mode', m); } catch {}
+        const f = document.querySelector<HTMLIFrameElement>('.device iframe');
+        if (f?.contentDocument) f.contentDocument.documentElement.dataset.mode = m;
+      });
+
+      // Vista per dispositivo: la pagina corrente in un riquadro largo come il dispositivo scelto
+      const dlg = document.querySelector<HTMLDialogElement>('dialog.device');
+      if (dlg) {
+        const frame = dlg.querySelector('iframe')!;
+        const stage = dlg.querySelector<HTMLElement>('.device-stage')!;
+        const size = (b: HTMLButtonElement) => {
+          dlg.querySelectorAll<HTMLButtonElement>('[data-w]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          const w = +b.dataset.w!, h = +b.dataset.h!;
+          const scale = Math.min(1, (stage.clientWidth - 32) / w, (stage.clientHeight - 32) / h);
+          frame.style.width = w + 'px'; frame.style.height = h + 'px';
+          frame.style.transform = `scale(${scale})`;
+        };
+        document.querySelector('[data-device-open]')?.addEventListener('click', () => {
+          const u = new URL(location.href); u.searchParams.set('frame', '1');
+          frame.src = u.toString();
+          dlg.showModal();
+          size(dlg.querySelector<HTMLButtonElement>('[data-w][aria-pressed="true"]')!);
+        });
+        dlg.querySelectorAll<HTMLButtonElement>('[data-w]').forEach((b) => b.addEventListener('click', () => size(b)));
+        dlg.querySelector('[data-device-close]')!.addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      }
 
       // Dettagli: luce che segue il cursore (lux) e coordinate da disegno tecnico (cantiere)
       const coords = document.querySelector('.fx-coords');

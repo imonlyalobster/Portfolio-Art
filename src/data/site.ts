@@ -1,17 +1,17 @@
 /** Dati generali del sito. */
 export const SITE = {
   name: 'Mattia Piraccini',
-  // Direzione visiva: 'rumore' | 'lux' | 'cantiere'. Una volta scelta, imposta SHOW_THEME_SWITCHER = false.
+  // Direzione visiva scelta: Rumore. (Le altre restano nel CSS come riferimento.)
   theme: 'rumore' as 'rumore' | 'lux' | 'cantiere',
-  SHOW_THEME_SWITCHER: true,
+  SHOW_THEME_SWITCHER: false,
+  SHOW_DEVICE_PREVIEW: true, // pulsante "vista per dispositivo" nell'intestazione
 
   tagline: {
     it: 'Artista multidisciplinare. Spazio, luce, suono, materia.',
     en: 'Multidisciplinary artist. Space, light, sound, matter.',
   },
 
-  // TODO: conferma quali contatti pubblicare
-  email: 'TODO@email.com',
+  email: 'piraccinimattia97@gmail.com',
   socials: [
     { label: 'Instagram · imoal_meta', url: 'https://www.instagram.com/imoal_meta/' },
     { label: 'Instagram · imonlyalobster.archivio', url: 'https://www.instagram.com/imonlyalobster.archivio/' },

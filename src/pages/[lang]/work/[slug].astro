@@ -20,6 +20,8 @@ const specs = [
   [ui('materials', lang), d.materials.join(', ')],
   [ui('dimensions', lang), d.dimensions],
   [ui('place', lang), d.place],
+  [ui('geotag', lang), d.trip?.place],
+  [ui('period', lang), d.trip?.period],
   [ui('event', lang), tr(d.event, lang)],
   [ui('context', lang), ui(d.context, lang)],
   [ui('status', lang), ui(d.status, lang)],
@@ -49,6 +51,23 @@ const specs = [
           </section>
         )}
         {!d.embargo && d.gallery.length > 0 && <div class="gallery">{d.gallery.map((m: any) => <Media item={m} lang={lang} />)}</div>}
+        {d.printPick && (
+          <section class="section">
+            <p class="label">{ui('printPick', lang)}</p>
+            <Media item={d.printPick} lang={lang} />
+          </section>
+        )}
+        {d.mockups.length > 0 && (
+          <section class="section">
+            <p class="label">{ui('mockups', lang)}</p>
+            <div class="grid">{d.mockups.map((m: any) => (
+              <figure style="margin:0">
+                <Media item={m.media} lang={lang} label="mockup" ratio="4 / 5" />
+                <figcaption class="meta" style="margin-top:6px">{m.label ? tr(m.label, lang) : ui(`mk-${m.variant}` as any, lang)}</figcaption>
+              </figure>
+            ))}</div>
+          </section>
+        )}
         {!d.embargo && d.process.length > 0 && (
           <section class="section">
             <p class="label">{ui('process', lang)}</p>
@@ -70,6 +89,7 @@ const specs = [
               {d.code.demo && <div><a href={d.code.demo}>{ui('liveDemo', lang)} ↗</a></div>}
             </dd></div>
           )}
+          {d.trip?.source && <div><dt class="meta">→</dt><dd><a href={d.trip.source}>{ui('originalPost', lang)} ↗</a></dd></div>}
           {d.links.map((l: any) => <div><dt class="meta">→</dt><dd><a href={l.url}>{tr(l.label, lang)} ↗</a></dd></div>)}
         </dl>
       </aside>
