@@ -10,5 +10,5 @@ export async function getWorks({ archive = false }: { archive?: boolean } = {}) 
   const all = await getCollection('works');
   return all
     .filter((w) => w.data.archive === archive)
-    .sort((a, b) => a.data.order - b.data.order || yearNum(b.data.year) - yearNum(a.data.year));
+    .sort((a, b) => a.data.order - b.data.order || yearNum(b.data.year) - yearNum(a.data.year) || b.id.localeCompare(a.id));
 }
