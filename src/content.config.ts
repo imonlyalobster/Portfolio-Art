@@ -54,6 +54,7 @@ const works = defineCollection({
     process: z.array(media).default([]),             // bozzetti, schemi, allestimento
     code: z.object({ repo: z.string().optional(), demo: z.string().optional(), tools: z.array(z.string()).default([]) }).optional(),
     links: z.array(z.object({ label: t, url: z.string() })).default([]),
+    palette: z.array(z.string()).default([]),       // colori dell'opera, es. ['#E85A4F', '#2A9D8F']
     embargo: t.optional(),                           // nota mostrata al posto dei contenuti (es. concorsi anonimi)
 
     // --- Fotografia: ogni carosello Instagram = un viaggio / una ricerca ---

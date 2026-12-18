@@ -1,0 +1,30 @@
+# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
+title:
+  it: Senza titolo (25 × 25 cm)
+  en: Untitled (25 × 25 cm)
+year: 2022
+discipline: paintings
+order: 3
+featured: false
+summary:
+  it: Acrilico su tela, 25 × 25 cm. Realizzato a febbraio 2022.
+  en: Acrylic on canvas, 25 × 25 cm. Made in February 2022.
+medium:
+  it: Acrilico su tela
+  en: Acrylic on canvas
+dimensions: 25 × 25 cm
+palette:
+- '#E85A4F'
+- '#2A9D8F'
+- '#264653'
+- '#F1FAEE'
+- '#E76F51'
+cover:
+  src: /media/senza-titolo-25x25-2022/01.jpg
+gallery:
+- src: /media/senza-titolo-25x25-2022/02.jpg
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DJ-A93koRXD/

@@ -79,6 +79,9 @@ const specs = [
       <aside>
         <dl class="specs">
           {specs.map(([k, v]) => <div><dt class="meta">{k}</dt><dd>{v}</dd></div>)}
+          {d.palette.length > 0 && (
+            <div><dt class="meta">Palette</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">{d.palette.map((c: string) => <span title={c} style={`width:22px;height:22px;background:${c};border:var(--rule)`}></span>)}</dd></div>
+          )}
           {d.credits.length > 0 && (
             <div><dt class="meta">{ui('credits', lang)}</dt><dd>{d.credits.map((c: any) => <div>{c.url ? <a href={c.url}>{c.name}</a> : c.name}{c.role && <span class="meta"> — {tr(c.role, lang)}</span>}</div>)}</dd></div>
           )}

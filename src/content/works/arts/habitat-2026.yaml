@@ -1,0 +1,70 @@
+# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
+title:
+  it: Habitat 2026
+  en: Habitat 2026
+year: 2026
+discipline: arts
+subsection: performances
+context: rumore-b
+summary:
+  it: Sound system al tramonto a Habitat, luglio 2026, con un gruppo di artisti e musicisti.
+  en: Sound system at sunset at Habitat, July 2026, with a group of artists and musicians.
+medium:
+  it: Sound system, suono dal vivo
+  en: Sound system, live sound
+place: Habitat
+event:
+  it: Habitat · luglio 2026
+  en: Habitat · July 2026
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: lem3thi
+  url: https://www.instagram.com/lem3thi/
+- name: reptib1
+  url: https://www.instagram.com/reptib1/
+- name: amphibia011
+  url: https://www.instagram.com/amphibia011/
+- name: mir.a_____
+  url: https://www.instagram.com/mir.a_____/
+- name: poni.js
+  url: https://www.instagram.com/poni.js/
+- name: mizunantis
+  url: https://www.instagram.com/mizunantis/
+- name: habitattt.it
+  url: https://www.instagram.com/habitattt.it/
+cover:
+  src: /media/habitat-2026/01-poster.jpg
+gallery:
+- src: /media/habitat-2026/01.mp4
+  poster: /media/habitat-2026/01-poster.jpg
+  kind: video
+- src: /media/habitat-2026/02.mp4
+  poster: /media/habitat-2026/02-poster.jpg
+  kind: video
+- src: /media/habitat-2026/03.mp4
+  poster: /media/habitat-2026/03-poster.jpg
+  kind: video
+- src: /media/habitat-2026/04.mp4
+  poster: /media/habitat-2026/04-poster.jpg
+  kind: video
+- src: /media/habitat-2026/05.mp4
+  poster: /media/habitat-2026/05-poster.jpg
+  kind: video
+- src: /media/habitat-2026/06.mp4
+  poster: /media/habitat-2026/06-poster.jpg
+  kind: video
+- src: /media/habitat-2026/07.mp4
+  poster: /media/habitat-2026/07-poster.jpg
+  kind: video
+- src: /media/habitat-2026/08.mp4
+  poster: /media/habitat-2026/08-poster.jpg
+  kind: video
+- src: /media/habitat-2026/09.mp4
+  poster: /media/habitat-2026/09-poster.jpg
+  kind: video
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DbDfw-XjGGO/

@@ -1,9 +1,0 @@
-title: { it: "Sandbox (esempio)", en: "Sandbox (sample)" }
-year: 2025
-discipline: digital
-subsection: sandbox
-placeholder: true
-summary:
-  it: Esperimento dal link in bio (linkr.bio/mp1997). Da sostituire con i progetti reali.
-  en: Experiment from the link in bio. To be replaced with the real projects.
-code: { tools: [Processing] }

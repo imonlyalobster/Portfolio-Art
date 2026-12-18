@@ -1,0 +1,29 @@
+# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
+title:
+  it: Senza titolo (50 × 70 cm)
+  en: Untitled (50 × 70 cm)
+year: 2023
+discipline: paintings
+order: 2
+featured: false
+summary:
+  it: Acrilico e resina su tela, 50 × 70 cm. Realizzato a novembre 2023.
+  en: Acrylic and resin on canvas, 50 × 70 cm. Made in November 2023.
+medium:
+  it: Acrilico e resina su tela
+  en: Acrylic and resin on canvas
+dimensions: 50 × 70 cm
+palette:
+- '#DE4670'
+- '#070608'
+- '#F4F2F0'
+cover:
+  src: /media/senza-titolo-50x70-2023/01.jpg
+gallery:
+- src: /media/senza-titolo-50x70-2023/02.jpg
+- src: /media/senza-titolo-50x70-2023/03.jpg
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DJKuQXnoRS1/
