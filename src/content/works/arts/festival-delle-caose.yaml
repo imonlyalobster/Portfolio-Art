@@ -1,0 +1,90 @@
+# Fonte: post Instagram di rumore b (co-autori lem3thi, imoal_meta), 8 novembre 2026
+# TODO da confermare con Mattia: titolo dell'intervento, cosa era esattamente, ruoli di ciascuno.
+title:
+  it: Rumore dorato — Festival delle Caose
+  en: Golden Noise — Festival delle Caose
+year: 2026
+discipline: arts
+subsection: performances
+context: rumore-b
+featured: true
+order: 1
+summary:
+  it: Intervento sonoro e visivo di rumore b per la prima edizione del Festival delle Caose, a Cesena. Un cerchio lento di foglie, suono dal vivo e luce calda nel buio.
+  en: A sound and visual piece by rumore b for the first edition of the Festival delle Caose in Cesena. A slow circle of leaves, live sound and warm light in the dark.
+concept:
+  it: |
+    Giovedì 15 ottobre 2026 si è tenuta la prima edizione del Festival delle Caose, curato da Filippo Mazzoni. Il nostro intervento è partito da questo testo.
+
+    Gira al senso dei sogni,
+    contro il tempo, un cerchio lento:
+    il rumore dorato risuoni
+    tra foglie passi pensieri
+
+    Al passo un rumore dorato
+    lascia il volto sulla soglia.
+    Perdersi è la soave strada,
+    e il buio la rende vera
+
+    C'è un bosco, dietro al buio,
+    vi si accede con dolcezza,
+    come in casa di chi dorme:
+    e lo sguardo è una carezza
+
+    Un suono in fondo alla notte
+    ripete se stesso, piano:
+    una culla di foglie nel cerchio
+    del silenzio del rumore
+  en: |
+    On Thursday 15 October 2026 the Festival delle Caose held its first edition, curated by Filippo Mazzoni. Our piece started from this text (English rendering of the Italian original).
+
+    It turns towards the sense of dreams,
+    against time, a slow circle:
+    let the golden noise resound
+    among leaves, footsteps, thoughts
+
+    At each step a golden noise
+    leaves its face upon the threshold.
+    Getting lost is the gentle road,
+    and the dark is what makes it true
+
+    There is a wood behind the dark,
+    you enter it gently,
+    as into the house of one asleep:
+    and the gaze is a caress
+
+    A sound at the far end of the night
+    repeats itself, softly:
+    a cradle of leaves in the circle
+    of the silence of noise
+medium: { it: "Suono dal vivo, luce, immagini in movimento", en: "Live sound, light, moving image" }
+materials: [mixer, sintetizzatore, lampade, foglie]
+place: Cesena
+event: { it: "Festival delle Caose, 1ª edizione · 15 ottobre 2026", en: "Festival delle Caose, 1st edition · 15 October 2026" }
+credits:
+  - name: rumore b
+    url: https://www.instagram.com/rumore_b_/
+  - name: lem3thi
+    url: https://www.instagram.com/lem3thi/
+  - name: Mattia Piraccini
+    url: https://www.instagram.com/imoal_meta/
+  - name: Filippo Mazzoni
+    role: { it: curatela del festival, en: festival curator }
+    url: https://www.instagram.com/strinzculetinbota/
+cover:
+  src: /media/festival-delle-caose/01.jpg
+  alt: { it: "Un cerchio disegnato in bianco su un tappeto di foglie scure", en: "A circle drawn in white over a carpet of dark leaves" }
+gallery:
+  - { src: /media/festival-delle-caose/02.mp4, poster: /media/festival-delle-caose/02-poster.jpg, kind: video, alt: { it: "Video: un segno che si disegna sul nero", en: "Video: a line drawing itself on black" } }
+  - { src: /media/festival-delle-caose/03.jpg, alt: { it: "Foglie illuminate in un ovale sul buio", en: "Leaves lit in an oval against the dark" } }
+  - { src: /media/festival-delle-caose/04.jpg, alt: { it: "Texture di foglie in rosso e arancio", en: "Leaf texture in red and orange" } }
+  - { src: /media/festival-delle-caose/05.jpg, alt: { it: "Lampade sferiche accese nel buio", en: "Glowing spherical lamps in the dark" } }
+  - { src: /media/festival-delle-caose/06.jpg, alt: { it: "Mixer audio con luci accese", en: "Audio mixer with lit controls" } }
+  - { src: /media/festival-delle-caose/07.jpg, alt: { it: "Texture di foglie in azzurro", en: "Leaf texture in pale blue" } }
+  - { src: /media/festival-delle-caose/08.mp4, poster: /media/festival-delle-caose/08-poster.jpg, kind: video, alt: { it: "Video: schermo di un sintetizzatore", en: "Video: a synthesizer display" } }
+  - { src: /media/festival-delle-caose/09.jpg, alt: { it: "Texture di foglie in grigio azzurro", en: "Leaf texture in grey-blue" } }
+  - { src: /media/festival-delle-caose/10.mp4, poster: /media/festival-delle-caose/10-poster.jpg, kind: video, alt: { it: "Video: cono di luce calda nel buio", en: "Video: a cone of warm light in the dark" } }
+  - { src: /media/festival-delle-caose/11.jpg, alt: { it: "Palco in luce rossa con un cavalletto", en: "Stage in red light with an easel" } }
+links:
+  - label: { it: Post originale, en: Original post }
+    url: https://www.instagram.com/p/DffGjqUisvH/

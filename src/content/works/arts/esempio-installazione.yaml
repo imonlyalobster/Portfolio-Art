@@ -4,7 +4,7 @@ discipline: arts
 subsection: installations
 context: rumore-b
 placeholder: true
-featured: true
+featured: false
 summary:
   it: Scheda di esempio. Qui andrà un'installazione di rumore b, con luce e suono nello spazio.
   en: Sample entry. A rumore b installation with light and sound in space will go here.

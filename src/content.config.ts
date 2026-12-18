@@ -20,6 +20,7 @@ const media = z.object({
   alt: t.optional(),
   caption: t.optional(),
   kind: z.enum(['image', 'video', 'embed']).default('image'),
+  poster: z.string().optional(),                 // immagine di anteprima per i video
 });
 
 /**

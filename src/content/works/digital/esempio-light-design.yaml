@@ -3,7 +3,7 @@ year: 2025
 discipline: digital
 subsection: coding-light
 placeholder: true
-featured: true
+featured: false
 summary:
   it: Scheda di esempio per un lavoro di luce reattiva al suono.
   en: Sample entry for a sound-reactive light work.

@@ -288,3 +288,9 @@ dialog.device::backdrop { background: rgba(0, 0, 0, 0.6); }
 }
 @media (hover: none) { .fx-light { display: none !important; } }
 [data-framed] .fx-light { display: none !important; }
+
+/* testi con a capo (poesie, versi) */
+.prose p { white-space: pre-line; }
+/* galleria a due colonne su schermi larghi */
+@media (min-width: 700px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery .ph img { height: auto; }

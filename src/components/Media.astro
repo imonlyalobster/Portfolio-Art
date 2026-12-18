@@ -1,19 +1,34 @@
 ---
 import { tr, asset, type Locale } from '../i18n';
-interface Props { item?: { src: string; alt?: any; caption?: any; kind?: string }; lang: Locale; label?: string; ratio?: string }
+interface Props {
+  item?: { src: string; alt?: any; caption?: any; kind?: string; poster?: string };
+  lang: Locale;
+  label?: string;
+  ratio?: string;
+}
 const { item, lang, label = 'img', ratio } = Astro.props;
-const isVideo = item?.kind === 'embed' || /vimeo|youtube|youtu\.be/.test(item?.src ?? '');
+const src = item?.src ?? '';
+const isEmbed = item?.kind === 'embed' || /vimeo|youtube|youtu\.be/.test(src);
+const isVideo = !isEmbed && (item?.kind === 'video' || /\.(mp4|webm)$/i.test(src));
+const box = ratio ? `aspect-ratio:${ratio}` : '';
 ---
-{item && isVideo ? (
+{item && src && isEmbed ? (
   <figure style="margin:0">
-    <div class="ph" style={`aspect-ratio:${ratio ?? '16 / 9'}`}><iframe src={item.src} title={tr(item.alt, lang)} loading="lazy" allow="fullscreen; picture-in-picture" style="border:0;width:100%;height:100%"></iframe></div>
+    <div class="ph" style={`aspect-ratio:${ratio ?? '16 / 9'}`}><iframe src={src} title={tr(item.alt, lang)} loading="lazy" allow="fullscreen; picture-in-picture" style="border:0;width:100%;height:100%"></iframe></div>
     {item.caption && <figcaption class="meta" style="margin-top:6px">{tr(item.caption, lang)}</figcaption>}
   </figure>
-) : item ? (
+) : item && src && isVideo ? (
   <figure style="margin:0">
-    <div class="ph" style={ratio ? `aspect-ratio:${ratio}` : ''}><img src={asset(item.src)} alt={tr(item.alt, lang)} loading="lazy" /></div>
+    <div class="ph" style={box}>
+      <video src={asset(src)} poster={item.poster ? asset(item.poster) : undefined} controls muted loop playsinline preload="metadata" aria-label={tr(item.alt, lang)} style="width:100%;height:100%;object-fit:cover;display:block"></video>
+    </div>
+    {item.caption && <figcaption class="meta" style="margin-top:6px">{tr(item.caption, lang)}</figcaption>}
+  </figure>
+) : item && src ? (
+  <figure style="margin:0">
+    <div class="ph" style={box}><img src={asset(src)} alt={tr(item.alt, lang)} loading="lazy" /></div>
     {item.caption && <figcaption class="meta" style="margin-top:6px">{tr(item.caption, lang)}</figcaption>}
   </figure>
 ) : (
-  <div class="ph" style={ratio ? `aspect-ratio:${ratio}` : ''} aria-hidden="true"><span>{label}</span></div>
+  <div class="ph" style={box} aria-hidden="true"><span>{label}</span></div>
 )}
