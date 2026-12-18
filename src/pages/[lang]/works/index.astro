@@ -1,30 +1,45 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import WorkCard from '../../../components/WorkCard.astro';
+import Media from '../../../components/Media.astro';
 import { DISCIPLINES } from '../../../data/disciplines';
-import { getWorks, langPaths } from '../../../lib/content';
+import { langPaths } from '../../../lib/content';
 import { tr, ui, href, type Locale } from '../../../i18n';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
-const works = await getWorks();
+const all = await getCollection('works');
+const pick = (id: string) => {
+  const list = all.filter((w) => w.data.discipline === id && !w.data.embargo);
+  const main = list.filter((w) => !w.data.archive).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
+  return (main[0] ?? list[0])?.data.cover;
+};
+const count = (id: string, archive: boolean) => all.filter((w) => w.data.discipline === id && w.data.archive === archive).length;
 ---
 <Base lang={lang} title={ui('works', lang)} section="works">
-  <section class="hero wrap" style="padding-bottom:24px"><h1>{ui('works', lang)}</h1></section>
-  {DISCIPLINES.map((d, i) => {
-    const list = works.filter((w) => w.data.discipline === d.id);
-    return (
-      <section class="wrap section" id={d.id}>
-        <div class="section-head">
-          <h2><span class="meta" style="vertical-align:top;margin-right:10px">{String(i + 1).padStart(2, '0')}</span><a href={href(lang, `works/${d.id}`)} style="text-decoration:none">{tr(d.label, lang)}</a></h2>
-          <span class="meta">{tr(d.intro, lang)}</span>
-        </div>
-        {list.length ? (
-          <div class="grid">{list.slice(0, 4).map((w) => <WorkCard work={w} lang={lang} />)}</div>
-        ) : (
-          <p class="meta">{ui('emptySection', lang)}</p>
-        )}
-      </section>
-    );
-  })}
+  <section class="hero wrap" style="padding-bottom:24px">
+    <h1>{ui('works', lang)}</h1>
+  </section>
+  <section class="wrap">
+    <div class="disc-grid">
+      {DISCIPLINES.map((d, i) => {
+        const n = count(d.id, false), a = count(d.id, true);
+        return (
+          <a class="disc-tile" href={href(lang, `works/${d.id}`)}>
+            <Media item={pick(d.id)} lang={lang} label={tr(d.label, lang)} ratio="3 / 2" />
+            <div class="row">
+              <span class="head">{tr(d.label, lang)}</span>
+              <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <p class="meta" style="margin:4px 0 0">
+              {n > 0 ? `${n} ${lang === 'it' ? (n === 1 ? 'progetto' : 'progetti') : n === 1 ? 'project' : 'projects'}` : ''}
+              {n > 0 && a > 0 ? ' · ' : ''}
+              {a > 0 ? `${a} ${ui('archived', lang).toLowerCase()}` : ''}
+              {n === 0 && a === 0 ? ui('emptySection', lang) : ''}
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
 </Base>

@@ -59,7 +59,7 @@ const works = defineCollection({
 
     // --- Fotografia: ogni carosello Instagram = un viaggio / una ricerca ---
     trip: z.object({
-      place: z.string(),                             // dal geotag del post, es. "Lisbona, Portogallo"
+      place: z.string().optional(),                  // dal geotag del post, es. "Lisbona, Portogallo"
       coords: z.tuple([z.number(), z.number()]).optional(), // [lat, lng] se disponibili
       period: z.string().optional(),                 // es. "agosto 2024"
       source: z.string().optional(),                 // link al post originale

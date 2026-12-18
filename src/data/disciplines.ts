@@ -22,6 +22,7 @@ export const DISCIPLINES = [
     },
     subsections: [
       { id: 'performances', label: { it: 'Performances', en: 'Performances' } },
+      { id: 'street-parade', label: { it: 'Street Parade', en: 'Street Parade' } },
       { id: 'installations', label: { it: 'Installations', en: 'Installations' } },
       { id: 'sculptures-objects', label: { it: 'Sculptures & Objects', en: 'Sculptures & Objects' } },
       { id: 'residencies', label: { it: 'Residencies', en: 'Residencies' } },

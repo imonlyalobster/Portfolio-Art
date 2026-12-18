@@ -1,0 +1,28 @@
+# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
+title:
+  it: Ritratti musicali
+  en: Music portraits
+year: 2021
+discipline: digital
+subsection: sandbox
+archive: true
+summary:
+  it: 'Disegni digitali dedicati a musicisti e band: Damon Albarn, The Strokes, Calibro 35, Polo & Pan e altri.'
+  en: 'Digital drawings dedicated to musicians and bands: Damon Albarn, The Strokes, Calibro 35, Polo & Pan and more.'
+cover:
+  src: /media/ritratti-musicali-2021/01.jpg
+gallery:
+- src: /media/ritratti-musicali-2021/02.jpg
+- src: /media/ritratti-musicali-2021/03.jpg
+- src: /media/ritratti-musicali-2021/04.jpg
+- src: /media/ritratti-musicali-2021/05.jpg
+- src: /media/ritratti-musicali-2021/06.jpg
+- src: /media/ritratti-musicali-2021/07.jpg
+- src: /media/ritratti-musicali-2021/08.jpg
+- src: /media/ritratti-musicali-2021/09.jpg
+- src: /media/ritratti-musicali-2021/10.jpg
+links:
+- label:
+    it: Primo post
+    en: First post
+  url: https://www.instagram.com/p/CXJLNHZI07i/

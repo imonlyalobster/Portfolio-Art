@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import WorkCard from '../../../components/WorkCard.astro';
+import Media from '../../../components/Media.astro';
 import { DISCIPLINES } from '../../../data/disciplines';
 import { getWorks } from '../../../lib/content';
 import { ACTIVE_LOCALES, tr, ui, href, type Locale } from '../../../i18n';
@@ -10,35 +11,40 @@ export function getStaticPaths() {
 }
 const { lang, d } = Astro.props as { lang: Locale; d: (typeof DISCIPLINES)[number] };
 const works = (await getWorks()).filter((w) => w.data.discipline === d.id);
-const idx = DISCIPLINES.findIndex((x) => x.id === d.id);
-const prev = DISCIPLINES[idx - 1];
-const next = DISCIPLINES[idx + 1];
+const archived = (await getWorks({ archive: true })).filter((w) => w.data.discipline === d.id);
+const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.data.subsection === s.id));
 ---
-<Base lang={lang} title={tr(d.label, lang)} section="works">
-  <section class="hero wrap" style="padding-bottom:24px">
-    <p class="label"><a href={href(lang, 'works')}>{ui('works', lang)}</a> / {String(idx + 1).padStart(2, '0')}</p>
+<Base lang={lang} title={tr(d.label, lang)} section="works" discipline={d.id}>
+  <section class="hero wrap" style="padding-bottom:20px">
     <h1>{tr(d.label, lang)}</h1>
     <p class="lead">{tr(d.intro, lang)}</p>
   </section>
 
   <section class="wrap" data-filter>
-    {d.subsections.length > 0 && (
+    {subs.length > 1 && (
       <div class="chips" role="group">
         <button type="button" data-sub="" aria-pressed="true">{ui('all', lang)}</button>
-        {d.subsections.map((s) => <button type="button" data-sub={s.id} aria-pressed="false">{tr(s.label, lang)}</button>)}
+        {subs.map((s) => <button type="button" data-sub={s.id} aria-pressed="false">{tr(s.label, lang)}</button>)}
       </div>
     )}
-    {works.length ? (
+    {works.length > 0 && (
       <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''}><WorkCard work={w} lang={lang} /></div>)}</div>
-    ) : (
-      <p class="meta">{ui('emptySection', lang)}</p>
     )}
+    {archived.length > 0 && (
+      <div class:list={[{ section: works.length > 0 }]}>
+        <div class="section-head"><h2 style="font-size:clamp(1.3rem,3vw,2rem)">{ui('archive', lang)}</h2><span class="meta">{archived.length}</span></div>
+        <div class="mini">
+          {archived.map((w) => (
+            <a href={href(lang, `work/${w.id}`)} data-item data-sub={w.data.subsection ?? ''}>
+              <Media item={w.data.cover} lang={lang} label={String(w.data.year)} ratio="1" />
+              <span class="t">{tr(w.data.title, lang)}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+    {works.length === 0 && archived.length === 0 && <p class="meta">{ui('emptySection', lang)}</p>}
   </section>
-
-  <nav class="wrap section" style="display:flex;justify-content:space-between" aria-label="Disciplines">
-    {prev ? <a class="meta" href={href(lang, `works/${prev.id}`)}>← {tr(prev.label, lang)}</a> : <span></span>}
-    {next ? <a class="meta" href={href(lang, `works/${next.id}`)}>{tr(next.label, lang)} →</a> : <span></span>}
-  </nav>
 
   <script>
     document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {

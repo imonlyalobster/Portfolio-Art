@@ -9,10 +9,11 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { SITE } from '../data/site';
-import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, ui, type Locale } from '../i18n';
+import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, tr, ui, type Locale } from '../i18n';
+import { DISCIPLINES } from '../data/disciplines';
 
-interface Props { lang: Locale; title?: string; description?: string; section?: string }
-const { lang, title, description, section } = Astro.props;
+interface Props { lang: Locale; title?: string; description?: string; section?: string; discipline?: string }
+const { lang, title, description, section, discipline } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE.name}` : SITE.name;
 const desc = description ?? SITE.tagline[lang as 'it' | 'en'] ?? SITE.tagline.en;
 
@@ -61,6 +62,7 @@ const nav = [
           ))}
         </nav>
         <div class="tools">
+          <button type="button" class="tool" data-ambient-toggle aria-pressed="false" aria-label={lang === 'it' ? 'Musica di sottofondo' : 'Background music'} title={lang === 'it' ? 'Musica di sottofondo' : 'Background music'}>♪</button>
           <button type="button" class="tool" data-mode-toggle aria-label={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'} title={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'}>◐</button>
           {SITE.SHOW_DEVICE_PREVIEW && <button type="button" class="tool" data-device-open aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'} title={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>▯</button>}
         </div>
@@ -71,6 +73,15 @@ const nav = [
         </div>
       </div>
     </header>
+
+    {section === 'works' && (
+      <nav class="subnav" aria-label={ui('works', lang)}>
+        <div class="wrap">
+          <a href={href(lang, 'works')} aria-current={!discipline ? 'page' : undefined}>{ui('all', lang)}</a>
+          {DISCIPLINES.map((d) => <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}>{tr(d.label, lang)}</a>)}
+        </div>
+      </nav>
+    )}
 
     <main><slot /></main>
 
@@ -105,6 +116,8 @@ const nav = [
     )}
 
     <script>
+      import { initAmbient } from '../scripts/ambient';
+      initAmbient();
       const root = document.documentElement;
       const sw = document.querySelector('.theme-switch');
       const sync = () => sw?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === root.dataset.dir)));

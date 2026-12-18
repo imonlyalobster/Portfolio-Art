@@ -27,7 +27,7 @@ const specs = [
   [ui('status', lang), ui(d.status, lang)],
 ].filter(([, v]) => v);
 ---
-<Base lang={lang} title={tr(d.title, lang)} description={tr(d.summary, lang)} section="works">
+<Base lang={lang} title={tr(d.title, lang)} description={tr(d.summary, lang)} section="works" discipline={d.discipline}>
   <article class="wrap">
     <header class="work-head">
       <p class="label">

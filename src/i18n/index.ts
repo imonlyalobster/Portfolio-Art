@@ -27,7 +27,7 @@ export const asset = (p = '') => (p.startsWith('/') && !p.startsWith('//') ? BAS
 export const href = (lang: Locale, path = '') => `${BASE}${lang}/${path.replace(/^\/|\/$/g, '')}${path ? '/' : ''}`;
 
 const UI = {
-  works: { it: 'Opere', en: 'Works', es: 'Obras', pt: 'Obras' },
+  works: { it: 'Progetti', en: 'Projects', es: 'Proyectos', pt: 'Projetos' },
   research: { it: 'Ricerca', en: 'Research', es: 'Investigación', pt: 'Pesquisa' },
   archive: { it: 'Archivio', en: 'Archive', es: 'Archivo', pt: 'Arquivo' },
   about: { it: 'About', en: 'About', es: 'Sobre mí', pt: 'Sobre' },
@@ -90,6 +90,7 @@ const UI = {
   'mk-canvas': { it: 'Su tela', en: 'On canvas' },
   'mk-unframed': { it: 'Senza cornice', en: 'Unframed' },
   'mk-other': { it: 'Altro', en: 'Other' },
+  archived: { it: 'In archivio', en: 'In the archive', es: 'En el archivo', pt: 'No arquivo' },
   allRights: { it: 'Opere © tutti i diritti riservati · Codice sotto licenza MIT', en: 'Works © all rights reserved · Code under MIT licence' },
 } as const;
 

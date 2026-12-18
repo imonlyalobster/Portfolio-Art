@@ -294,3 +294,34 @@ dialog.device::backdrop { background: rgba(0, 0, 0, 0.6); }
 /* galleria a due colonne su schermi larghi */
 @media (min-width: 700px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .gallery .ph img { height: auto; }
+
+/* ---------- secondo livello: discipline dei Progetti ---------- */
+.subnav { position: sticky; top: 57px; z-index: 19; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: var(--rule); }
+.subnav .wrap { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.subnav .wrap::-webkit-scrollbar { display: none; }
+.subnav a {
+  flex: none; text-decoration: none; font-family: var(--font-meta); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 6px 10px; border: var(--rule); border-radius: var(--radius); white-space: nowrap;
+}
+.subnav a[aria-current='page'] { background: var(--ink); color: var(--bg); }
+.subnav a:hover { border-color: var(--accent); }
+@media (max-width: 700px) { .subnav { top: 92px; } }
+
+/* indice dei progetti: riquadri leggeri */
+.disc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: clamp(12px, 2vw, 24px); }
+.disc-tile { display: block; text-decoration: none; }
+.disc-tile .ph { aspect-ratio: 3 / 2; }
+.disc-tile .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 10px; }
+.disc-tile .head { font-size: clamp(1.3rem, 3vw, 1.9rem); }
+.disc-tile:hover .head { color: var(--accent); }
+
+/* archivio dentro una disciplina: miniature compatte */
+.mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.mini a { text-decoration: none; font-size: 12px; }
+.mini .ph { aspect-ratio: 1; }
+.mini span.t { display: block; margin-top: 6px; line-height: 1.3; }
+
+/* pulsante musica */
+.tool[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tool.pending { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { border-color: var(--accent); color: var(--accent); } }
