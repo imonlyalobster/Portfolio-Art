@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Verghereto · agosto 2026
   en: Verghereto · August 2026
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: romanzata
-  en: romanzata
+  en: 10 photographs.
 trip:
   place: Verghereto
-  period: agosto 2026
+  period:
+    it: agosto 2026
+    en: August 2026
   source: https://www.instagram.com/p/DcbcBj_DEXC/
   coords:
   - 43.7938

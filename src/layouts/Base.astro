@@ -10,7 +10,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { SITE } from '../data/site';
 import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, tr, ui, type Locale } from '../i18n';
-import { DISCIPLINES } from '../data/disciplines';
+import { PROJECT_DISCIPLINES as DISCIPLINES } from '../data/disciplines';
 
 interface Props { lang: Locale; title?: string; description?: string; section?: string; discipline?: string }
 const { lang, title, description, section, discipline } = Astro.props;
@@ -96,11 +96,11 @@ const nav = [
       <dialog class="device" aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>
         <div class="device-bar">
           <div class="chips" role="group" style="margin:0">
-            <button type="button" data-w="390" data-h="844" aria-pressed="true">Mobile · 390</button>
-            <button type="button" data-w="820" data-h="1180" aria-pressed="false">Tablet · 820</button>
-            <button type="button" data-w="1440" data-h="900" aria-pressed="false">Desktop · 1440</button>
+            <button type="button" data-w="390" data-h="844" aria-pressed="true">{lang === 'it' ? 'Telefono' : 'Mobile'} · 390</button>
+            <button type="button" data-w="820" data-h="1180" aria-pressed="false">{lang === 'it' ? 'Tavoletta' : 'Tablet'} · 820</button>
+            <button type="button" data-w="1440" data-h="900" aria-pressed="false">{lang === 'it' ? 'Computer' : 'Desktop'} · 1440</button>
           </div>
-          <button type="button" class="tool" data-device-close aria-label="Chiudi">✕</button>
+          <button type="button" class="tool" data-device-close aria-label={lang === 'it' ? 'Chiudi' : 'Close'}>✕</button>
         </div>
         <div class="device-stage"><iframe title="device preview" loading="lazy"></iframe></div>
       </dialog>

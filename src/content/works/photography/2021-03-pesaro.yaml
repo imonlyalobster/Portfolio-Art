@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Pesaro · marzo 2021
   en: Pesaro · March 2021
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: forza giuve
-  en: forza giuve
+  en: 3 photographs.
 trip:
   place: Pesaro
-  period: marzo 2021
+  period:
+    it: marzo 2021
+    en: March 2021
   source: https://www.instagram.com/p/CMQUCoNl7aU/
   coords:
   - 43.9126

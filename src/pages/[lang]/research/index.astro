@@ -15,13 +15,13 @@ const furniture = items.filter((i) => i.data.kind === 'furniture');
 ---
 <Base lang={lang} title={ui('research', lang)} section="research">
   <section class="hero wrap">
-    <p class="label">{lang === 'it' ? 'Statement di ricerca' : 'Research statement'} · <span class="placeholder-badge">TODO</span></p>
+    <p class="label">{ui('researchStatement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
     <h1>{ui('research', lang)}</h1>
     <div class="prose lead" style="font-size:1.1rem">
       {lang === 'it' ? (
-        <p>[Bozza da scrivere insieme] Quattro direzioni: materiali e fabbricazione · luce e suono · spazio e abitare · sostenibilità e recupero. Il filo che le lega è ancora da formulare a parole: lo ricaviamo dalle opere.</p>
+        <p>Quattro direzioni: materiali e fabbricazione · luce e suono · spazio e abitare · sostenibilità e recupero. Il filo che le lega è ancora da mettere in parole: lo ricaviamo insieme dalle opere.</p>
       ) : (
-        <p>[Draft to be written together] Four directions: materials and fabrication · light and sound · space and dwelling · sustainability and reuse.</p>
+        <p>Four directions: materials and fabrication · light and sound · space and dwelling · sustainability and reuse.</p>
       )}
     </div>
   </section>
@@ -29,7 +29,7 @@ const furniture = items.filter((i) => i.data.kind === 'furniture');
   <section class="wrap section">
     <div class="section-head"><h2>{ui('furniture', lang)}</h2><a class="meta" href={href(lang, 'research/furniture')}>{furniture.length} → </a></div>
     <p class="prose">{lang === 'it'
-      ? 'Arredo e interni come prossimo campo di lavoro, letto su due assi: la tipologia dell’oggetto e il materiale. Focus su metallo e cemento, in vista di un periodo in Giappone.'
+      ? 'Arredo e interni come prossimo campo di lavoro, letto su due assi: la tipologia dell’oggetto e il materiale. L’attenzione va a metallo e cemento, in vista di un periodo in Giappone.'
       : 'Furniture and interiors as the next field of work, read on two axes: the object’s typology and its material. Focus on metal and concrete, ahead of a period in Japan.'}</p>
     <div class="chips">
       {TYPOLOGIES.map((t) => <a class="tag" href={href(lang, `research/furniture`) + `?t=${t}`}>{tr(TYPOLOGY_LABELS[t], lang)}</a>)}

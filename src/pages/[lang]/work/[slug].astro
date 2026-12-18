@@ -17,11 +17,11 @@ const paras = (s: string) => s.split(/\n\s*\n/).map((p) => p.trim()).filter(Bool
 const specs = [
   [ui('year', lang), d.year],
   [ui('medium', lang), tr(d.medium, lang)],
-  [ui('materials', lang), d.materials.join(', ')],
+  [ui('materials', lang), d.materials.map((m: any) => (typeof m === 'string' ? m : tr(m, lang))).join(', ')],
   [ui('dimensions', lang), d.dimensions],
   [ui('place', lang), d.place],
   [ui('geotag', lang), d.trip?.place],
-  [ui('period', lang), d.trip?.period],
+  [ui('period', lang), typeof d.trip?.period === 'object' ? tr(d.trip.period, lang) : d.trip?.period],
   [ui('event', lang), tr(d.event, lang)],
   [ui('context', lang), ui(d.context, lang)],
   [ui('status', lang), ui(d.status, lang)],
@@ -31,7 +31,7 @@ const specs = [
   <article class="wrap">
     <header class="work-head">
       <p class="label">
-        <a href={href(lang, `works/${disc.id}`)}>{tr(disc.label, lang)}</a>{sub && <> / {tr(sub.label, lang)}</>}
+        <a href={href(lang, disc.inProjects === false ? 'archive' : `works/${disc.id}`)}>{disc.inProjects === false ? ui('archive', lang) : tr(disc.label, lang)}</a>{sub && <> / {tr(sub.label, lang)}</>}
         {d.placeholder && <span class="placeholder-badge"> · {ui('placeholder', lang)}</span>}
       </p>
       <h1 style="font-size:clamp(2.2rem,6vw,5.5rem)">{tr(d.title, lang)}</h1>
@@ -80,7 +80,7 @@ const specs = [
         <dl class="specs">
           {specs.map(([k, v]) => <div><dt class="meta">{k}</dt><dd>{v}</dd></div>)}
           {d.palette.length > 0 && (
-            <div><dt class="meta">Palette</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">{d.palette.map((c: string) => <span title={c} style={`width:22px;height:22px;background:${c};border:var(--rule)`}></span>)}</dd></div>
+            <div><dt class="meta">{ui('palette', lang)}</dt><dd style="display:flex;flex-wrap:wrap;gap:4px">{d.palette.map((c: string) => <span title={c} style={`width:22px;height:22px;background:${c};border:var(--rule)`}></span>)}</dd></div>
           )}
           {d.credits.length > 0 && (
             <div><dt class="meta">{ui('credits', lang)}</dt><dd>{d.credits.map((c: any) => <div>{c.url ? <a href={c.url}>{c.name}</a> : c.name}{c.role && <span class="meta"> — {tr(c.role, lang)}</span>}</div>)}</dd></div>
@@ -98,6 +98,6 @@ const specs = [
       </aside>
     </div>
 
-    <p class="section"><a class="meta" href={href(lang, `works/${disc.id}`)}>{ui('back', lang)}</a></p>
+    <p class="section"><a class="meta" href={href(lang, disc.inProjects === false ? 'archive' : `works/${disc.id}`)}>{ui('back', lang)}</a></p>
   </article>
 </Base>

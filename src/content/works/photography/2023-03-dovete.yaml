@@ -1,16 +1,17 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Dovete · marzo 2023
-  en: Dovete · March 2023
+  en: Series · March 2023
 year: 2023
 discipline: photography
 subsection: journeys
 archive: true
 summary:
   it: Dovete · lasciarmistare
-  en: Dovete · lasciarmistare
+  en: 11 photographs.
 trip:
-  period: marzo 2023
+  period:
+    it: marzo 2023
+    en: March 2023
   source: https://www.instagram.com/p/CpTH-Mgo2db/
 cover:
   src: /media/foto/2023-03-dovete/01.jpg

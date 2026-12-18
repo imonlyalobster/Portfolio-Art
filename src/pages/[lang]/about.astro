@@ -12,23 +12,23 @@ const { lang } = Astro.props as { lang: Locale };
   <section class="hero wrap"><h1>{ui('about', lang)}</h1></section>
   <section class="wrap work-layout">
     <div class="prose">
-      <p class="label">Bio · <span class="placeholder-badge">TODO</span></p>
+      <p class="label">{ui('bio', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
       {lang === 'it' ? (
         <>
-          <p>[Bio breve, 3–4 righe — da scrivere insieme] Mattia Piraccini è un artista multidisciplinare. Il suo lavoro attraversa installazione, luce e suono, codice, pittura, fotografia e fabbricazione. Con il collettivo rumore b realizza installazioni fisiche e digitali, curandone concept, sviluppo tecnico, suono, luce e allestimento.</p>
-          <p class="label">Statement · <span class="placeholder-badge">TODO</span></p>
-          <p>[Statement — il filo conduttore da formulare a partire dalle opere]</p>
+          <p>Mattia Piraccini è un artista multidisciplinare. Il suo lavoro attraversa installazione, luce e suono, codice, pittura, fotografia e fabbricazione. Con il collettivo rumore b realizza installazioni fisiche e digitali, curandone concept, sviluppo tecnico, suono, luce e allestimento.</p>
+          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
+          <p>Il filo conduttore, da mettere in parole a partire dalle opere.</p>
         </>
       ) : (
         <>
-          <p>[Short bio — to be written together] Mattia Piraccini is a multidisciplinary artist working across installation, light and sound, code, painting, photography and fabrication. With the collective rumore b he creates physical and digital installations, handling concept, technical development, sound, light and set-up.</p>
-          <p class="label">Statement · <span class="placeholder-badge">TODO</span></p>
-          <p>[Statement — to be drawn from the works]</p>
+          <p>Mattia Piraccini is a multidisciplinary artist working across installation, light and sound, code, painting, photography and fabrication. With the collective rumore b he creates physical and digital installations, handling concept, technical development, sound, light and set-up.</p>
+          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
+          <p>The common thread, to be put into words starting from the works.</p>
         </>
       )}
     </div>
     <aside>
-      <div class="ph" style="aspect-ratio:4/5"><span>portrait</span></div>
+      <div class="ph" style="aspect-ratio:4/5"><span>ritratto</span></div>
       <p style="margin-top:16px"><a href={asset(SITE.portfolioPdf)}>{ui('portfolioPdf', lang)} ↓</a></p>
     </aside>
   </section>

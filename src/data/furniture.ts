@@ -6,20 +6,20 @@ export const TYPOLOGIES = ['cheapest', 'lights', 'hooks', 'spaces', 'upcycle'] a
 export const MATERIALS = ['liquid-metal', 'milled-metal', 'stones', 'concrete', 'glass-block', 'wood'] as const;
 
 export const TYPOLOGY_LABELS: Record<(typeof TYPOLOGIES)[number], { it: string; en: string }> = {
-  cheapest: { it: 'Cheapest Solutions (mattoni ecc.)', en: 'Cheapest Solutions (bricks etc.)' },
-  lights: { it: 'Lights', en: 'Lights' },
-  hooks: { it: 'Hooks', en: 'Hooks' },
-  spaces: { it: 'Spaces', en: 'Spaces' },
-  upcycle: { it: 'Upcycle Vintage Furniture', en: 'Upcycle Vintage Furniture' },
+  cheapest: { it: 'Soluzioni economiche (mattoni ecc.)', en: 'Cheapest solutions (bricks etc.)' },
+  lights: { it: 'Luci', en: 'Lights' },
+  hooks: { it: 'Ganci', en: 'Hooks' },
+  spaces: { it: 'Spazi', en: 'Spaces' },
+  upcycle: { it: 'Recupero di mobili d\'epoca', en: 'Upcycled vintage furniture' },
 };
 
 export const MATERIAL_LABELS: Record<(typeof MATERIALS)[number], { it: string; en: string }> = {
-  'liquid-metal': { it: 'Liquid Metal (fuso)', en: 'Liquid Metal (molten)' },
-  'milled-metal': { it: 'Milled Metal (lamiere e profili)', en: 'Milled Metal (sheets & strips)' },
-  stones: { it: 'Stones / Rocks', en: 'Stones / Rocks' },
-  concrete: { it: 'Concrete', en: 'Concrete' },
-  'glass-block': { it: 'Glass-block (vetrocemento)', en: 'Glass-block' },
-  wood: { it: 'Wood', en: 'Wood' },
+  'liquid-metal': { it: 'Metallo fuso', en: 'Liquid metal (molten)' },
+  'milled-metal': { it: 'Metallo lavorato (lamiere e profili)', en: 'Milled metal (sheets and strips)' },
+  stones: { it: 'Pietre e rocce', en: 'Stones and rocks' },
+  concrete: { it: 'Cemento', en: 'Concrete' },
+  'glass-block': { it: 'Vetrocemento', en: 'Glass block' },
+  wood: { it: 'Legno', en: 'Wood' },
 };
 
 /** Materiali del focus Giappone */

@@ -13,7 +13,7 @@ const cell = (t: string, m: string) => items.filter((i) => i.data.typology.inclu
 <Base lang={lang} title={ui('furniture', lang)} section="research">
   <section class="hero wrap" style="padding-bottom:24px">
     <p class="label"><a href={href(lang, 'research')}>{ui('research', lang)}</a> /</p>
-    <h1>Furniture &amp;<br />Interior</h1>
+    <h1>{lang === 'it' ? <>Arredo<br />e interni</> : <>Furniture<br />&amp; interior</>}</h1>
     <p class="lead">{lang === 'it'
       ? 'Idee, riferimenti e prototipi incrociati per tipologia e materiale. Clicca una cella della matrice o usa i filtri.'
       : 'Ideas, references and prototypes crossed by typology and material. Click a matrix cell or use the filters.'}</p>
@@ -36,7 +36,7 @@ const cell = (t: string, m: string) => items.filter((i) => i.data.typology.inclu
         </tbody>
       </table>
     </div>
-    <p class="meta" style="margin-top:8px">▍ {ui('japanFocus', lang)}: metal + concrete</p>
+    <p class="meta" style="margin-top:8px">▍ {ui('japanFocus', lang)}: {lang === 'it' ? 'metallo e cemento' : 'metal and concrete'}</p>
 
     <p class="label" style="margin-top:28px">{ui('typology', lang)}</p>
     <div class="chips" data-axis="t">
@@ -62,7 +62,7 @@ const cell = (t: string, m: string) => items.filter((i) => i.data.typology.inclu
             <div>
               {i.data.typology.map((t) => <span class="tag">{tr(TYPOLOGY_LABELS[t], lang)}</span>)}
               {i.data.material.map((m) => <span class="tag dashed">{tr(MATERIAL_LABELS[m], lang)}</span>)}
-              {i.data.japan && <span class="tag accent">JP</span>}
+              {i.data.japan && <span class="tag accent">{lang === 'it' ? 'Giappone' : 'Japan'}</span>}
             </div>
             <h3>{tr(i.data.title, lang)}</h3>
             <p>{tr(i.data.note, lang)}</p>

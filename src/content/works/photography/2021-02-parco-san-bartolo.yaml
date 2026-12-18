@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Parco San Bartolo · febbraio 2021
   en: Parco San Bartolo · February 2021
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: Barcollandia
-  en: Barcollandia
+  en: 4 photographs.
 trip:
   place: Parco San Bartolo
-  period: febbraio 2021
+  period:
+    it: febbraio 2021
+    en: February 2021
   source: https://www.instagram.com/p/CLPPPBLlJAy/
   coords:
   - 43.9214

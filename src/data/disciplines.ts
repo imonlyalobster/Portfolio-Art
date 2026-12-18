@@ -1,7 +1,9 @@
 /**
- * Ordine e struttura delle discipline.
- * L'ordine dell'array è l'ordine nel sito: dallo spazio e dal vivo verso la carta e l'archivio.
- * Furniture & Interior Design NON è qui: vive in Ricerca finché non ci sono opere realizzate.
+ * Ordine e struttura delle discipline dei Progetti.
+ * L'ordine dell'array è l'ordine nel sito. Ogni etichetta ha la sua versione per lingua:
+ * in italiano solo parole italiane, in inglese solo inglesi.
+ * - Arredo e interni NON è qui: vive in Ricerca finché non ci sono opere realizzate.
+ * - Fotografia ha inProjects: false → non compare nei Progetti, vive nell'Archivio (con la mappa dei viaggi).
  */
 type L = { it: string; en: string; es?: string; pt?: string };
 
@@ -10,79 +12,83 @@ export interface Discipline {
   label: L;
   intro: L;
   subsections: { id: string; label: L }[];
+  inProjects?: boolean;
 }
 
 export const DISCIPLINES = [
   {
-    id: 'arts',
-    label: { it: 'Arts', en: 'Arts' },
+    id: 'installations',
+    label: { it: 'Installazioni', en: 'Installations' },
     intro: {
-      it: 'Performance, installazioni, sculture e oggetti: lavori nello spazio, da solo e con rumore b.',
-      en: 'Performances, installations, sculptures and objects: work in space, solo and with rumore b.',
+      it: 'Lavori nello spazio: impianti sonori costruiti con rumore b, cortei sonori, sculture e oggetti.',
+      en: 'Work in space: sound systems built with rumore b, sound parades, sculptures and objects.',
     },
     subsections: [
-      { id: 'performances', label: { it: 'Performances', en: 'Performances' } },
-      { id: 'street-parade', label: { it: 'Street Parade', en: 'Street Parade' } },
-      { id: 'installations', label: { it: 'Installations', en: 'Installations' } },
-      { id: 'sculptures-objects', label: { it: 'Sculptures & Objects', en: 'Sculptures & Objects' } },
-      { id: 'residencies', label: { it: 'Residencies', en: 'Residencies' } },
+      { id: 'sound-system', label: { it: 'Impianti sonori', en: 'Sound systems' } },
+      { id: 'street-parade', label: { it: 'Cortei sonori', en: 'Street parades' } },
+      { id: 'sculptures-objects', label: { it: 'Sculture e oggetti', en: 'Sculptures and objects' } },
+      { id: 'residencies', label: { it: 'Residenze', en: 'Residencies' } },
     ],
   },
   {
-    id: 'digital',
-    label: { it: 'Digital Works', en: 'Digital Works' },
+    id: 'performances',
+    label: { it: 'Performance', en: 'Performances' },
     intro: {
-      it: 'Codice, luce e suono: sistemi generativi, light design e progetti sandbox.',
-      en: 'Code, light and sound: generative systems, light design and sandbox projects.',
-    },
-    subsections: [
-      { id: 'coding-light', label: { it: 'Coding & Light Design', en: 'Coding & Light Design' } },
-      { id: 'sandbox', label: { it: 'Sandbox projects', en: 'Sandbox projects' } },
-    ],
-  },
-  {
-    id: 'contests',
-    label: { it: 'Contests', en: 'Contests' },
-    intro: {
-      it: 'Concorsi di design e fabbricazione.',
-      en: 'Design and fabrication competitions.',
+      it: 'Azioni dal vivo in cui suono, luce, parola e immagine si intrecciano. Il primo esperimento è nato per il Festival delle Caose.',
+      en: 'Live actions where sound, light, words and images interweave. The first experiment was made for the Festival delle Caose.',
     },
     subsections: [],
   },
   {
-    id: 'workshops',
-    label: { it: 'Workshops', en: 'Workshops' },
+    id: 'digital',
+    label: { it: 'Opere digitali', en: 'Digital works' },
     intro: {
-      it: 'Condividere il sapere e costruire insieme.',
-      en: 'Sharing knowledge and building together.',
+      it: 'Codice, luce e suono: sistemi generativi, disegno digitale e sperimentazioni.',
+      en: 'Code, light and sound: generative systems, digital drawing and experiments.',
     },
     subsections: [
-      { id: 'knowledge-sharing', label: { it: 'Knowledge sharing', en: 'Knowledge sharing' } },
-      { id: 'build-up', label: { it: 'Build-up', en: 'Build-up' } },
+      { id: 'coding-light', label: { it: 'Codice e luce', en: 'Coding and light design' } },
+      { id: 'sandbox', label: { it: 'Sperimentazioni', en: 'Sandbox' } },
+    ],
+  },
+  {
+    id: 'contests',
+    label: { it: 'Concorsi', en: 'Contests' },
+    intro: { it: 'Concorsi di progettazione e fabbricazione.', en: 'Design and fabrication competitions.' },
+    subsections: [],
+  },
+  {
+    id: 'workshops',
+    label: { it: 'Laboratori', en: 'Workshops' },
+    intro: { it: 'Condividere il sapere e costruire insieme.', en: 'Sharing knowledge and building together.' },
+    subsections: [
+      { id: 'knowledge-sharing', label: { it: 'Condivisione dei saperi', en: 'Knowledge sharing' } },
+      { id: 'build-up', label: { it: 'Costruzione', en: 'Build-up' } },
     ],
   },
   {
     id: 'paintings',
-    label: { it: 'Paintings', en: 'Paintings' },
+    label: { it: 'Pittura', en: 'Paintings' },
     intro: { it: 'Pittura e disegno.', en: 'Painting and drawing.' },
     subsections: [],
   },
   {
     id: 'editorials',
-    label: { it: 'Editorials & Zines', en: 'Editorials & Zines' },
-    intro: { it: 'Fanzine, pubblicazioni e progetti editoriali.', en: 'Zines, publications and editorial projects.' },
+    label: { it: 'Editoria e fanzine', en: 'Editorials and zines' },
+    intro: { it: 'Fanzine, pubblicazioni, manifesti e progetti grafici.', en: 'Zines, publications, posters and graphic projects.' },
     subsections: [],
   },
   {
     id: 'photography',
-    label: { it: 'Photography', en: 'Photography' },
+    inProjects: false,
+    label: { it: 'Fotografia', en: 'Photography' },
     intro: {
       it: 'Viaggi e ricerche: ogni serie nasce da un luogo. Da ognuna una sola fotografia diventa stampa, pensata con il suo supporto.',
       en: 'Journeys and research: each series starts from a place. From each, a single photograph becomes a print, designed with its own mount.',
     },
     subsections: [
-      { id: 'journeys', label: { it: 'Viaggi e ricerche', en: 'Journeys & research' } },
-      { id: 'prints', label: { it: 'Prints', en: 'Prints' } },
+      { id: 'journeys', label: { it: 'Viaggi e ricerche', en: 'Journeys and research' } },
+      { id: 'prints', label: { it: 'Stampe', en: 'Prints' } },
     ],
   },
 ] as const satisfies readonly Discipline[];
@@ -91,5 +97,8 @@ export const DISCIPLINE_IDS = DISCIPLINES.map((d) => d.id) as [
   (typeof DISCIPLINES)[number]['id'],
   ...(typeof DISCIPLINES)[number]['id'][],
 ];
+
+/** Discipline mostrate nei Progetti (menu, indice, home). */
+export const PROJECT_DISCIPLINES = DISCIPLINES.filter((d) => (d as Discipline).inProjects !== false);
 
 export const getDiscipline = (id: string) => DISCIPLINES.find((d) => d.id === id) as Discipline | undefined;

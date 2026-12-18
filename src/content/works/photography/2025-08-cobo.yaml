@@ -1,16 +1,17 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: COBO · agosto 2025
-  en: COBO · August 2025
+  en: Series · August 2025
 year: 2025
 discipline: photography
 subsection: journeys
 archive: true
 summary:
   it: COBO · Casentinesi
-  en: COBO · Casentinesi
+  en: 14 photographs.
 trip:
-  period: agosto 2025
+  period:
+    it: agosto 2025
+    en: August 2025
   source: https://www.instagram.com/p/DNa0bfloT6u/
 cover:
   src: /media/foto/2025-08-cobo/01.jpg

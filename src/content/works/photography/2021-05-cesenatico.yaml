@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Cesenatico · maggio 2021
   en: Cesenatico · May 2021
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: Scavalcante
-  en: Scavalcante
+  en: 3 photographs.
 trip:
   place: Cesenatico
-  period: maggio 2021
+  period:
+    it: maggio 2021
+    en: May 2021
   source: https://www.instagram.com/p/CPFxm8BF3xL/
   coords:
   - 44.1979

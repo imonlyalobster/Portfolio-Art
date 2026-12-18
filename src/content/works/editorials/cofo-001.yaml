@@ -1,14 +1,13 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: COFO 001
   en: COFO 001
 year: 2022
 discipline: editorials
 summary:
-  it: 'Serie di poster digitali, 001a–c: lettering geometrico e tre varianti di colore.'
+  it: 'Serie di manifesti digitali, 001a–c: lettere geometriche in tre varianti di colore.'
   en: 'A series of digital posters, 001a–c: geometric lettering in three colour variants.'
 medium:
-  it: Grafica digitale, poster
+  it: Grafica digitale, manifesto
   en: Digital graphics, poster
 cover: &id001
   src: /media/cofo-001/03.jpg

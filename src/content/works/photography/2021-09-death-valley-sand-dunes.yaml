@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Death Valley Sand Dunes · settembre 2021
   en: Death Valley Sand Dunes · September 2021
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: Dune · Muy tìpico · Urbezia
-  en: Dune · Muy tìpico · Urbezia
+  en: 7 photographs.
 trip:
   place: Death Valley Sand Dunes
-  period: settembre 2021
+  period:
+    it: settembre 2021
+    en: September 2021
   source: https://www.instagram.com/p/CUdTGposX5r/
   coords:
   - 36.5747

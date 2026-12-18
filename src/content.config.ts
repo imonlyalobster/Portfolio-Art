@@ -43,7 +43,7 @@ const works = defineCollection({
     summary: t,                                      // 2–3 righe
     concept: t.optional(),                           // testo lungo
     medium: t.optional(),                            // tecnica
-    materials: z.array(z.string()).default([]),      // materiali / strumenti / software
+    materials: z.array(z.union([z.string(), t])).default([]),      // materiali / strumenti / software
     dimensions: z.string().optional(),               // dimensioni o durata
     place: z.string().optional(),                    // luogo
     event: t.optional(),                             // mostra / festival / evento
@@ -61,7 +61,7 @@ const works = defineCollection({
     trip: z.object({
       place: z.string().optional(),                  // dal geotag del post, es. "Lisbona, Portogallo"
       coords: z.tuple([z.number(), z.number()]).optional(), // [lat, lng] se disponibili
-      period: z.string().optional(),                 // es. "agosto 2024"
+      period: z.union([z.string(), t]).optional(),                 // es. "agosto 2024"
       source: z.string().optional(),                 // link al post originale
     }).optional(),
     printPick: media.optional(),                     // la foto scelta del progetto, da stampare

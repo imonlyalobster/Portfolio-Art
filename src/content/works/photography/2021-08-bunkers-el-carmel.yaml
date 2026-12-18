@@ -1,4 +1,3 @@
-# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
 title:
   it: Bunkers - El Carmel · agosto 2021
   en: Bunkers - El Carmel · August 2021
@@ -8,10 +7,12 @@ subsection: journeys
 archive: true
 summary:
   it: Thio Walcott · N 👨🏻‍🦱 · 🐐 x BabaBoban x LoVa
-  en: Thio Walcott · N 👨🏻‍🦱 · 🐐 x BabaBoban x LoVa
+  en: 23 photographs.
 trip:
   place: Bunkers - El Carmel, Barcelona
-  period: agosto 2021
+  period:
+    it: agosto 2021
+    en: August 2021
   source: https://www.instagram.com/p/CTK_1iWKFDW/
   coords:
   - 41.4192

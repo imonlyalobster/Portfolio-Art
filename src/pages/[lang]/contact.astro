@@ -12,9 +12,9 @@ const { lang } = Astro.props as { lang: Locale };
   <section class="hero wrap"><h1>{ui('contact', lang)}</h1></section>
   <section class="wrap work-layout">
     <div>
-      <p class="label">Email</p>
+      <p class="label">{ui('email', lang)}</p>
       <p style="font-size:clamp(1.3rem,3vw,2.2rem);margin:6px 0 32px"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      <p class="label">Social</p>
+      <p class="label">{ui('profiles', lang)}</p>
       <ul style="list-style:none;padding:0;margin:6px 0 0">
         {SITE.socials.map((s) => <li style="padding:8px 0;border-bottom:var(--rule)"><a href={s.url}>{s.label} ↗</a></li>)}
       </ul>

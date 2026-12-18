@@ -325,3 +325,19 @@ dialog.device::backdrop { background: rgba(0, 0, 0, 0.6); }
 .tool[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .tool.pending { animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { border-color: var(--accent); color: var(--accent); } }
+
+/* ---------- mappa dei viaggi (Archivio) ---------- */
+.map { height: min(62vh, 560px); border: var(--rule); border-radius: var(--radius); background: var(--bg-2); z-index: 0; }
+.map .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }
+.pin span { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--ink); }
+.pin:hover span { transform: scale(1.3); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--bg); color: var(--ink); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.leaflet-popup-content { margin: 10px; font-family: var(--font-body); font-size: 12.5px; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--ink); }
+.pop { display: grid; gap: 4px; text-decoration: none; color: var(--ink) !important; }
+.pop img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 4px; }
+.pop span { font-family: var(--font-meta); font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+.pop em { font-style: normal; color: var(--accent); }
+.leaflet-container { font-family: var(--font-body); }
+.mini a[hidden] { display: none; }
+[data-mode='dark'] .map .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9); }
