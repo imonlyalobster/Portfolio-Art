@@ -49,17 +49,27 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
 
   <script>
     document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
-      const btns = root.querySelectorAll<HTMLButtonElement>('.chips button');
-      btns.forEach((b) => b.addEventListener('click', () => {
-        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-        const v = b.dataset.sub;
+      const btns = [...root.querySelectorAll<HTMLButtonElement>('.chips button')];
+      const apply = (v: string) => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.sub ?? '') === v)));
         root.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
           const arch = it.hasAttribute('data-archived');
           it.hidden = v === '__archive' ? !arch : !!v && it.dataset.sub !== v;
         });
         const block = root.querySelector<HTMLElement>('[data-archive-block]');
         if (block) block.hidden = !!v && v !== '__archive' && !block.querySelector('[data-item]:not([hidden])');
+        // evidenzia la voce corrispondente nel terzo livello del menù
+        const h = v === '__archive' ? 'archive' : v;
+        document.querySelectorAll<HTMLElement>('.subnav .level3 a').forEach((a) => a.classList.toggle('active', !!h && a.dataset.hash === h));
+      };
+      const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); apply(h === 'archive' ? '__archive' : h); };
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const v = b.dataset.sub ?? '';
+        history.replaceState(null, '', v ? '#' + (v === '__archive' ? 'archive' : v) : location.pathname);
+        apply(v);
       }));
+      window.addEventListener('hashchange', fromHash);
+      if (location.hash) fromHash();
     });
   </script>
 </Base>

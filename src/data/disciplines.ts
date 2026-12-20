@@ -13,11 +13,13 @@ export interface Discipline {
   intro: L;
   subsections: { id: string; label: L }[];
   inProjects?: boolean;
+  group: string;
 }
 
 export const DISCIPLINES = [
   {
     id: 'installations',
+    group: 'space',
     label: { it: 'Installazioni', en: 'Installations' },
     intro: {
       it: 'Lavori nello spazio: impianti sonori costruiti con rumore b, cortei sonori, sculture e oggetti.',
@@ -33,6 +35,7 @@ export const DISCIPLINES = [
   },
   {
     id: 'performances',
+    group: 'space',
     label: { it: 'Performance', en: 'Performances' },
     intro: {
       it: 'Azioni dal vivo in cui suono, luce, parola e immagine si intrecciano. Il primo esperimento è nato per il Festival delle Caose.',
@@ -42,6 +45,7 @@ export const DISCIPLINES = [
   },
   {
     id: 'digital',
+    group: 'code',
     label: { it: 'Opere digitali', en: 'Digital works' },
     intro: {
       it: 'Codice, luce e suono: sistemi generativi, disegno digitale e sperimentazioni.',
@@ -53,13 +57,22 @@ export const DISCIPLINES = [
     ],
   },
   {
-    id: 'contests',
-    label: { it: 'Concorsi', en: 'Contests' },
-    intro: { it: 'Concorsi di progettazione e fabbricazione.', en: 'Design and fabrication competitions.' },
+    id: 'paintings',
+    group: 'surface',
+    label: { it: 'Pittura', en: 'Paintings' },
+    intro: { it: 'Pittura e disegno.', en: 'Painting and drawing.' },
+    subsections: [],
+  },
+  {
+    id: 'editorials',
+    group: 'surface',
+    label: { it: 'Editoria e fanzine', en: 'Editorials and zines' },
+    intro: { it: 'Fanzine, pubblicazioni, manifesti e progetti grafici.', en: 'Zines, publications, posters and graphic projects.' },
     subsections: [],
   },
   {
     id: 'workshops',
+    group: 'together',
     label: { it: 'Laboratori', en: 'Workshops' },
     intro: { it: 'Condividere il sapere e costruire insieme.', en: 'Sharing knowledge and building together.' },
     subsections: [
@@ -68,19 +81,15 @@ export const DISCIPLINES = [
     ],
   },
   {
-    id: 'paintings',
-    label: { it: 'Pittura', en: 'Paintings' },
-    intro: { it: 'Pittura e disegno.', en: 'Painting and drawing.' },
-    subsections: [],
-  },
-  {
-    id: 'editorials',
-    label: { it: 'Editoria e fanzine', en: 'Editorials and zines' },
-    intro: { it: 'Fanzine, pubblicazioni, manifesti e progetti grafici.', en: 'Zines, publications, posters and graphic projects.' },
+    id: 'contests',
+    group: 'together',
+    label: { it: 'Concorsi', en: 'Contests' },
+    intro: { it: 'Concorsi di progettazione e fabbricazione.', en: 'Design and fabrication competitions.' },
     subsections: [],
   },
   {
     id: 'photography',
+    group: 'archive',
     inProjects: false,
     label: { it: 'Fotografia', en: 'Photography' },
     intro: {
@@ -98,6 +107,14 @@ export const DISCIPLINE_IDS = DISCIPLINES.map((d) => d.id) as [
   (typeof DISCIPLINES)[number]['id'],
   ...(typeof DISCIPLINES)[number]['id'][],
 ];
+
+/** Gruppi dei Progetti: danno una logica all'albero (dal lavoro nello spazio a quello condiviso). */
+export const GROUPS = [
+  { id: 'space', label: { it: 'Nello spazio', en: 'In space' } },
+  { id: 'code', label: { it: 'Con il codice', en: 'With code' } },
+  { id: 'surface', label: { it: 'Sulla superficie', en: 'On surfaces' } },
+  { id: 'together', label: { it: 'Con gli altri', en: 'With others' } },
+] as const;
 
 /** Discipline mostrate nei Progetti (menu, indice, home). */
 export const PROJECT_DISCIPLINES = DISCIPLINES.filter((d) => (d as Discipline).inProjects !== false);

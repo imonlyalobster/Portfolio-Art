@@ -14,7 +14,7 @@ const KIND = {
   certificate: { it: 'Attestati e certificazioni', en: 'Certificates' },
 } as const;
 ---
-<Base lang={lang} title={ui('recognitions', lang)} section="recognitions">
+<Base lang={lang} title={ui('recognitions', lang)} section="about" page="recognitions">
   <section class="hero wrap" style="padding-bottom:24px"><h1>{ui('recognitions', lang)}</h1></section>
   {(Object.keys(KIND) as (keyof typeof KIND)[]).map((k) => {
     const list = items.filter((i) => i.data.kind === k);

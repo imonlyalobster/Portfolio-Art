@@ -366,3 +366,48 @@ body.menu-open { overflow: hidden; }
 }
 @media (min-width: 701px) { .mobile-menu { display: none !important; } }
 .langs-m a { text-decoration: none; color: var(--muted); } .langs-m a[aria-current='true'] { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Radio ---------- */
+.track { display: grid; grid-template-columns: 5em minmax(0, 1fr) auto auto; gap: 8px 16px; align-items: center; padding: 10px 0; border-bottom: var(--rule); }
+.track .who { font-size: 15px; }
+.track .acts, .night .acts { display: flex; gap: 10px; align-items: center; }
+.track .player, .night > .player { grid-column: 1 / -1; }
+.track .player:empty, .night > .player:empty { display: none; }
+.night { margin-bottom: 36px; }
+.night header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 6px 0 10px; border-bottom: var(--rule); }
+.night .player iframe { margin: 10px 0; }
+button.tag.play { cursor: pointer; background: transparent; color: var(--ink); }
+.play.on { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important; }
+@media (max-width: 700px) { .track { grid-template-columns: 4em minmax(0, 1fr) auto; } .track > span:nth-child(3) { display: none; } }
+
+/* ---------- albero dei Progetti: gruppi, discipline, sottosezioni ---------- */
+.subnav .wrap.level2 { align-items: center; }
+.subnav .grp { display: inline-flex; gap: 6px; align-items: center; padding-left: 10px; margin-left: 4px; border-left: var(--rule); }
+.subnav .grp .label, .subnav .level3 .label { font-size: 10px; white-space: nowrap; margin-right: 2px; }
+.subnav .num { color: var(--muted); margin-right: 2px; }
+.subnav a[aria-current='page'] .num { color: var(--bg); }
+.subnav .level3 { border-top: var(--rule); padding: 6px 0 8px; }
+.subnav .level3 a { font-size: 11px; padding: 4px 8px; }
+.subnav .level3 a.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tree .grp { margin: 10px 0 0 14px; }
+.tree .grp .label { margin: 0 0 2px; font-size: 10.5px; }
+.tree .grp > ul { margin-top: 4px; }
+.tree ul.leaf { margin: 2px 0 6px 2.2em; padding-left: 10px; }
+.tree ul.leaf a { font-size: 13.5px; padding: 3px 0; color: var(--muted); }
+.tree ul.leaf a[aria-current='page'] { color: var(--accent); }
+
+/* ---------- ingrandimento immagini ---------- */
+[data-zoom] .ph img { cursor: zoom-in; }
+dialog.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 10, 9, 0.94); color: #ecebe6; }
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.7); }
+dialog.lightbox img { position: absolute; inset: 56px 64px 48px; width: calc(100% - 128px); height: calc(100% - 104px); object-fit: contain; }
+dialog.lightbox .lb-cap { position: absolute; left: 16px; bottom: 14px; right: 16px; color: #b9b6ae; }
+dialog.lightbox .tool { position: absolute; color: #ecebe6; border-color: #ecebe6; background: rgba(0,0,0,.3); }
+dialog.lightbox .lb-close { top: 14px; right: 14px; }
+dialog.lightbox .lb-prev { left: 14px; top: 50%; }
+dialog.lightbox .lb-next { right: 14px; top: 50%; }
+@media (max-width: 700px) { dialog.lightbox img { inset: 56px 8px 48px; width: calc(100% - 16px); } dialog.lightbox .lb-prev, dialog.lightbox .lb-next { top: auto; bottom: 40px; } }
+.process .gallery { grid-template-columns: 1fr; }
+.process { margin-bottom: 28px; }
+/* il secondo livello va a capo invece di scorrere */
+.subnav .wrap.level2, .subnav .wrap.level3 { flex-wrap: wrap; overflow: visible; row-gap: 6px; }

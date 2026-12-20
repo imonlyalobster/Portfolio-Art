@@ -10,7 +10,7 @@ const { lang } = Astro.props as { lang: Locale };
 const items = (await getCollection('research')).filter((i) => i.data.kind === 'furniture');
 const cell = (t: string, m: string) => items.filter((i) => i.data.typology.includes(t as any) && i.data.material.includes(m as any)).length;
 ---
-<Base lang={lang} title={ui('furniture', lang)} section="research">
+<Base lang={lang} title={ui('furniture', lang)} section="research" page="furniture">
   <section class="hero wrap" style="padding-bottom:24px">
     <p class="label"><a href={href(lang, 'research')}>{ui('research', lang)}</a> /</p>
     <h1>{lang === 'it' ? <>Arredo<br />e interni</> : <>Furniture<br />&amp; interior</>}</h1>

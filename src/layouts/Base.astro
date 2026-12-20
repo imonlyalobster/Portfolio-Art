@@ -10,23 +10,55 @@ import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { SITE } from '../data/site';
 import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, tr, ui, type Locale } from '../i18n';
-import { PROJECT_DISCIPLINES as DISCIPLINES } from '../data/disciplines';
+import { PROJECT_DISCIPLINES as DISCIPLINES, GROUPS } from '../data/disciplines';
+import { getCollection } from 'astro:content';
 
-interface Props { lang: Locale; title?: string; description?: string; section?: string; discipline?: string }
-const { lang, title, description, section, discipline } = Astro.props;
+interface Props { lang: Locale; title?: string; description?: string; section?: string; discipline?: string; sub?: string; page?: string }
+const { lang, title, description, section, discipline, sub, page } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE.name}` : SITE.name;
 const desc = description ?? SITE.tagline[lang as 'it' | 'en'] ?? SITE.tagline.en;
 
 // percorso della stessa pagina nelle altre lingue
 const rest = Astro.url.pathname.slice(BASE.length).replace(/^[a-z]{2}\//, '');
+// Primo livello: cinque voci, in ordine di priorità (lavoro fatto → suono → futuro → passato → chi sono)
 const nav = [
   { key: 'works', path: 'works' },
+  { key: 'radio', path: 'radio' },
   { key: 'research', path: 'research' },
   { key: 'archive', path: 'archive' },
   { key: 'about', path: 'about' },
-  { key: 'recognitions', path: 'recognitions' },
-  { key: 'contact', path: 'contact' },
 ] as const;
+
+// Secondo e terzo livello dei Progetti: gruppi → discipline → sottosezioni (solo quelle con contenuti)
+const works = await getCollection('works');
+const tree = GROUPS.map((g) => ({
+  ...g,
+  items: DISCIPLINES.filter((d) => d.group === g.id).map((d) => {
+    const list = works.filter((w) => w.data.discipline === d.id);
+    const archived = list.filter((w) => w.data.archive).length;
+    return {
+      ...d,
+      n: list.length - archived,
+      archived,
+      subs: d.subsections.map((s) => ({ ...s, n: list.filter((w) => w.data.subsection === s.id && !w.data.archive).length })).filter((s) => s.n > 0),
+    };
+  }),
+}));
+const numberOf = (id: string) => String(DISCIPLINES.findIndex((d) => d.id === id) + 1).padStart(2, '0');
+const current = tree.flatMap((g) => g.items).find((d) => d.id === discipline);
+
+// sottomenù delle altre sezioni
+const subMenus: Record<string, { key: string; path: string; label: string }[]> = {
+  research: [
+    { key: 'research', path: 'research', label: ui('research', lang) },
+    { key: 'furniture', path: 'research/furniture', label: ui('furniture', lang) },
+  ],
+  about: [
+    { key: 'about', path: 'about', label: ui('about', lang) },
+    { key: 'recognitions', path: 'recognitions', label: ui('recognitions', lang) },
+    { key: 'contact', path: 'contact', label: ui('contact', lang) },
+  ],
+};
 ---
 <!doctype html>
 <html lang={lang} data-dir={SITE.theme}>
@@ -79,20 +111,38 @@ const nav = [
       <ul class="tree">
         <li>
           <a href={href(lang, 'works')} aria-current={section === 'works' && !discipline ? 'page' : undefined}>{ui('works', lang)}</a>
-          <ul>
-            {DISCIPLINES.map((d, i) => (
-              <li><a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}><span class="meta">{String(i + 1).padStart(2, '0')}</span> {tr(d.label, lang)}</a></li>
-            ))}
-          </ul>
+          {tree.map((g) => (
+            <div class="grp">
+              <p class="label">{tr(g.label, lang)}</p>
+              <ul>
+                {g.items.map((d) => (
+                  <li>
+                    <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id && !sub ? 'page' : undefined}><span class="meta">{numberOf(d.id)}</span> {tr(d.label, lang)} <span class="meta">{d.n || ''}</span></a>
+                    {(d.subs.length > 1 || d.archived > 0) && (
+                      <ul class="leaf">
+                        {d.archived > 0 && <li><a href={href(lang, `works/${d.id}`) + '#archive'}>{ui('archive', lang)} <span class="meta">{d.archived}</span></a></li>}
+                        {d.subs.length > 1 && d.subs.map((x) => <li><a href={href(lang, `works/${d.id}`) + `#${x.id}`} aria-current={discipline === d.id && sub === x.id ? 'page' : undefined}>{tr(x.label, lang)} <span class="meta">{x.n}</span></a></li>)}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </li>
+        <li><a href={href(lang, 'radio')} aria-current={section === 'radio' ? 'page' : undefined}>{ui('radio', lang)}</a></li>
         <li>
-          <a href={href(lang, 'research')} aria-current={section === 'research' ? 'page' : undefined}>{ui('research', lang)}</a>
-          <ul><li><a href={href(lang, 'research/furniture')}>{ui('furniture', lang)}</a></li></ul>
+          <a href={href(lang, 'research')} aria-current={section === 'research' && page !== 'furniture' ? 'page' : undefined}>{ui('research', lang)}</a>
+          <ul><li><a href={href(lang, 'research/furniture')} aria-current={page === 'furniture' ? 'page' : undefined}>{ui('furniture', lang)}</a></li></ul>
         </li>
         <li><a href={href(lang, 'archive')} aria-current={section === 'archive' ? 'page' : undefined}>{ui('archive', lang)}</a></li>
-        <li><a href={href(lang, 'about')} aria-current={section === 'about' ? 'page' : undefined}>{ui('about', lang)}</a></li>
-        <li><a href={href(lang, 'recognitions')} aria-current={section === 'recognitions' ? 'page' : undefined}>{ui('recognitions', lang)}</a></li>
-        <li><a href={href(lang, 'contact')} aria-current={section === 'contact' ? 'page' : undefined}>{ui('contact', lang)}</a></li>
+        <li>
+          <a href={href(lang, 'about')} aria-current={section === 'about' && (!page || page === 'about') ? 'page' : undefined}>{ui('about', lang)}</a>
+          <ul>
+            <li><a href={href(lang, 'recognitions')} aria-current={page === 'recognitions' ? 'page' : undefined}>{ui('recognitions', lang)}</a></li>
+            <li><a href={href(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{ui('contact', lang)}</a></li>
+          </ul>
+        </li>
       </ul>
       <p class="langs-m" style="display:flex;gap:14px;margin-top:20px;font-family:var(--font-meta);font-size:13px">
         {ACTIVE_LOCALES.map((l) => <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>)}
@@ -101,9 +151,28 @@ const nav = [
 
     {section === 'works' && (
       <nav class="subnav" aria-label={ui('works', lang)}>
-        <div class="wrap">
+        <div class="wrap level2">
           <a href={href(lang, 'works')} aria-current={!discipline ? 'page' : undefined}>{ui('all', lang)}</a>
-          {DISCIPLINES.map((d) => <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}>{tr(d.label, lang)}</a>)}
+          {tree.map((g) => (
+            <span class="grp">
+              <span class="label">{tr(g.label, lang)}</span>
+              {g.items.map((d) => <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}><span class="num">{numberOf(d.id)}</span> {tr(d.label, lang)}</a>)}
+            </span>
+          ))}
+        </div>
+        {current && (current.subs.length > 1 || current.archived > 0) && (
+          <div class="wrap level3">
+            <span class="label">↳ {tr(current.label, lang)}</span>
+            {current.archived > 0 && <a href={href(lang, `works/${current.id}`) + '#archive'} data-hash="archive">{ui('archive', lang)} · {current.archived}</a>}
+            {current.subs.length > 1 && current.subs.map((x) => <a href={href(lang, `works/${current.id}`) + `#${x.id}`} data-hash={x.id} aria-current={sub === x.id ? 'page' : undefined}>{tr(x.label, lang)} · {x.n}</a>)}
+          </div>
+        )}
+      </nav>
+    )}
+    {section && subMenus[section] && (
+      <nav class="subnav" aria-label={ui(section as any, lang)}>
+        <div class="wrap level2">
+          {subMenus[section].map((m) => <a href={href(lang, m.path)} aria-current={(page ?? section) === m.key ? 'page' : undefined}>{m.label}</a>)}
         </div>
       </nav>
     )}
@@ -116,6 +185,14 @@ const nav = [
         <span class="meta"><a href={href(lang, 'contact')}>{ui('contact', lang)}</a> · <a href={asset(SITE.portfolioPdf)}>{ui('portfolioPdf', lang)}</a></span>
       </div>
     </footer>
+
+    <dialog class="lightbox" aria-label={ui('view', lang)}>
+      <img alt="" />
+      <p class="meta lb-cap"></p>
+      <button type="button" class="tool lb-close" aria-label={ui('close', lang)}>✕</button>
+      <button type="button" class="tool lb-prev" aria-label={ui('prev', lang)}>←</button>
+      <button type="button" class="tool lb-next" aria-label={ui('next', lang)}>→</button>
+    </dialog>
 
     {SITE.SHOW_DEVICE_PREVIEW && (
       <dialog class="device" aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>
@@ -165,6 +242,35 @@ const nav = [
         document.body.classList.toggle('menu-open', open);
       });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mbtn?.getAttribute('aria-expanded') === 'true') mbtn.click(); });
+
+      // Ingrandimento: un clic su un'immagine di un progetto la apre intera, senza ritagli
+      const lb = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+      const zoomables = () => [...document.querySelectorAll<HTMLImageElement>('[data-zoom] .ph img')];
+      let idx = 0;
+      const show = (i: number) => {
+        const list = zoomables(); if (!lb || !list.length) return;
+        idx = (i + list.length) % list.length;
+        const img = list[idx];
+        (lb.querySelector('img') as HTMLImageElement).src = img.currentSrc || img.src;
+        (lb.querySelector('img') as HTMLImageElement).alt = img.alt;
+        const cap = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt || '';
+        (lb.querySelector('.lb-cap') as HTMLElement).textContent = `${idx + 1} / ${list.length}${cap ? ' · ' + cap : ''}`;
+        if (!lb.open) lb.showModal();
+      };
+      document.addEventListener('click', (e) => {
+        const img = (e.target as HTMLElement).closest<HTMLImageElement>('[data-zoom] .ph img');
+        if (!img) return;
+        e.preventDefault();
+        show(zoomables().indexOf(img));
+      });
+      lb?.querySelector('.lb-close')?.addEventListener('click', () => lb.close());
+      lb?.querySelector('.lb-prev')?.addEventListener('click', () => show(idx - 1));
+      lb?.querySelector('.lb-next')?.addEventListener('click', () => show(idx + 1));
+      lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+      lb?.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+      let x0 = 0;
+      lb?.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      lb?.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
 
       // Tema chiaro/scuro
       root.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {

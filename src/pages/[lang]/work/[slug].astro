@@ -27,8 +27,8 @@ const specs = [
   [ui('status', lang), ui(d.status, lang)],
 ].filter(([, v]) => v);
 ---
-<Base lang={lang} title={tr(d.title, lang)} description={tr(d.summary, lang)} section="works" discipline={d.discipline}>
-  <article class="wrap">
+<Base lang={lang} title={tr(d.title, lang)} description={tr(d.summary, lang)} section={getDiscipline(d.discipline)?.inProjects === false ? "archive" : "works"} discipline={d.discipline} sub={d.subsection}>
+  <article class="wrap" data-zoom>
     <header class="work-head">
       <p class="label">
         <a href={href(lang, disc.inProjects === false ? 'archive' : `works/${disc.id}`)}>{disc.inProjects === false ? ui('archive', lang) : tr(disc.label, lang)}</a>{sub && <> / {tr(sub.label, lang)}</>}
@@ -50,6 +50,12 @@ const specs = [
             {paras(tr(d.concept, lang)).map((p) => <p>{p}</p>)}
           </section>
         )}
+        {!d.embargo && d.process.length > 0 && (
+          <section class="process">
+            <p class="label">{d.process.length === 1 && d.process[0].caption ? tr(d.process[0].caption, lang) : ui('process', lang)}</p>
+            <div class="gallery">{d.process.map((m: any) => <Media item={d.process.length === 1 ? { ...m, caption: undefined } : m} lang={lang} />)}</div>
+          </section>
+        )}
         {!d.embargo && d.gallery.length > 0 && <div class="gallery">{d.gallery.map((m: any) => <Media item={m} lang={lang} />)}</div>}
         {d.printPick && (
           <section class="section">
@@ -66,12 +72,6 @@ const specs = [
                 <figcaption class="meta" style="margin-top:6px">{m.label ? tr(m.label, lang) : ui(`mk-${m.variant}` as any, lang)}</figcaption>
               </figure>
             ))}</div>
-          </section>
-        )}
-        {!d.embargo && d.process.length > 0 && (
-          <section class="section">
-            <p class="label">{ui('process', lang)}</p>
-            <div class="grid">{d.process.map((m: any) => <Media item={m} lang={lang} ratio="4 / 3" />)}</div>
           </section>
         )}
       </div>

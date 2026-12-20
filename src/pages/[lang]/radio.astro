@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import { EPISODES, LIVE, SOUNDCLOUD } from '../../data/radio';
+import { langPaths } from '../../lib/content';
+import { tr, ui, href, type Locale } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const it = lang === 'it';
+const fmt = (d: string) => new Date(d).toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const nTracks = LIVE.reduce((s, e) => s + e.tracks.length, 0);
+---
+<Base lang={lang} title={ui('radio', lang)} section="radio">
+  <section class="hero wrap" style="padding-bottom:20px">
+    <p class="label">rumore b · SoundCloud</p>
+    <h1>{it ? 'Radio rumore' : 'Radio rumore'}</h1>
+    <p class="lead">{it
+      ? 'Il suono di rumore b: puntate con interviste e mix, e le registrazioni dei set dal vivo delle nostre serate. Si ascolta qui o direttamente su SoundCloud.'
+      : 'The sound of rumore b: episodes with interviews and mixes, and recordings of the live sets from our nights. Listen here or straight on SoundCloud.'}</p>
+    <p style="margin-top:20px"><a class="tag accent" style="font-size:12px;padding:8px 12px;text-decoration:none" href={SOUNDCLOUD}>{ui('onSoundcloud', lang)} ↗</a></p>
+  </section>
+
+  <section class="wrap" data-radio>
+    <div class="chips" role="group">
+      <button type="button" data-k="" aria-pressed="true">{ui('all', lang)}</button>
+      <button type="button" data-k="ep" aria-pressed="false">{ui('episodes', lang)} · {EPISODES.length}</button>
+      <button type="button" data-k="live" aria-pressed="false">{ui('liveSets', lang)} · {nTracks}</button>
+    </div>
+
+    <div data-kind="ep" class="section" style="padding-top:24px">
+      <div class="section-head"><h2>{ui('episodes', lang)}</h2><span class="meta">{it ? 'interviste e mix' : 'interviews and mixes'}</span></div>
+      {EPISODES.map((e) => (
+        <div class="track">
+          <span class="meta">RR {String(e.n).padStart(2, '0')}</span>
+          <span class="who">{e.artist}</span>
+          <span class="meta">{fmt(e.date)}</span>
+          <span class="acts">
+            <button type="button" class="tool play" data-src={e.url} data-h="166" aria-label={`${ui('listen', lang)}: ${e.artist}`}>▶</button>
+            <a class="meta" href={e.url}>SoundCloud ↗</a>
+          </span>
+          <div class="player"></div>
+        </div>
+      ))}
+    </div>
+
+    <div data-kind="live" class="section">
+      <div class="section-head"><h2>{ui('liveSets', lang)}</h2><span class="meta">{LIVE.length} {it ? 'serate' : 'nights'}</span></div>
+      {LIVE.map((ev) => (
+        <article class="night">
+          <header>
+            <h3>{tr(ev.title, lang)}</h3>
+            <span class="acts">
+              {ev.project && <a class="meta" href={href(lang, `work/${ev.project}`)}>{it ? 'Il progetto' : 'The project'} →</a>}
+              {ev.set && <button type="button" class="tag play" data-src={ev.set} data-h="352">{ui('listenSet', lang)} ▶</button>}
+            </span>
+          </header>
+          <div class="player"></div>
+          {ev.tracks.map((t) => (
+            <div class="track">
+              <span class="meta">live</span>
+              <span class="who">{t.artist}</span>
+              <span></span>
+              <span class="acts">
+                <button type="button" class="tool play" data-src={t.url} data-h="166" aria-label={`${ui('listen', lang)}: ${t.artist}`}>▶</button>
+                <a class="meta" href={t.url}>SoundCloud ↗</a>
+              </span>
+              <div class="player"></div>
+            </div>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import { setAmbient } from '../../scripts/ambient';
+    const root = document.querySelector<HTMLElement>('[data-radio]')!;
+    // il lettore SoundCloud si carica solo al clic (la pagina resta leggera)
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button.play');
+      if (b) {
+        const box = (b.closest('.track') ?? b.closest('.night'))!.querySelector<HTMLElement>(':scope > .player')!;
+        if (box.firstChild) { box.innerHTML = ''; b.classList.remove('on'); return; }
+        root.querySelectorAll('.player').forEach((p) => (p.innerHTML = ''));
+        root.querySelectorAll('button.play.on').forEach((x) => x.classList.remove('on'));
+        const url = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(b.dataset.src!) +
+          '&color=%23ff4f00&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false';
+        const f = document.createElement('iframe');
+        f.src = url; f.height = b.dataset.h!; f.width = '100%'; f.allow = 'autoplay'; f.title = 'SoundCloud'; f.loading = 'lazy';
+        f.style.border = '0';
+        box.appendChild(f); b.classList.add('on');
+        setAmbient(false); // spegne il sottofondo ambient mentre suona la radio
+        return;
+      }
+      const k = (e.target as HTMLElement).closest<HTMLButtonElement>('.chips button');
+      if (k) {
+        root.querySelectorAll('.chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === k)));
+        root.querySelectorAll<HTMLElement>('[data-kind]').forEach((s) => (s.hidden = !!k.dataset.k && s.dataset.kind !== k.dataset.k));
+      }
+    });
+  </script>
+</Base>
