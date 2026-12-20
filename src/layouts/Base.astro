@@ -66,6 +66,7 @@ const nav = [
           <button type="button" class="tool" data-mode-toggle aria-label={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'} title={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'}>◐</button>
           {SITE.SHOW_DEVICE_PREVIEW && <button type="button" class="tool" data-device-open aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'} title={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>▯</button>}
         </div>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">{lang === 'it' ? 'Menù' : 'Menu'}</button>
         <div class="langs">
           {ACTIVE_LOCALES.map((l) => (
             <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>
@@ -73,6 +74,30 @@ const nav = [
         </div>
       </div>
     </header>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label={lang === 'it' ? 'Menù' : 'Menu'} hidden>
+      <ul class="tree">
+        <li>
+          <a href={href(lang, 'works')} aria-current={section === 'works' && !discipline ? 'page' : undefined}>{ui('works', lang)}</a>
+          <ul>
+            {DISCIPLINES.map((d, i) => (
+              <li><a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}><span class="meta">{String(i + 1).padStart(2, '0')}</span> {tr(d.label, lang)}</a></li>
+            ))}
+          </ul>
+        </li>
+        <li>
+          <a href={href(lang, 'research')} aria-current={section === 'research' ? 'page' : undefined}>{ui('research', lang)}</a>
+          <ul><li><a href={href(lang, 'research/furniture')}>{ui('furniture', lang)}</a></li></ul>
+        </li>
+        <li><a href={href(lang, 'archive')} aria-current={section === 'archive' ? 'page' : undefined}>{ui('archive', lang)}</a></li>
+        <li><a href={href(lang, 'about')} aria-current={section === 'about' ? 'page' : undefined}>{ui('about', lang)}</a></li>
+        <li><a href={href(lang, 'recognitions')} aria-current={section === 'recognitions' ? 'page' : undefined}>{ui('recognitions', lang)}</a></li>
+        <li><a href={href(lang, 'contact')} aria-current={section === 'contact' ? 'page' : undefined}>{ui('contact', lang)}</a></li>
+      </ul>
+      <p class="langs-m" style="display:flex;gap:14px;margin-top:20px;font-family:var(--font-meta);font-size:13px">
+        {ACTIVE_LOCALES.map((l) => <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>)}
+      </p>
+    </nav>
 
     {section === 'works' && (
       <nav class="subnav" aria-label={ui('works', lang)}>
@@ -129,6 +154,17 @@ const nav = [
         sync();
       });
       sync();
+
+      // Menù su schermi piccoli: albero delle sezioni a tutta pagina
+      const mbtn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const mmenu = document.getElementById('mobile-menu');
+      mbtn?.addEventListener('click', () => {
+        const open = mbtn.getAttribute('aria-expanded') !== 'true';
+        mbtn.setAttribute('aria-expanded', String(open));
+        if (mmenu) mmenu.hidden = !open;
+        document.body.classList.toggle('menu-open', open);
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mbtn?.getAttribute('aria-expanded') === 'true') mbtn.click(); });
 
       // Tema chiaro/scuro
       root.querySelector('[data-mode-toggle]')?.addEventListener('click', () => {

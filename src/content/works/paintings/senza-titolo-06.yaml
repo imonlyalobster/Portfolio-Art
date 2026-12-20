@@ -1,9 +1,9 @@
 title:
-  it: Senza titolo 02
-  en: Untitled 02
+  it: Senza titolo 06
+  en: Untitled 06
 year: 2023
 discipline: paintings
-order: 2
+order: 94
 featured: false
 summary:
   it: Acrilico e resina su tela, 50 × 70 cm. Realizzato a novembre 2023.
@@ -17,7 +17,7 @@ palette:
 - '#070608'
 - '#F4F2F0'
 cover:
-  src: /media/senza-titolo-50x70-2023/01.jpg
+  src: /media/senza-titolo-50x70-2023/01-cover.jpg
 gallery:
 - src: /media/senza-titolo-50x70-2023/02.jpg
 - src: /media/senza-titolo-50x70-2023/03.jpg

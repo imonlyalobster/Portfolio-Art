@@ -1,0 +1,50 @@
+title:
+  it: Reti neurali
+  en: Neural networks
+year: 2025
+discipline: installations
+subsection: environmental
+context: rumore-b
+featured: true
+summary:
+  it: 'Installazione ambientale di rumore b: una rete di fili tesi, sfere sospese, proiezioni, televisori e laser nel buio.'
+  en: 'An environmental installation by rumore b: a web of taut threads, hanging spheres, projections, televisions and lasers in the dark.'
+concept:
+  it: Le reti neurali sono alla base del nostro pensiero. Le infinite interazioni tra neuroni si concretizzano in ogni gesto e decisione. Le comunità si fondano sullo stesso principio. Sta a noi sceglierne la forma.
+  en: Neural networks underlie our thinking. The endless interactions between neurons take shape in every gesture and decision. Communities are founded on the same principle. It is up to us to choose their form.
+medium:
+  it: Fili, sfere, proiezioni, televisori, laser
+  en: Threads, spheres, projections, televisions, laser
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: Ardeide Studio
+  role:
+    it: ringraziamenti
+    en: thanks
+  url: https://www.instagram.com/ardeidestudio/
+cover: &id001
+  src: /media/reti-neurali-2025/03.jpg
+gallery:
+- src: /media/reti-neurali-2025/01.jpg
+- src: /media/reti-neurali-2025/02.jpg
+- *id001
+- src: /media/reti-neurali-2025/04.jpg
+- src: /media/reti-neurali-2025/05.jpg
+- src: /media/reti-neurali-2025/06.jpg
+- src: /media/reti-neurali-2025/07.jpg
+- src: /media/reti-neurali-2025/08.jpg
+- src: /media/reti-neurali-2025/09.mp4
+  poster: /media/reti-neurali-2025/09-poster.jpg
+  kind: video
+- src: /media/reti-neurali-2025/10.mp4
+  poster: /media/reti-neurali-2025/10-poster.jpg
+  kind: video
+- src: /media/reti-neurali-2025/11.mp4
+  poster: /media/reti-neurali-2025/11-poster.jpg
+  kind: video
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DEknHfAIYNs/

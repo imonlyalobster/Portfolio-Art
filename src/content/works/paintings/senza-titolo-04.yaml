@@ -1,0 +1,21 @@
+title:
+  it: Senza titolo 04
+  en: Untitled 04
+year: 2021
+discipline: paintings
+summary:
+  it: Acrilico su tela, inizio 2021. Misure e dettagli da completare.
+  en: Acrylic on canvas, early 2021. Size and details to be added.
+medium:
+  it: Acrilico su tela
+  en: Acrylic on canvas
+palette:
+- '#E4DFD4'
+- '#11110F'
+- '#151513'
+- '#D3CCC1'
+- '#211E1B'
+cover:
+  src: /media/senza-titolo-04/01.jpg
+order: 96
+featured: false

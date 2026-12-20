@@ -1,0 +1,21 @@
+title:
+  it: Senza titolo 02
+  en: Untitled 02
+year: 2020
+discipline: paintings
+summary:
+  it: Campiture geometriche, colature rosa e strisce di pellicola; la scritta «Sound check» attraversa il rosso. Novembre 2020.
+  en: Geometric fields, pink drips and strips of film; the words "Sound check" cross the red. November 2020.
+medium:
+  it: Acrilico, glitter e pellicola fotografica su tela
+  en: Acrylic, glitter and photographic film on canvas
+palette:
+- '#251511'
+- '#7CB5B6'
+- '#B7111D'
+- '#AF758D'
+- '#C3CABC'
+cover:
+  src: /media/senza-titolo-02/01.jpg
+order: 98
+featured: false

@@ -26,6 +26,7 @@ export const DISCIPLINES = [
     subsections: [
       { id: 'sound-system', label: { it: 'Impianti sonori', en: 'Sound systems' } },
       { id: 'street-parade', label: { it: 'Cortei sonori', en: 'Street parades' } },
+      { id: 'environmental', label: { it: 'Installazioni ambientali', en: 'Environmental installations' } },
       { id: 'sculptures-objects', label: { it: 'Sculture e oggetti', en: 'Sculptures and objects' } },
       { id: 'residencies', label: { it: 'Residenze', en: 'Residencies' } },
     ],

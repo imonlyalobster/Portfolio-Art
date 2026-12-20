@@ -6,8 +6,8 @@ discipline: installations
 subsection: sound-system
 context: rumore-b
 summary:
-  it: 'Festival Origini Future a Habitat, luglio 2025: giorni di musica, laboratori e vita in comune.'
-  en: 'Origini Future festival at Habitat, July 2025: days of music, workshops and shared life.'
+  it: 'Festival Origini Future a Habitat, luglio 2025, con migarden e rumore b: giorni nel bosco, musica sull''impianto di rumore b, laboratori e una mappa per orientarsi.'
+  en: 'Origini Future festival at Habitat, July 2025, with migarden and rumore b: days in the woods, music on the rumore b sound system, workshops and a map to find your way.'
 medium:
   it: Impianto sonoro autocostruito, musica dal vivo
   en: Self-built sound system, live music
@@ -25,8 +25,60 @@ credits:
 - name: habitattt.it
   url: https://www.instagram.com/habitattt.it/
 cover:
-  src: /media/origini-future-2025/01.jpg
+  src: /media/origini-future-2025/festival/03.jpg
 gallery:
+- src: /media/origini-future-2025/festival/01.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/02.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/03.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/04.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/05.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/06.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/07.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/08.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/09.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/10.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/11.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/12.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
+- src: /media/origini-future-2025/festival/13.jpg
+  caption:
+    it: 'Foto: @analochico'
+    en: 'Photo: @analochico'
 - src: /media/origini-future-2025/01.jpg
 - src: /media/origini-future-2025/02.jpg
 - src: /media/origini-future-2025/03.jpg
@@ -55,3 +107,19 @@ links:
     it: Post originale
     en: Original post
   url: https://www.instagram.com/p/DMh47sEoqal/
+- label:
+    it: Mappa (post)
+    en: Map (post)
+  url: https://www.instagram.com/p/DMNBUe2tRry/
+- label:
+    it: Festival (post)
+    en: Festival (post)
+  url: https://www.instagram.com/p/DMdqcRNtF95/
+process:
+- src: /media/origini-future-2025/mappa/01.jpg
+  caption:
+    it: Mappa del festival
+    en: Festival map
+  alt:
+    it: Mappa illustrata del festival Origini Future a Habitat
+    en: Illustrated map of the Origini Future festival at Habitat

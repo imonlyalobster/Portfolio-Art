@@ -1,0 +1,21 @@
+title:
+  it: Senza titolo 03
+  en: Untitled 03
+year: 2020
+discipline: paintings
+summary:
+  it: Acrilico su tela, novembre 2020. Misure e dettagli da completare.
+  en: Acrylic on canvas, November 2020. Size and details to be added.
+medium:
+  it: Acrilico su tela
+  en: Acrylic on canvas
+palette:
+- '#F85F7F'
+- '#193886'
+- '#42242F'
+- '#F7768F'
+- '#223B81'
+cover:
+  src: /media/senza-titolo-03/01.jpg
+order: 97
+featured: false

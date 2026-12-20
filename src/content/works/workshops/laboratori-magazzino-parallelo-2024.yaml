@@ -1,0 +1,47 @@
+# Generato dall'inventario Instagram: rivedere titolo, testi e crediti.
+title:
+  it: Laboratori al Magazzino Parallelo
+  en: Workshops at Magazzino Parallelo
+year: 2024
+discipline: workshops
+subsection: knowledge-sharing
+context: rumore-b
+summary:
+  it: 'Serata a cura di rumore b, 20 dicembre 2024: due laboratori (autodifesa transfemminista; stampa con la Temporary Printing Unit di Habitat), cena di autofinanziamento e musica.'
+  en: 'An evening curated by rumore b, 20 December 2024: two workshops (transfeminist self-defence; printing with Habitat''s Temporary Printing Unit), a fundraising dinner and music.'
+concept:
+  it: 'Dalle 18 alle 20, due laboratori a posti limitati: «Autodifesa transfemminista» con Valentina Goutet e «TPU – Temporary Printing Unit» con Habitat. Poi «Rumore in padella», cena vegetariana di autofinanziamento, e musica di rumore b fino a tardi.'
+  en: 'From 6 to 8 pm, two workshops with limited places: "Transfeminist self-defence" with Valentina Goutet and "TPU – Temporary Printing Unit" with Habitat. Then "Rumore in padella", a vegetarian fundraising dinner, and music by rumore b until late.'
+place: Magazzino Parallelo, Cesena
+event:
+  it: 20 dicembre 2024
+  en: 20 December 2024
+credits:
+- name: rumore b
+  role:
+    it: cura
+    en: curation
+  url: https://www.instagram.com/rumore_b_/
+- name: Valentina Goutet
+  role:
+    it: laboratorio di autodifesa
+    en: self-defence workshop
+  url: https://www.instagram.com/ninitegou/
+- name: Habitat
+  role:
+    it: laboratorio di stampa
+    en: printing workshop
+  url: https://www.instagram.com/habitattt.it/
+- name: Magazzino Parallelo
+  url: https://www.instagram.com/magazzinoparallelo/
+cover:
+  src: /media/laboratori-magazzino-parallelo-2024/01.jpg
+gallery:
+- src: /media/laboratori-magazzino-parallelo-2024/02.jpg
+- src: /media/laboratori-magazzino-parallelo-2024/03.jpg
+- src: /media/laboratori-magazzino-parallelo-2024/04.jpg
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DDKwKCaqzlv/

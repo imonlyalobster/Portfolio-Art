@@ -21,21 +21,22 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
   </section>
 
   <section class="wrap" data-filter>
-    {subs.length > 1 && (
+    {(subs.length > 1 || archived.length > 0) && (
       <div class="chips" role="group">
         <button type="button" data-sub="" aria-pressed="true">{ui('all', lang)}</button>
-        {subs.map((s) => <button type="button" data-sub={s.id} aria-pressed="false">{tr(s.label, lang)}</button>)}
+        {archived.length > 0 && <button type="button" data-sub="__archive" aria-pressed="false">{ui('archive', lang)} · {archived.length}</button>}
+        {subs.length > 1 && subs.map((s) => <button type="button" data-sub={s.id} aria-pressed="false">{tr(s.label, lang)}</button>)}
       </div>
     )}
     {works.length > 0 && (
       <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''}><WorkCard work={w} lang={lang} /></div>)}</div>
     )}
     {archived.length > 0 && (
-      <div class:list={[{ section: works.length > 0 }]}>
+      <div class:list={[{ section: works.length > 0 }]} data-archive-block>
         <div class="section-head"><h2 style="font-size:clamp(1.3rem,3vw,2rem)">{ui('archive', lang)}</h2><span class="meta">{archived.length}</span></div>
         <div class="mini">
           {archived.map((w) => (
-            <a href={href(lang, `work/${w.id}`)} data-item data-sub={w.data.subsection ?? ''}>
+            <a href={href(lang, `work/${w.id}`)} data-item data-archived data-sub={w.data.subsection ?? ''}>
               <Media item={w.data.cover} lang={lang} label={String(w.data.year)} ratio="1" />
               <span class="t">{tr(w.data.title, lang)}</span>
             </a>
@@ -51,9 +52,13 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
       const btns = root.querySelectorAll<HTMLButtonElement>('.chips button');
       btns.forEach((b) => b.addEventListener('click', () => {
         btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        const v = b.dataset.sub;
         root.querySelectorAll<HTMLElement>('[data-item]').forEach((it) => {
-          it.hidden = !!b.dataset.sub && it.dataset.sub !== b.dataset.sub;
+          const arch = it.hasAttribute('data-archived');
+          it.hidden = v === '__archive' ? !arch : !!v && it.dataset.sub !== v;
         });
+        const block = root.querySelector<HTMLElement>('[data-archive-block]');
+        if (block) block.hidden = !!v && v !== '__archive' && !block.querySelector('[data-item]:not([hidden])');
       }));
     });
   </script>

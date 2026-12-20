@@ -1,0 +1,21 @@
+title:
+  it: Senza titolo 01
+  en: Untitled 01
+year: 2020
+discipline: paintings
+summary:
+  it: Volti tracciati a pennellate bianche su fondo nero, tra campi di rosso e turchese. Giugno 2020.
+  en: Faces drawn in white brushstrokes on black, between fields of red and turquoise. June 2020.
+medium:
+  it: Acrilico su tela
+  en: Acrylic on canvas
+palette:
+- '#B2B7B2'
+- '#27211E'
+- '#726966'
+- '#3A3230'
+- '#7E2C27'
+cover:
+  src: /media/senza-titolo-01/01.jpg
+order: 99
+featured: false

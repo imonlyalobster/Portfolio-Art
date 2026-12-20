@@ -10,7 +10,7 @@ medium:
   it: Grafica digitale, manifesto
   en: Digital graphics, poster
 cover: &id001
-  src: /media/cofo-001/03.jpg
+  src: /media/cofo-001/03-cover.jpg
 gallery:
 - src: /media/cofo-001/01.jpg
 - src: /media/cofo-001/02.jpg
