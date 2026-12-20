@@ -8,7 +8,8 @@ import { tr, ui, href, asset, type Locale } from '../../i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const archived = await getWorks({ archive: true });
-const journeys = archived.filter((w) => w.data.discipline === 'photography');
+// solo i viaggi con un luogo (geotag): sono quelli che entrano in mappa
+const journeys = archived.filter((w) => w.data.discipline === 'photography' && w.data.trip?.coords);
 const others = archived.filter((w) => w.data.discipline !== 'photography');
 const years = [...new Set(journeys.map((w) => String(w.data.year)))].sort().reverse();
 
@@ -36,7 +37,7 @@ const labels = { photos: ui('photos', lang), open: lang === 'it' ? 'Apri la seri
   </section>
 
   <section class="wrap">
-    <div class="section-head"><h2>{ui('journeysMap', lang)}</h2><span class="meta">{points.length} / {journeys.length}</span></div>
+    <div class="section-head"><h2>{ui('journeysMap', lang)}</h2><span class="meta">{points.length}</span></div>
     <div class="chips" role="group" data-years>
       <button type="button" data-y="" aria-pressed="true">{ui('all', lang)}</button>
       {years.map((y) => <button type="button" data-y={y} aria-pressed="false">{y}</button>)}
@@ -51,7 +52,6 @@ const labels = { photos: ui('photos', lang), open: lang === 'it' ? 'Apri la seri
         <a href={href(lang, `work/${w.id}`)} data-year={String(w.data.year)}>
           <Media item={w.data.cover} lang={lang} label={String(w.data.year)} ratio="1" />
           <span class="t">{tr(w.data.title, lang)}</span>
-          {!w.data.trip?.place && <span class="meta">{ui('noPlace', lang)}</span>}
         </a>
       ))}
     </div>
