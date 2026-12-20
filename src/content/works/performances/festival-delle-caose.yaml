@@ -1,16 +1,25 @@
 title:
-  it: Rumore dorato · Festival delle Caose
-  en: Golden Noise · Festival delle Caose
+  it: Cronotropismo
+  en: Cronotropismo
 year: 2026
 discipline: performances
 context: rumore-b
 featured: true
 order: 1
 summary:
-  it: 'Azione sonora e visiva di rumore b per la prima edizione del Festival delle Caose, a Cesena: un cerchio lento di foglie, suono dal vivo e luce calda nel buio.'
-  en: 'A sound and visual action by rumore b for the first edition of the Festival delle Caose in Cesena: a slow circle of leaves, live sound and warm light in the dark.'
+  it: 'Performance e coreografia rituale di rumore b per la prima edizione del Festival delle Caose, a Cesena: poca luce, suoni ripetuti e un cerchio in cui chiunque può entrare, ballare o restare a guardare.'
+  en: 'A ritual performance and choreography by rumore b for the first Festival delle Caose in Cesena: dim light, repeated sounds and a circle anyone can enter, dance in or simply watch.'
 concept:
-  it: 'Giovedì 15 ottobre 2026 si è tenuta la prima edizione del Festival delle Caose, curato da Filippo Mazzoni. Il nostro intervento è partito da questo testo.
+  it: 'Cronotropismo è uno spazio rituale attraversabile da tutte e tutti: poca luce e suoni ripetuti sono la base per un ballo che prova a essere esplorazione interiore, fatto di rotazione, movimenti lenti e ripetitivi, con l''obiettivo di risvegliare la memoria emotiva e richiamare un frangente della propria vita. Non ci sono palco né personaggi: rumore b apre il cerchio e lo tiene, e chiunque può entrare, uscire, ballare o restare a guardare. Dopo circa un''ora e mezza la musica scende e lo spazio viene restituito al festival come zona di decompressione aperta a tutti, per restare in compagnia, in silenzio o in condivisione libera.
+
+
+    L''atto: il cronotopo vissuto. Il cronotopo («tempo-spazio») viene da Michail Bachtin: tempo e spazio non sono contenitori neutri, ma strutture che plasmano l''esperienza. Nella Russia del primo Novecento anche Stanislavskij arrivò alla stessa intuizione sul piano pratico: le «circostanze date» del suo Sistema collocano l''attore in coordinate precise di tempo e spazio, costruendo un cronotopo vissuto dall''interno.
+
+
+    Cronotropismo porta questo dispositivo dal teatro al cerchio: lo spazio rituale è il cronotopo di chi partecipa. Il tempo-ritmo stanislavskiano diventa un ritmo collettivo antiorario, un''energia concentrica che cresce attraverso dieci corpi-memoria. L''atto lavora su quattro direttrici: ridefinirsi uscendo dal contesto; la memoria individuale come affondo collettivo; spogliarsi del personaggio per una reincarnazione; la privazione sensoriale come esercizio di minimalismo espressivo e introspettivo.
+
+
+    Il testo che ha aperto il cerchio:
 
 
     Gira al senso dei sogni,
@@ -46,10 +55,17 @@ concept:
 
     una culla di foglie nel cerchio
 
-    del silenzio del rumore
+    del silenzio del rumore'
+  en: 'Cronotropismo is a ritual space open to everyone: dim light and repeated sounds are the ground for a dance that tries to be an inner exploration, made of rotation and slow, repetitive movements, aiming to awaken emotional memory and recall a moment of one''s own life. There is no stage and there are no characters: rumore b opens the circle and holds it, and anyone can come in, leave, dance or simply watch. After about an hour and a half the music fades and the space is handed back to the festival as a decompression zone open to all, to stay together, in silence or in free sharing.
 
-    '
-  en: 'On Thursday 15 October 2026 the Festival delle Caose held its first edition, curated by Filippo Mazzoni. Our piece started from this text (English rendering of the Italian original).
+
+    The act: the lived chronotope. The chronotope ("time-space") comes from Mikhail Bakhtin: time and space are not neutral containers but structures that shape experience. In early twentieth-century Russia, Stanislavski reached the same insight in practice: the "given circumstances" of his System place the actor in precise coordinates of time and space, building a chronotope lived from within.
+
+
+    Cronotropismo moves this device from the theatre to the circle: the ritual space is the participant''s chronotope. Stanislavski''s tempo-rhythm becomes a collective anticlockwise rhythm, a concentric energy that builds through ten memory-bodies. The act works along four lines: redefining oneself by stepping out of context; individual memory as a collective plunge; shedding the character for a reincarnation; sensory deprivation as an exercise in expressive, introspective minimalism.
+
+
+    The text that opened the circle (English rendering of the Italian original):
 
 
     It turns towards the sense of dreams,
@@ -85,12 +101,10 @@ concept:
 
     a cradle of leaves in the circle
 
-    of the silence of noise
-
-    '
+    of the silence of noise'
 medium:
-  it: Suono dal vivo, luce, immagini in movimento
-  en: Live sound, light, moving image
+  it: Performance, coreografia rituale, suono dal vivo e luce
+  en: Performance, ritual choreography, live sound and light
 materials:
 - it: mixer
   en: mixer
@@ -173,3 +187,18 @@ links:
     it: Post originale
     en: Original post
   url: https://www.instagram.com/p/DffGjqUisvH/
+process:
+- src: /media/festival-delle-caose/flyer/01.jpg
+  caption:
+    it: Foglio di sala, fronte
+    en: Programme sheet, front
+  alt:
+    it: 'Foglio di sala di Cronotropismo: la poesia attorno a una figura in un cerchio'
+    en: 'Cronotropismo programme sheet: the poem around a figure in a circle'
+- src: /media/festival-delle-caose/flyer/02.jpg
+  caption:
+    it: 'Foglio di sala, retro: biografia, sinossi, atto'
+    en: 'Programme sheet, back: bio, synopsis, act'
+  alt:
+    it: Retro del foglio di sala con biografia, sinossi e atto
+    en: Back of the programme sheet with bio, synopsis and act

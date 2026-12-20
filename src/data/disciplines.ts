@@ -38,8 +38,8 @@ export const DISCIPLINES = [
     group: 'space',
     label: { it: 'Performance', en: 'Performances' },
     intro: {
-      it: 'Azioni dal vivo in cui suono, luce, parola e immagine si intrecciano. Il primo esperimento è nato per il Festival delle Caose.',
-      en: 'Live actions where sound, light, words and images interweave. The first experiment was made for the Festival delle Caose.',
+      it: 'Azioni dal vivo in cui suono, luce, parola e immagine si intrecciano. Il primo esperimento è Cronotropismo, nato per il Festival delle Caose.',
+      en: 'Live actions where sound, light, words and images interweave. The first experiment is Cronotropismo, made for the Festival delle Caose.',
     },
     subsections: [],
   },
