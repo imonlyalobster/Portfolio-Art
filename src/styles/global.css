@@ -411,3 +411,25 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
 .process { margin-bottom: 28px; }
 /* il secondo livello va a capo invece di scorrere */
 .subnav .wrap.level2, .subnav .wrap.level3 { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
+
+/* ---------- Progetti: tendine dei macrogruppi ---------- */
+.subnav .groups { flex-wrap: wrap; gap: 6px; }
+.dd { position: relative; }
+.dd summary { list-style: none; cursor: pointer; font-family: var(--font-meta); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 6px 10px; border: var(--rule); border-radius: var(--radius); white-space: nowrap; user-select: none; }
+.dd summary::-webkit-details-marker { display: none; }
+.dd summary:hover { border-color: var(--accent); }
+.dd summary[aria-current] { background: var(--ink); color: var(--bg); }
+.dd .here { text-transform: none; letter-spacing: 0; }
+.dd .caret { display: inline-block; margin-left: 4px; transition: transform .15s; }
+.dd[open] .caret { transform: rotate(180deg); }
+.dd[open] summary { border-color: var(--accent); }
+.dd-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 280px; padding: 10px 12px; background: var(--bg); border: var(--rule);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12); display: grid; gap: 6px; }
+.dd-item > a { display: block; text-decoration: none; font-size: 14px; padding: 4px 0; border: 0; }
+.dd-item > a[aria-current='page'] { color: var(--accent); background: none; }
+.dd-item ul { list-style: none; margin: 0 0 4px 1.9em; padding: 0 0 0 10px; border-left: var(--rule); }
+.dd-item ul a { display: block; padding: 3px 0; font-size: 12.5px; text-decoration: none; color: var(--muted); border: 0; text-transform: none; letter-spacing: 0; font-family: var(--font-body); }
+.dd-item ul a:hover, .dd-item > a:hover { color: var(--accent); }
+.subnav .dd-panel a { padding-left: 0; padding-right: 0; }
+.dd-item > a[aria-current='page'] .num { color: var(--accent); }

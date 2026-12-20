@@ -151,14 +151,33 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
 
     {section === 'works' && (
       <nav class="subnav" aria-label={ui('works', lang)}>
-        <div class="wrap level2">
+        <div class="wrap level2 groups">
           <a href={href(lang, 'works')} aria-current={!discipline ? 'page' : undefined}>{ui('all', lang)}</a>
-          {tree.map((g) => (
-            <span class="grp">
-              <span class="label">{tr(g.label, lang)}</span>
-              {g.items.map((d) => <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}><span class="num">{numberOf(d.id)}</span> {tr(d.label, lang)}</a>)}
-            </span>
-          ))}
+          {tree.map((g) => {
+            const here = g.items.find((d) => d.id === discipline);
+            return (
+              <details class="dd" data-dd>
+                <summary aria-current={here ? 'true' : undefined}>
+                  {tr(g.label, lang)}{here && <span class="here"> · {numberOf(here.id)} {tr(here.label, lang)}</span>} <span class="caret">▾</span>
+                </summary>
+                <div class="dd-panel">
+                  {g.items.map((d) => (
+                    <div class="dd-item">
+                      <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}>
+                        <span class="num">{numberOf(d.id)}</span> {tr(d.label, lang)} <span class="meta">{d.n || ''}</span>
+                      </a>
+                      {(d.subs.length > 1 || d.archived > 0) && (
+                        <ul>
+                          {d.archived > 0 && <li><a href={href(lang, `works/${d.id}`) + '#archive'}>{ui('archive', lang)} <span class="meta">{d.archived}</span></a></li>}
+                          {d.subs.length > 1 && d.subs.map((x) => <li><a href={href(lang, `works/${d.id}`) + `#${x.id}`}>{tr(x.label, lang)} <span class="meta">{x.n}</span></a></li>)}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
         </div>
         {current && (current.subs.length > 1 || current.archived > 0) && (
           <div class="wrap level3">
@@ -231,6 +250,12 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
         sync();
       });
       sync();
+
+      // Tendine dei gruppi: una aperta alla volta, si chiudono cliccando fuori o con Esc
+      const dds = [...document.querySelectorAll<HTMLDetailsElement>('[data-dd]')];
+      dds.forEach((d) => d.addEventListener('toggle', () => { if (d.open) dds.forEach((o) => o !== d && (o.open = false)); }));
+      document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-dd]')) dds.forEach((o) => (o.open = false)); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dds.forEach((o) => (o.open = false)); });
 
       // Menù su schermi piccoli: albero delle sezioni a tutta pagina
       const mbtn = document.querySelector<HTMLButtonElement>('.menu-btn');

@@ -113,7 +113,7 @@ export const GROUPS = [
   { id: 'space', label: { it: 'Nello spazio', en: 'In space' } },
   { id: 'code', label: { it: 'Con il codice', en: 'With code' } },
   { id: 'surface', label: { it: 'Sulla superficie', en: 'On surfaces' } },
-  { id: 'together', label: { it: 'Con gli altri', en: 'With others' } },
+  { id: 'together', label: { it: 'Comunità', en: 'Community' } },
 ] as const;
 
 /** Discipline mostrate nei Progetti (menu, indice, home). */
