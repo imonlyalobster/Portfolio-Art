@@ -1,7 +1,7 @@
 ---
 import { tr, asset, type Locale } from '../i18n';
 interface Props {
-  item?: { src: string; alt?: any; caption?: any; kind?: string; poster?: string };
+  item?: { src: string; alt?: any; caption?: any; kind?: string; poster?: string; focus?: string };
   lang: Locale;
   label?: string;
   ratio?: string;
@@ -26,7 +26,7 @@ const box = ratio ? `aspect-ratio:${ratio}` : '';
   </figure>
 ) : item && src ? (
   <figure style="margin:0">
-    <div class="ph" style={box}><img src={asset(src)} alt={tr(item.alt, lang)} loading="lazy" /></div>
+    <div class="ph" style={box}><img src={asset(src)} alt={tr(item.alt, lang)} loading="lazy" style={item.focus ? `object-position:${item.focus}` : undefined} /></div>
     {item.caption && <figcaption class="meta" style="margin-top:6px">{tr(item.caption, lang)}</figcaption>}
   </figure>
 ) : (

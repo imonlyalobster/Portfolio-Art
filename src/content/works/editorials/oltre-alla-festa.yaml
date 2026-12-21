@@ -81,10 +81,11 @@ downloads:
   file: /docs/Beyond-the-party_rumore-b_roots-routes-53_EN.pdf
   lang: en
 cover:
-  src: /media/oltre-alla-festa/08.jpg
+  src: /media/oltre-alla-festa/preambolo.jpg
+  focus: top
   alt:
-    it: Autocostruzione di una replica Martin Audio B115
-    en: Self-built Martin Audio B115 replica
+    it: Prima pagina dell'articolo «Oltre alla festa», il preambolo
+    en: First page of the article "Beyond the Party", the preamble
 gallery:
 - src: https://player.vimeo.com/video/1256917438?title=0&byline=0&portrait=0&dnt=1
   kind: embed

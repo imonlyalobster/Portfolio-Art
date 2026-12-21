@@ -14,6 +14,8 @@ export interface Discipline {
   subsections: { id: string; label: L }[];
   inProjects?: boolean;
   group: string;
+  /** Progetto la cui copertina rappresenta la sezione nella pagina Progetti. */
+  coverWork?: string;
 }
 
 export const DISCIPLINES = [
@@ -43,13 +45,10 @@ export const DISCIPLINES = [
     subsections: [],
   },
   {
-    id: 'assalto-sonoro',
+    id: 'contests',
     group: 'space',
-    label: { it: 'Assalto Sonoro', en: 'Assalto Sonoro' },
-    intro: {
-      it: 'Corteo sonoro per le strade di Cesena con l\'impianto di rumore b: contro il riarmo, contro il fascismo, per la Palestina. Tre edizioni, dal 2025.',
-      en: 'A street parade through Cesena with the rumore b sound system: against rearmament, against fascism, for Palestine. Three editions since 2025.',
-    },
+    label: { it: 'Concorsi', en: 'Contests' },
+    intro: { it: 'Concorsi di progettazione e fabbricazione.', en: 'Design and fabrication competitions.' },
     subsections: [],
   },
   {
@@ -68,6 +67,7 @@ export const DISCIPLINES = [
   {
     id: 'paintings',
     group: 'surface',
+    coverWork: 'senza-titolo-03',
     label: { it: 'Pittura', en: 'Paintings' },
     intro: { it: 'Pittura e disegno.', en: 'Painting and drawing.' },
     subsections: [],
@@ -75,8 +75,19 @@ export const DISCIPLINES = [
   {
     id: 'editorials',
     group: 'surface',
+    coverWork: 'oltre-alla-festa',
     label: { it: 'Editoria e fanzine', en: 'Editorials and zines' },
     intro: { it: 'Fanzine, pubblicazioni, manifesti e progetti grafici.', en: 'Zines, publications, posters and graphic projects.' },
+    subsections: [],
+  },
+  {
+    id: 'assalto-sonoro',
+    group: 'together',
+    label: { it: 'Assalto Sonoro', en: 'Assalto Sonoro' },
+    intro: {
+      it: 'Corteo sonoro per le strade di Cesena con l\'impianto di rumore b: contro il riarmo, contro il fascismo, per la Palestina. Tre edizioni, dal 2025.',
+      en: 'A street parade through Cesena with the rumore b sound system: against rearmament, against fascism, for Palestine. Three editions since 2025.',
+    },
     subsections: [],
   },
   {
@@ -88,13 +99,6 @@ export const DISCIPLINES = [
       { id: 'knowledge-sharing', label: { it: 'Condivisione dei saperi', en: 'Knowledge sharing' } },
       { id: 'build-up', label: { it: 'Costruzione', en: 'Build-up' } },
     ],
-  },
-  {
-    id: 'contests',
-    group: 'together',
-    label: { it: 'Concorsi', en: 'Contests' },
-    intro: { it: 'Concorsi di progettazione e fabbricazione.', en: 'Design and fabrication competitions.' },
-    subsections: [],
   },
   {
     id: 'photography',

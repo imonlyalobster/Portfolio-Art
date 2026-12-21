@@ -21,6 +21,7 @@ const media = z.object({
   caption: t.optional(),
   kind: z.enum(['image', 'video', 'embed']).default('image'),
   poster: z.string().optional(),                 // immagine di anteprima per i video
+  focus: z.string().optional(),                  // punto di ritaglio nelle anteprime (object-position), es. 'top'
 });
 
 /**

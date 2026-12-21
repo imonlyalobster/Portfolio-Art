@@ -452,3 +452,9 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
   padding-bottom: 14px;
   border-bottom: 2px solid #ff5a1f;
 }
+
+/* Home: elenco delle discipline diviso per macro-gruppo, numerazione continua */
+.disc-groups { counter-reset: d; }
+.disc-groups .disc-list { counter-reset: none; }
+.disc-group + .disc-group { margin-top: 48px; }
+.group-title--home { font-size: clamp(1.9rem, 5vw, 4rem); margin: 0 0 4px; }
