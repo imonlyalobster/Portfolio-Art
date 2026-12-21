@@ -522,3 +522,21 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
   .cal-m:nth-child(6n+1) { border-left: 0; }
 }
 .cal-year[hidden] { display: none; }
+
+/* Ricerca Giappone 2027 */
+.jpin { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ff5a1f; color: #fff; font: 700 11px/1 var(--font-meta); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.jpin.rural { background: #fff; color: #ff5a1f; border-color: #ff5a1f; }
+.jroute { list-style: none; margin: 0 0 12px; padding: 0; }
+.jroute li { display: grid; grid-template-columns: 2.4em 11em 1fr; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: var(--rule); }
+.jroute .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ff5a1f; color: #fff; font: 700 12px/1 var(--font-meta); }
+.jroute h3 { margin: 0 0 4px; }
+.jroute p { margin: 0; }
+.jcards .card p { margin: 6px 0 0; }
+.jcards [hidden] { display: none; }
+.jafter .row-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px; padding: 14px 0; border-bottom: var(--rule); }
+.jafter p { margin: 6px 0 0; }
+@media (max-width: 700px) {
+  .jroute li { grid-template-columns: 2.4em 1fr; }
+  .jroute li > div { grid-column: 2; }
+  .jafter .row-item { grid-template-columns: 1fr; gap: 6px; }
+}

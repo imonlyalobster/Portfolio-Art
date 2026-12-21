@@ -72,6 +72,7 @@ const UI = {
   material: { it: 'Materiale', en: 'Material', es: 'Material', pt: 'Material' },
   japanFocus: { it: 'Rotta per il Giappone', en: 'Japan focus', es: 'Enfoque Japón', pt: 'Foco Japão' },
   furniture: { it: 'Arredo e interni', en: 'Furniture and interior design' },
+  japan: { it: 'Giappone 2027', en: 'Japan 2027' },
   log: { it: 'Diario di prototipi e prove', en: 'Prototype & test log', es: 'Registro de prototipos', pt: 'Registro de protótipos' },
   projects: { it: 'Progetti in sviluppo', en: 'Projects in development', es: 'Proyectos en desarrollo', pt: 'Projetos em desenvolvimento' },
   openCall: { it: 'Cerco', en: 'Looking for', es: 'Busco', pt: 'Procuro' },

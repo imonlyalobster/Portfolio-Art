@@ -67,6 +67,16 @@ export const DISCIPLINES = [
     ],
   },
   {
+    id: 'github-sites',
+    group: 'code',
+    label: { it: 'GitHub Sites', en: 'GitHub Sites' },
+    intro: {
+      it: 'Siti costruiti e pubblicati su GitHub Pages: strumenti personali che leggono dati veri e si aggiornano da soli.',
+      en: 'Sites built and published on GitHub Pages: personal tools that read real data and update themselves.',
+    },
+    subsections: [],
+  },
+  {
     id: 'paintings',
     group: 'surface',
     coverWork: 'senza-titolo-03',

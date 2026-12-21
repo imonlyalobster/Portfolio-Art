@@ -1,0 +1,104 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { PLACES, ROUTE, AFTER } from '../../../data/japan';
+import { langPaths } from '../../../lib/content';
+import { tr, ui, type Locale } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const it = lang === 'it';
+const routeIndex = (id: string) => ROUTE.findIndex((r) => r.place === id);
+const points = PLACES.map((p) => ({ id: p.id, name: p.name, jp: p.jp, lat: p.ll[0], lng: p.ll[1], rural: p.rural, step: routeIndex(p.id) + 1, craft: tr(p.craft, lang) }));
+const route = ROUTE.map((r) => { const p = PLACES.find((x) => x.id === r.place)!; return [p.ll[0], p.ll[1]]; });
+---
+<Base lang={lang} title={ui('japan', lang)} section="research" page="japan">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <section class="hero wrap" style="padding-bottom:20px">
+    <p class="label">{ui('research', lang)} · 2027</p>
+    <h1>{ui('japan', lang)}</h1>
+    <div class="prose lead">
+      <p>{it
+        ? 'Un anno in Giappone per imparare dai mestieri: legno, metallo, cemento e ceramica, tra botteghe tradizionali, distretti del mobile e isole d’arte. La ricerca confronta dodici luoghi su otto criteri (costo della vita, clima, comunità, scena artistica e artigianale, formazione, lavoro, collegamenti, accessibilità senza giapponese) e ne ricava un percorso stagionale.'
+        : 'A year in Japan to learn from its crafts: wood, metal, concrete and ceramics, across traditional workshops, furniture districts and art islands. The research compares twelve places on eight criteria (cost of living, climate, community, art and craft scene, training, work, connections, accessibility without Japanese) and draws a seasonal route from them.'}</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="section-head"><h2>{it ? 'Mappa e percorso' : 'Map and route'}</h2><span class="meta">{PLACES.length} {it ? 'luoghi' : 'places'}</span></div>
+    <div id="jmap" class="map" role="region" aria-label={it ? 'Mappa dei luoghi' : 'Map of places'}></div>
+    <p class="meta" style="margin-top:8px">{it ? 'Pieni: centri urbani · vuoti: zone rurali · numeri: tappe del percorso.' : 'Filled: urban centres · hollow: rural areas · numbers: route stops.'}</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{it ? 'Un anno, sette tappe' : 'One year, seven stops'}</h2></div>
+    <ol class="jroute">
+      {ROUTE.map((r, i) => { const p = PLACES.find((x) => x.id === r.place)!; return (
+        <li><span class="n">{i + 1}</span><span class="meta">{tr(r.m, lang)}</span><div><h3>{p.name} <span class="meta">{p.jp}</span></h3><p>{tr(r.why, lang)}</p></div></li>
+      ); })}
+    </ol>
+    <p class="meta">{it ? 'Poche basi lunghe e soste brevi: ogni trasloco in Giappone richiede una nuova registrazione di residenza.' : 'A few long bases and short stays: every move in Japan requires a new residence registration.'}</p>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{it ? 'I luoghi' : 'The places'}</h2>
+      <div class="chips" role="group" data-jf style="margin:0">
+        <button type="button" data-f="" aria-pressed="true">{ui('all', lang)}</button>
+        <button type="button" data-f="urban" aria-pressed="false">{it ? 'Urbani' : 'Urban'}</button>
+        <button type="button" data-f="rural" aria-pressed="false">{it ? 'Rurali' : 'Rural'}</button>
+        <button type="button" data-f="route" aria-pressed="false">{it ? 'Nel percorso' : 'On the route'}</button>
+      </div>
+    </div>
+    <div class="grid jcards">
+      {PLACES.map((p) => (
+        <article class="card" id={`j-${p.id}`} data-rural={p.rural ? '1' : '0'} data-route={routeIndex(p.id) >= 0 ? '1' : '0'}>
+          <div class="body">
+            <div class="meta">{p.rural ? (it ? 'Rurale' : 'Rural') : (it ? 'Urbano' : 'Urban')}{routeIndex(p.id) >= 0 && <> · {it ? 'tappa' : 'stop'} {routeIndex(p.id) + 1}</>}</div>
+            <h3>{p.name} <span class="meta">{p.jp}</span></h3>
+            <p><b>{it ? 'Mestieri' : 'Crafts'}.</b> {tr(p.craft, lang)}</p>
+            <p><b>{it ? 'Imparare' : 'Learning'}.</b> {tr(p.learn, lang)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head"><h2>{it ? 'Dopo il Giappone' : 'After Japan'}</h2></div>
+    <p class="prose">{it
+      ? 'Il rientro guarda all’Europa, e soprattutto a Porto: scuole pubbliche con rette basse in cui si entra anche senza studi d’arte, con una laurea di altra area, un portfolio o un esame. Il lavoro fatto in Giappone, tra disegni, giunzioni, casseri e prove, diventa il portfolio per candidarsi.'
+      : 'The return looks to Europe, and above all to Porto: public schools with low fees that accept applicants without an art background, through a degree in another field, a portfolio or an entrance exam. The work done in Japan, from drawings and joints to formwork and trials, becomes the portfolio for applying.'}</p>
+    <div class="jafter">
+      {AFTER.map((a) => (
+        <div class="row-item"><div><b>{a.name}</b><div class="meta">{a.school} · {a.city}</div></div><div><span class="tag">{tr(a.route, lang)}</span><p>{tr(a.focus, lang)}</p></div></div>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script is:inline define:vars={{ points, route }}>
+    (function () {
+      if (window.L) {
+        const map = L.map('jmap', { scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 18 }).addTo(map);
+        L.polyline(route, { color: '#ff5a1f', weight: 2, dashArray: '6 6', opacity: .9 }).addTo(map);
+        const ms = points.map((p) => {
+          const html = '<span class="jpin' + (p.rural ? ' rural' : '') + '">' + (p.step > 0 ? p.step : '') + '</span>';
+          const icon = L.divIcon({ className: '', html, iconSize: [22, 22], iconAnchor: [11, 11] });
+          const m = L.marker([p.lat, p.lng], { icon, title: p.name });
+          m.bindPopup('<b>' + p.name + '</b> ' + p.jp + '<br>' + p.craft + '<br><a href="#j-' + p.id + '">→</a>');
+          return m;
+        });
+        const g = L.featureGroup(ms).addTo(map);
+        map.fitBounds(g.getBounds().pad(0.15));
+      }
+      const btns = [...document.querySelectorAll('[data-jf] button')];
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const f = b.dataset.f;
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll('.jcards [data-rural]').forEach((c) => {
+          c.hidden = f === 'urban' ? c.dataset.rural === '1' : f === 'rural' ? c.dataset.rural === '0' : f === 'route' ? c.dataset.route === '0' : false;
+        });
+      }));
+    })();
+  </script>
+</Base>

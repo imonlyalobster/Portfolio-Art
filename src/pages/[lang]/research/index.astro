@@ -27,6 +27,14 @@ const furniture = items.filter((i) => i.data.kind === 'furniture');
   </section>
 
   <section class="wrap section">
+    <div class="section-head"><h2>{ui('japan', lang)}</h2><a class="meta" href={href(lang, 'research/japan')}>→</a></div>
+    <p class="prose">{lang === 'it'
+      ? 'Un anno in Giappone per imparare dai mestieri: dodici luoghi confrontati su otto criteri, un percorso stagionale in sette tappe tra botteghe, distretti del mobile e isole d’arte, e le scuole europee a cui candidarsi al rientro.'
+      : 'A year in Japan to learn from its crafts: twelve places compared on eight criteria, a seasonal route in seven stops across workshops, furniture districts and art islands, and the European schools to apply to on return.'}</p>
+    <a class="tag" href={href(lang, 'research/japan')}>{lang === 'it' ? 'Apri la ricerca' : 'Open the research'} →</a>
+  </section>
+
+  <section class="wrap section">
     <div class="section-head"><h2>{ui('furniture', lang)}</h2><a class="meta" href={href(lang, 'research/furniture')}>{furniture.length} → </a></div>
     <p class="prose">{lang === 'it'
       ? 'Arredo e interni come prossimo campo di lavoro, letto su due assi: la tipologia dell’oggetto e il materiale. L’attenzione va a metallo e cemento, in vista di un periodo in Giappone.'

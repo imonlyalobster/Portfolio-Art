@@ -56,6 +56,7 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
   research: [
     { key: 'research', path: 'research', label: ui('research', lang) },
     { key: 'furniture', path: 'research/furniture', label: ui('furniture', lang) },
+    { key: 'japan', path: 'research/japan', label: ui('japan', lang) },
   ],
   about: [
     { key: 'about', path: 'about', label: ui('about', lang) },
@@ -136,8 +137,8 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
         </li>
         <li><a href={href(lang, 'radio')} aria-current={section === 'radio' ? 'page' : undefined}>{ui('radio', lang)}</a></li>
         <li>
-          <a href={href(lang, 'research')} aria-current={section === 'research' && page !== 'furniture' ? 'page' : undefined}>{ui('research', lang)}</a>
-          <ul><li><a href={href(lang, 'research/furniture')} aria-current={page === 'furniture' ? 'page' : undefined}>{ui('furniture', lang)}</a></li></ul>
+          <a href={href(lang, 'research')} aria-current={section === 'research' && page !== 'furniture' && page !== 'japan' ? 'page' : undefined}>{ui('research', lang)}</a>
+          <ul><li><a href={href(lang, 'research/furniture')} aria-current={page === 'furniture' ? 'page' : undefined}>{ui('furniture', lang)}</a></li><li><a href={href(lang, 'research/japan')} aria-current={page === 'japan' ? 'page' : undefined}>{ui('japan', lang)}</a></li></ul>
         </li>
         <li><a href={href(lang, 'archive')} aria-current={section === 'archive' ? 'page' : undefined}>{ui('archive', lang)}</a></li>
         <li>
