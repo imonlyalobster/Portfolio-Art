@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Media from '../../../components/Media.astro';
 import { getDiscipline } from '../../../data/disciplines';
-import { ACTIVE_LOCALES, tr, ui, href, isFallback, type Locale } from '../../../i18n';
+import { ACTIVE_LOCALES, tr, ui, href, asset, isFallback, type Locale } from '../../../i18n';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -36,6 +36,11 @@ const specs = [
       </p>
       <h1 style="font-size:clamp(2.2rem,6vw,5.5rem)">{tr(d.title, lang)}</h1>
       <p class="lead prose" style="font-size:1.1rem;margin:0">{tr(d.summary, lang)}</p>
+      {d.downloads.length > 0 && (
+        <div class="downloads">
+          {d.downloads.map((f: any) => <a class="dl" href={asset(f.file)} download>{ui('downloads', lang)} · {tr(f.label, lang)} ↓</a>)}
+        </div>
+      )}
     </header>
 
     {!d.embargo && <Media item={d.cover} lang={lang} label="cover" ratio="16 / 9" />}

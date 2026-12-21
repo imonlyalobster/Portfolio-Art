@@ -1,0 +1,158 @@
+title:
+  it: Oltre alla festa
+  en: Beyond the Party
+year: 2026
+discipline: editorials
+context: rumore-b
+status: forthcoming
+featured: true
+order: 1
+summary:
+  it: 'Articolo di rumore b selezionato per roots§routes n. 53, «§AFTER PARTY» (anno XVII, gennaio–aprile 2027): una bozza di manifesto in cinque punti sul fare festa fuori dai circuiti commerciali, con un video da ascoltare a volume alto.'
+  en: 'An article by rumore b selected for roots§routes no. 53, "§AFTER PARTY" (year XVII, January–April 2027): a draft manifesto in five points on partying outside commercial circuits, with a video to be listened to at high volume.'
+concept:
+  it: 'Il contesto. roots§routes è una rivista di ricerca sulle arti e le culture visive. Per il numero 53, «§AFTER PARTY», a cura di Alessia Prati e Alessandro Tollari, la redazione ha cercato contributi su cosa resta dopo la festa e chiesto anche una parte audio o video capace di far sentire un modo di far festa. rumore b ha risposto come collettivo, la proposta è stata selezionata e l''articolo è stato consegnato il 21 dicembre 2026, in italiano e in inglese.
+
+
+    L''articolo. Si apre con la storia del collettivo, nato «senza saperlo» una notte d''estate del 2021 alle Cascate di Civorio e approdato nel 2022 all''ex ristorante il Sasso di Oriola, e prosegue con una bozza di manifesto in cinque verbi, volutamente senza conclusione:
+
+    1. Sottrarsi: uscire dal consumo dei club della Riviera, cercare un''autonomia collettiva vicina alle «zone temporaneamente autonome» di Hakim Bey, e scegliere di non documentare le serate.
+
+    2. Riconoscersi: una comunità senza una casa fissa, che si ritrova negli eventi, a Origini Future e nei ritiri in cui si decide insieme.
+
+    3. Costruirsi: autoprodurre comunità, allestimenti, immagine e soprattutto il sound system, nato dopo il furto di una cassa e diventato il «totem» del collettivo.
+
+    4. Abitare: lo spazio di festa come luogo educativo, il ballo come punto d''incontro tra spazio e corpo, il significato di «spazio sicuro» e la domanda se si possa esistere senza una coordinata geografica.
+
+    5. Trasformarsi: non avere una meta, vivere «un po'' da pirati e un po'' da folletti».
+
+
+    La seconda parte, «Ascoltare rumore», è il video: non documenta una serata, prova a farla sentire. Chiudono note, una bibliografia (Bey, LaBelle, Petrilli, Seymour, Segre e alcune fanzine) e la biografia del collettivo. Le immagini sono state scelte da rumore b e sono pubblicate con il consenso delle persone ritratte.
+
+
+    Il testo completo, con tutte le immagini, si scarica in PDF qui sopra, in italiano e in inglese.'
+  en: 'The context. roots§routes is a research magazine on the arts and visual cultures. For issue 53, "§AFTER PARTY", edited by Alessia Prati and Alessandro Tollari, the editors looked for contributions on what remains after the party, and also asked for an audio or video part able to convey a way of partying. rumore b answered as a collective, the proposal was selected and the article was delivered on 21 December 2026, in Italian and English.
+
+
+    The article. It opens with the story of the collective, born "without knowing it" one summer night in 2021 at the Cascate di Civorio and landing in 2022 at the former Il Sasso restaurant in Oriola, and continues with a draft manifesto in five verbs, deliberately left without an ending:
+
+    1. Withdrawing: leaving behind the consumption of the Riviera clubs, seeking a collective autonomy close to Hakim Bey''s "temporary autonomous zones", and choosing not to document the nights.
+
+    2. Recognising each other: a community without a fixed home, finding itself in events, at Origini Future and in the retreats where decisions are made together.
+
+    3. Building: self-producing community, set-ups, image and above all the sound system, born after a speaker was stolen and now the collective''s "totem".
+
+    4. Inhabiting: the party space as an educational place, dance as the meeting point of space and body, the meaning of "safe space" and whether one can exist without a geographical coordinate.
+
+    5. Transforming: having no destination, living "a bit like pirates, and a bit like goblins".
+
+
+    The second part, "Listening to rumore", is the video: it does not document a night, it tries to let you hear it. Notes, a bibliography (Bey, LaBelle, Petrilli, Seymour, Segre and several zines) and the collective''s biography close the piece. The images were chosen by rumore b and are published with the consent of the people portrayed.
+
+
+    The full text, with all the images, can be downloaded as a PDF above, in Italian and English.'
+medium:
+  it: Articolo per rivista, video
+  en: Magazine article, video
+event:
+  it: roots§routes n. 53 · «§AFTER PARTY» · anno XVII, gennaio–aprile 2027
+  en: roots§routes no. 53 · "§AFTER PARTY" · year XVII, January–April 2027
+credits:
+- name: rumore b
+  role:
+    it: testo, immagini e video
+    en: text, images and video
+  url: https://www.instagram.com/rumore_b_/
+- name: Alessia Prati, Alessandro Tollari
+  role:
+    it: cura del numero
+    en: issue editors
+- name: roots§routes
+  url: https://www.roots-routes.org/
+downloads:
+- label:
+    it: articolo in italiano (PDF)
+    en: article in Italian (PDF)
+  file: /docs/Oltre-alla-festa_rumore-b_roots-routes-53_IT.pdf
+  lang: it
+- label:
+    it: articolo in inglese (PDF)
+    en: article in English (PDF)
+  file: /docs/Beyond-the-party_rumore-b_roots-routes-53_EN.pdf
+  lang: en
+cover:
+  src: /media/oltre-alla-festa/08.jpg
+  alt:
+    it: Autocostruzione di una replica Martin Audio B115
+    en: Self-built Martin Audio B115 replica
+gallery:
+- src: https://player.vimeo.com/video/1256917438
+  kind: embed
+  caption:
+    it: '«Ascoltare rumore»: il video che accompagna l''articolo. Da ascoltare a volume alto.'
+    en: '"Listening to rumore": the video that accompanies the article. Listen at high volume.'
+- src: /media/oltre-alla-festa/01.jpg
+  caption:
+    it: 'Immagine 1 – Rifugio del Lupo. Foto: rumore b'
+    en: 'Image 1 – Rifugio del Lupo. Photo: rumore b'
+- src: /media/oltre-alla-festa/02.jpg
+  caption:
+    it: 'Immagine 2 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
+    en: 'Image 2 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/03.jpg
+  caption:
+    it: 'Immagine 3 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
+    en: 'Image 3 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/04.jpg
+  caption:
+    it: 'Immagine 4 – rumore b si incontra, La Selvatica, Nonantola, 18 febbraio 2024. Foto: rumore b'
+    en: 'Image 4 – rumore b si incontra, La Selvatica, Nonantola, 18 February 2024. Photo: rumore b'
+- src: /media/oltre-alla-festa/05.jpg
+  caption:
+    it: 'Immagine 5 – 5 anni di Habitat, Ca'' dei Monti, Tredozio (FC), 17–19 luglio 2026. Foto: rumore b'
+    en: 'Image 5 – 5 years of Habitat, Ca'' dei Monti, Tredozio (FC), 17–19 July 2026. Photo: rumore b'
+- src: /media/oltre-alla-festa/06.jpg
+  caption:
+    it: 'Immagine 6 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
+    en: 'Image 6 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/07.jpg
+  caption:
+    it: 'Immagine 7 – Festival intimo rumore, Quarto (FC), 23–26 luglio 2026. Foto: rumore b'
+    en: 'Image 7 – Festival intimo rumore, Quarto (FC), 23–26 July 2026. Photo: rumore b'
+- src: /media/oltre-alla-festa/08.jpg
+  caption:
+    it: 'Immagine 8 – Autocostruzione di una replica Martin Audio B115, falegnameria di famiglia, giugno 2025. Foto: rumore b'
+    en: 'Image 8 – Self-built replica of a Martin Audio B115, family carpentry workshop, June 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/09.jpg
+  caption:
+    it: 'Immagine 9 – rumore b, ristorante Sasso, Oriola, Cesena (FC), 28 dicembre 2025. Foto: rumore b'
+    en: 'Image 9 – rumore b, Sasso restaurant, Oriola, Cesena (FC), 28 December 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/10.jpg
+  caption:
+    it: 'Immagine 10 – Statti Comodo, ristorante Sasso, Oriola, Cesena (FC), 16 luglio 2023. Foto: rumore b'
+    en: 'Image 10 – Statti Comodo, Sasso restaurant, Oriola, Cesena (FC), 16 July 2023. Photo: rumore b'
+- src: /media/oltre-alla-festa/11.jpg
+  caption:
+    it: 'Immagine 11 – EROTIC Cinema After Party, ristorante Sasso, Oriola, Cesena (FC), 22 giugno 2024. Foto: rumore b'
+    en: 'Image 11 – EROTIC Cinema After Party, Sasso restaurant, Oriola, Cesena (FC), 22 June 2024. Photo: rumore b'
+- src: /media/oltre-alla-festa/12.jpg
+  caption:
+    it: 'Immagine 12 – Fata Roba x rumore b – Erotic Dream, ristorante Sasso, Oriola, Cesena (FC), 21 giugno 2025. Foto: rumore b'
+    en: 'Image 12 – Fata Roba x rumore b – Erotic Dream, Sasso restaurant, Oriola, Cesena (FC), 21 June 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/13.jpg
+  caption:
+    it: 'Immagine 13 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
+    en: 'Image 13 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
+- src: /media/oltre-alla-festa/14.jpg
+  caption:
+    it: 'Immagine 14 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
+    en: 'Image 14 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
+links:
+- label:
+    it: Video su Vimeo
+    en: Video on Vimeo
+  url: https://vimeo.com/1256917438
+- label:
+    it: roots§routes
+    en: roots§routes
+  url: https://www.roots-routes.org/

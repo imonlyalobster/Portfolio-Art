@@ -112,6 +112,9 @@ const UI = {
   close: { it: 'Chiudi', en: 'Close' },
   prev: { it: 'Precedente', en: 'Previous' },
   next: { it: 'Successiva', en: 'Next' },
+  downloads: { it: 'Scarica', en: 'Download' },
+  video: { it: 'Video', en: 'Video' },
+  forthcoming: { it: 'In uscita', en: 'Forthcoming', es: 'De próxima publicación', pt: 'A publicar' },
   archived: { it: 'In archivio', en: 'In the archive', es: 'En el archivo', pt: 'No arquivo' },
   allRights: { it: 'Opere © tutti i diritti riservati · Codice con licenza MIT', en: 'Works © all rights reserved · Code under MIT licence' },
 } as const;

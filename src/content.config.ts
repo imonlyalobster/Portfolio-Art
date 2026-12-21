@@ -34,7 +34,7 @@ const works = defineCollection({
     discipline: z.enum(DISCIPLINE_IDS),
     subsection: z.string().optional(),               // id della sottosezione (vedi data/disciplines.ts)
     context: z.enum(['personal', 'rumore-b']).default('personal'),
-    status: z.enum(['completed', 'ongoing', 'in-competition']).default('completed'),
+    status: z.enum(['completed', 'ongoing', 'in-competition', 'forthcoming']).default('completed'),
     archive: z.boolean().default(false),             // true = va in Archivio, fuori dalla selezione
     featured: z.boolean().default(false),            // true = in evidenza in home
     placeholder: z.boolean().default(false),         // true = scheda di esempio da sostituire
@@ -54,6 +54,7 @@ const works = defineCollection({
     process: z.array(media).default([]),             // bozzetti, schemi, allestimento
     code: z.object({ repo: z.string().optional(), demo: z.string().optional(), tools: z.array(z.string()).default([]) }).optional(),
     links: z.array(z.object({ label: t, url: z.string() })).default([]),
+    downloads: z.array(z.object({ label: t, file: z.string(), lang: z.string().optional() })).default([]), // file in /public/docs/
     palette: z.array(z.string()).default([]),       // colori dell'opera, es. ['#E85A4F', '#2A9D8F']
     embargo: t.optional(),                           // nota mostrata al posto dei contenuti (es. concorsi anonimi)
 

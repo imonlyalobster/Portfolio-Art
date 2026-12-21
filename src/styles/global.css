@@ -433,3 +433,9 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
 .dd-item ul a:hover, .dd-item > a:hover { color: var(--accent); }
 .subnav .dd-panel a { padding-left: 0; padding-right: 0; }
 .dd-item > a[aria-current='page'] .num { color: var(--accent); }
+
+/* ---------- allegati scaricabili ---------- */
+.downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.dl { display: inline-block; font-family: var(--font-meta); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none;
+  padding: 10px 14px; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: var(--radius); }
+.dl:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
