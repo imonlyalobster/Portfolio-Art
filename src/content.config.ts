@@ -59,6 +59,7 @@ const works = defineCollection({
     links: z.array(z.object({ label: t, url: z.string() })).default([]),
     downloads: z.array(z.object({ label: t, file: z.string(), lang: z.string().optional() })).default([]), // file in /public/docs/
     palette: z.array(z.string()).default([]),       // colori dell'opera, es. ['#E85A4F', '#2A9D8F']
+    preview: media.optional(),                       // anteprima mostrata al posto della copertina quando c'è l'embargo
     embargo: t.optional(),                           // nota mostrata al posto dei contenuti (es. concorsi anonimi)
 
     // --- Fotografia: ogni carosello Instagram = un viaggio / una ricerca ---

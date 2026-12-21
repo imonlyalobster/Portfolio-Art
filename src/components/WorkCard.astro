@@ -10,7 +10,7 @@ const disc = getDiscipline(d.discipline);
 const sub = disc?.subsections.find((s) => s.id === d.subsection);
 ---
 <a class="card" href={href(lang, `work/${work.id}`)} data-years={yearsAttr(d.year)}>
-  <Media item={d.embargo ? undefined : d.cover} lang={lang} label={d.embargo ? '—' : `${disc?.label.en ?? ''} / ${d.year}`} ratio="4 / 3" />
+  <Media item={d.embargo ? (d.preview && { ...d.preview, caption: undefined }) : d.cover} lang={lang} label={d.embargo ? '—' : `${disc?.label.en ?? ''} / ${d.year}`} ratio="4 / 3" />
   <div class="body">
     <div class="meta">
       {d.year}

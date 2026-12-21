@@ -69,6 +69,14 @@ materials:
 - Rhino
 - it: simulatore parametrico 3D nel browser
   en: parametric 3D browser simulator
+preview:
+  src: /media/circular-design-3mt/simulatore.jpg
+  alt:
+    it: Il simulatore parametrico del concorso con una forma di prova nel volume di stampa Ø 100 × h 100 cm
+    en: The competition's parametric simulator with a test form inside the Ø 100 × h 100 cm build volume
+  caption:
+    it: 'Anteprima del simulatore con una forma di prova (preset «Libero»), non la proposta consegnata.'
+    en: 'Simulator preview with a test form ("Free" preset), not the submitted proposal.'
 embargo:
   it: Il progetto sarà pubblicato al termine della selezione anonima (febbraio 2027).
   en: The project will be published once the anonymous selection is over (February 2027).

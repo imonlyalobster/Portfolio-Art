@@ -43,7 +43,7 @@ const specs = [
       )}
     </header>
 
-    {!d.embargo && <Media item={d.cover} lang={lang} label="cover" ratio="16 / 9" />}
+    {(d.embargo ? d.preview : d.cover) && <Media item={d.embargo ? d.preview : d.cover} lang={lang} label="cover" ratio="16 / 9" />}
 
     <div class="work-layout section">
       <div>

@@ -16,9 +16,10 @@ const pick = (id: string) => {
   const forced = disc?.coverWork;
   const f = forced && all.find((w) => w.id === forced);
   if (f) return f.data.cover;
-  const list = all.filter((w) => w.data.discipline === id && !w.data.embargo);
+  const list = all.filter((w) => w.data.discipline === id && (!w.data.embargo || w.data.preview));
   const main = list.filter((w) => !w.data.archive).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
-  return (main[0] ?? list[0])?.data.cover;
+  const w = main[0] ?? list[0];
+  return w?.data.embargo ? (w.data.preview && { ...w.data.preview, caption: undefined }) : w?.data.cover;
 };
 const yearsFor = (id: string) => [...new Set(all.filter((w) => w.data.discipline === id).flatMap((w) => yearsOf(w.data.year)))].join(' ');
 const count = (id: string, archive: boolean) => all.filter((w) => w.data.discipline === id && w.data.archive === archive).length;
