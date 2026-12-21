@@ -1,13 +1,13 @@
 title:
-  it: Studi 2022
-  en: Studies 2022
+  it: Studi flyer 2022
+  en: Flyer studies 2022
 year: 2022
 discipline: digital
 subsection: sandbox
 archive: true
 summary:
-  it: Disegni digitali di marzo 2022.
-  en: Digital drawings from March 2022.
+  it: 'Disegni digitali di marzo 2022 e la serie di manifesti COFO 001 (001a–c), con lettere geometriche in tre varianti di colore.'
+  en: 'Digital drawings from March 2022 and the COFO 001 poster series (001a–c), with geometric lettering in three colour variants.'
 cover:
   src: /media/studi-2022/01-cover.jpg
 gallery:
@@ -16,8 +16,17 @@ gallery:
 - src: /media/studi-2022/04.jpg
 - src: /media/studi-2022/05.jpg
 - src: /media/studi-2022/06.jpg
+- src: /media/cofo-001/01.jpg
+- src: /media/cofo-001/02.jpg
+- src: /media/cofo-001/03-cover.jpg
+- src: /media/cofo-001/04.jpg
+- src: /media/cofo-001/05.jpg
 links:
 - label:
     it: Primo post
     en: First post
   url: https://www.instagram.com/p/CbVSh_kouQ6/
+- label:
+    it: COFO 001, post originale
+    en: COFO 001, original post
+  url: https://www.instagram.com/p/CmMQErNISzK/
