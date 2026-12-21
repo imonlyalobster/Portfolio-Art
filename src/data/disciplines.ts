@@ -81,6 +81,16 @@ export const DISCIPLINES = [
     subsections: [],
   },
   {
+    id: 'rumore-b',
+    group: 'together',
+    label: { it: 'rumore b', en: 'rumore b' },
+    intro: {
+      it: 'Collettivo romagnolo nato senza saperlo una notte dell\'estate 2021, alle Cascate di Civorio, con un generatore e la voglia di stare insieme e in festa. Dal luglio 2022 ha una casa sui colli cesenati: un bar sociale dove si costruiscono impianti, si organizzano feste e si fa comunità, fuori dalle logiche di consumo della Riviera. Qui sotto, le serate organizzate dal collettivo, raccontate attraverso le loro locandine.',
+      en: 'A collective from Romagna, born without knowing it one summer night in 2021 at the Civorio waterfalls, with a generator and the need to be together and celebrate. Since July 2022 it has had a home in the hills above Cesena: a social bar where sound systems are built, parties are organised and community is made, outside the consumer logic of the Riviera. Below, the nights the collective organises, told through their posters.',
+    },
+    subsections: [],
+  },
+  {
     id: 'assalto-sonoro',
     group: 'together',
     label: { it: 'Assalto Sonoro', en: 'Assalto Sonoro' },

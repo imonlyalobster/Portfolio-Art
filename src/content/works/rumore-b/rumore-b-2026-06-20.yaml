@@ -1,0 +1,37 @@
+title:
+  it: Dalle montagne vedo il mare · Fata Roba × rumore b
+  en: Dalle montagne vedo il mare · Fata Roba × rumore b
+year: 2026
+date: '2026-06-20'
+discipline: rumore-b
+context: rumore-b
+summary:
+  it: '«Una festa come al mare, ma in collina»: dal tramonto fino a tarda notte, 20 giugno 2026.'
+  en: '"A seaside party, but in the hills": from sunset until late, 20 June 2026.'
+concept:
+  it: «Il 20 giugno la geografia si ribalta.» Una festa d'inizio estate con il collettivo Fata Roba, cominciata presto, prima che il sole si travestisse da notte, con cena insieme. Musica di More amore, Bangutot b2b Pit e Davide Lin.
+  en: '"On 20 June, geography turns upside down." An early-summer party with the Fata Roba collective, starting early, before the sun dressed up as night, with a shared dinner. Music by More amore, Bangutot b2b Pit and Davide Lin.'
+medium:
+  it: Serata, locandina
+  en: Night, poster
+place: Colli cesenati
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: fata_roba
+  url: https://www.instagram.com/fata_roba/
+cover:
+  src: /media/rumore-b-2026-06-20/01.jpg
+gallery:
+- src: /media/rumore-b-2026-06-20/01.jpg
+- src: /media/rumore-b-2026-06-20/02.jpg
+links:
+- label:
+    it: Impianto e allestimento
+    en: Sound system and set-up
+  url: site:work/fata-roba-rumore-b-2026
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DZFvgHeitbf/
+order: 94

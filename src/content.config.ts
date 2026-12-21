@@ -32,6 +32,7 @@ const works = defineCollection({
   schema: z.object({
     title: t,
     year: z.union([z.number(), z.string()]),          // 2024 oppure "2023–2024"
+    date: z.string().optional(),                     // data esatta dell'evento, AAAA-MM-GG (per il calendario)
     discipline: z.enum(DISCIPLINE_IDS),
     subsection: z.string().optional(),               // id della sottosezione (vedi data/disciplines.ts)
     context: z.enum(['personal', 'rumore-b']).default('personal'),

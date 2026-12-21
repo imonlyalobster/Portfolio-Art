@@ -496,3 +496,29 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
   .yearbar { gap: 0; padding: 4px; }
   .yearbar button { padding: 4px 3px; font-size: 10px; letter-spacing: 0; flex: 1 1 auto; text-align: center; }
 }
+
+/* Mini calendario delle serate (sezione rumore b) */
+.cal { margin-bottom: 28px; }
+.cal-years { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.cal-years button { font: inherit; font-family: var(--font-meta); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; background: none; color: inherit; border: var(--rule); cursor: pointer; }
+.cal-years button[aria-pressed='true'] { background: #ff5a1f; border-color: #ff5a1f; color: #fff; }
+.cal-year { display: grid; grid-template-columns: 4.2em 1fr; align-items: stretch; border-top: var(--rule); }
+.cal-year:last-child { border-bottom: var(--rule); }
+.cal-y { font-family: var(--font-meta); font-size: 12px; padding: 10px 0; color: #ff5a1f; }
+.cal-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); }
+.cal-m { border-left: var(--rule); padding: 6px 4px 8px; min-height: 52px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.cal-mn { font-family: var(--font-meta); font-size: 10px; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+.cal-m.on .cal-mn { color: inherit; }
+.cal-d { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: #ff5a1f; color: #fff; font-family: var(--font-meta); font-size: 11px; text-decoration: none; }
+.cal-d:hover { background: var(--fg, #111); }
+.cal-off { display: none !important; }
+.cal-flash { outline: 2px solid #ff5a1f; outline-offset: 6px; transition: outline-color 1.4s; }
+[data-item] { scroll-margin-top: 140px; }
+@media (max-width: 700px) {
+  .cal-year { grid-template-columns: 1fr; }
+  .cal-y { padding: 8px 0 4px; }
+  .cal-months { grid-template-columns: repeat(6, 1fr); }
+  .cal-m { min-height: 44px; border-top: var(--rule); }
+  .cal-m:nth-child(6n+1) { border-left: 0; }
+}
+.cal-year[hidden] { display: none; }

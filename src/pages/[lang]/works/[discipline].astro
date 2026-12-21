@@ -13,6 +13,11 @@ export function getStaticPaths() {
 const { lang, d } = Astro.props as { lang: Locale; d: (typeof DISCIPLINES)[number] };
 const works = (await getWorks()).filter((w) => w.data.discipline === d.id);
 const archived = (await getWorks({ archive: true })).filter((w) => w.data.discipline === d.id);
+// Mini calendario: per le sezioni i cui progetti hanno una data esatta (es. le serate di rumore b)
+const dated = works.filter((w) => w.data.date).map((w) => ({ id: w.id, date: w.data.date as string, title: tr(w.data.title, lang) }));
+const calYears = [...new Set(dated.map((e) => e.date.slice(0, 4)))].sort().reverse();
+const MONTHS = lang === 'it' ? ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const showCal = dated.length >= 3;
 const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.data.subsection === s.id));
 ---
 <Base lang={lang} title={tr(d.label, lang)} section="works" discipline={d.id}>
@@ -20,6 +25,31 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
     <h1>{tr(d.label, lang)}</h1>
     <p class="lead">{tr(d.intro, lang)}</p>
   </section>
+
+  {showCal && (
+    <section class="wrap cal" data-cal aria-label={lang === 'it' ? 'Calendario delle serate' : 'Calendar of nights'}>
+      <div class="cal-years" role="group">
+        <button type="button" data-cy="" aria-pressed="true">{ui('all', lang)} · {dated.length}</button>
+        {calYears.map((y) => <button type="button" data-cy={y} aria-pressed="false">{y} · {dated.filter((e) => e.date.startsWith(y)).length}</button>)}
+      </div>
+      {calYears.map((y) => (
+        <div class="cal-year" data-cal-year={y}>
+          <span class="cal-y">{y}</span>
+          <ol class="cal-months">
+            {MONTHS.map((m, i) => {
+              const ev = dated.filter((e) => e.date.startsWith(`${y}-${String(i + 1).padStart(2, '0')}`));
+              return (
+                <li class:list={['cal-m', { on: ev.length > 0 }]}>
+                  <span class="cal-mn">{m}</span>
+                  {ev.map((e) => <a class="cal-d" href={`#${e.id}`} title={e.title}>{Number(e.date.slice(8, 10))}</a>)}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+    </section>
+  )}
 
   <section class="wrap" data-filter>
     {(subs.length > 1 || archived.length > 0) && (
@@ -30,7 +60,7 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
       </div>
     )}
     {works.length > 0 && (
-      <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''} data-years={yearsAttr(w.data.year)}><WorkCard work={w} lang={lang} /></div>)}</div>
+      <div class="grid">{works.map((w) => <div data-item id={w.id} data-sub={w.data.subsection ?? ''} data-years={yearsAttr(w.data.year)}><WorkCard work={w} lang={lang} /></div>)}</div>
     )}
     {archived.length > 0 && (
       <div class:list={[{ section: works.length > 0 }]} data-archive-block data-year-group>
@@ -49,6 +79,22 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
   </section>
 
   <script>
+    // Mini calendario: un anno alla volta (o tutti); filtra le schede e mostra i mesi con le serate
+    document.querySelectorAll<HTMLElement>('[data-cal]').forEach((cal) => {
+      const btns = [...cal.querySelectorAll<HTMLButtonElement>('[data-cy]')];
+      const set = (y: string) => {
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cy === y)));
+        cal.querySelectorAll<HTMLElement>('[data-cal-year]').forEach((r) => { r.hidden = !!y && r.dataset.calYear !== y; });
+        document.querySelectorAll<HTMLElement>('[data-filter] [data-item]').forEach((it) => {
+          it.classList.toggle('cal-off', !!y && !(it.dataset.years ?? '').split(' ').includes(y));
+        });
+      };
+      btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.cy ?? '')));
+      cal.querySelectorAll<HTMLAnchorElement>('.cal-d').forEach((a) => a.addEventListener('click', () => {
+        const t = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+        if (t) { t.classList.add('cal-flash'); setTimeout(() => t.classList.remove('cal-flash'), 1600); }
+      }));
+    });
     document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
       const btns = [...root.querySelectorAll<HTMLButtonElement>('.chips button')];
       const apply = (v: string) => {

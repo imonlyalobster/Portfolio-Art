@@ -1,0 +1,38 @@
+title:
+  it: plusplusplus × rumore b × Arahuaca
+  en: plusplusplus × rumore b × Arahuaca
+year: 2026
+date: '2026-04-04'
+discipline: rumore-b
+context: rumore-b
+summary:
+  it: Un takeover dal pomeriggio all'alba, 4 aprile 2026.
+  en: A takeover from afternoon until dawn, 4 April 2026.
+concept:
+  it: 'Rumore b ospita un takeover di plusplusplus: suoni, connessioni e festa dal pomeriggio all''alba, con lo spazio plasmato dal collettivo Arahuaca. Una lunga giornata a più sale, con artisti da Venezia, Bologna, Milano e Berlino.'
+  en: 'rumore b hosts a takeover by plusplusplus: sound, connections and a party from afternoon until dawn, with the space shaped by the Arahuaca collective. A long day across several rooms, with artists from Venice, Bologna, Milan and Berlin.'
+medium:
+  it: Serata, locandina
+  en: Night, poster
+place: Colli cesenati
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: plusplusplus
+  url: https://www.instagram.com/plusplusplus.live/
+- name: Arahuaca
+  role:
+    it: cura dello spazio
+    en: space curation
+  url: https://www.instagram.com/arahuaca.world/
+cover:
+  src: /media/rumore-b-2026-04-04/01.jpg
+gallery:
+- src: /media/rumore-b-2026-04-04/01.jpg
+- src: /media/rumore-b-2026-04-04/02.jpg
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/DVi2Am_CpyR/
+order: 95
