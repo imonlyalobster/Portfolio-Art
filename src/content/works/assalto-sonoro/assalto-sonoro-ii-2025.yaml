@@ -18,7 +18,7 @@ credits:
 - name: rumore b
   url: https://www.instagram.com/rumore_b_/
 cover:
-  src: /media/assalto-sonoro-ii-2025/02.jpg
+  src: /media/assalto-sonoro-ii-2025/16.jpg
 gallery:
 - src: /media/assalto-sonoro-ii-2025/01.mp4
   poster: /media/assalto-sonoro-ii-2025/01-poster.jpg
@@ -39,9 +39,19 @@ gallery:
 - src: /media/assalto-sonoro-ii-2025/15.mp4
   poster: /media/assalto-sonoro-ii-2025/15-poster.jpg
   kind: video
+- src: /media/assalto-sonoro-ii-2025/16.jpg
+- src: /media/assalto-sonoro-ii-2025/17.jpg
+- src: /media/assalto-sonoro-ii-2025/18.jpg
+- src: /media/assalto-sonoro-ii-2025/19.jpg
+- src: /media/assalto-sonoro-ii-2025/20.jpg
+- src: /media/assalto-sonoro-ii-2025/21.jpg
 links:
 - label:
     it: Post originale
     en: Original post
   url: https://www.instagram.com/p/DSm5EBkDKkv/
+- label:
+    it: Foto di rumore soundsystem
+    en: Photos by rumore soundsystem
+  url: https://www.instagram.com/p/DSm8oqVjGRQ/
 order: 8

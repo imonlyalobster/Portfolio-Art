@@ -23,13 +23,29 @@ credits:
   role:
     it: montaggio e post-produzione del video
     en: video editing and post-production
+cover:
+  src: /media/assalto-sonoro-iii-2026/locandina.jpg
+  alt:
+    it: 'Locandina di Assalto Sonoro vol. 3, Street Parade Cesena, 19.12.26: a tutto volume contro guerra e repressione'
+    en: 'Poster for Assalto Sonoro vol. 3, Street Parade Cesena, 19.12.26: full volume against war and repression'
+concept:
+  it: 'A tutto volume contro guerra e repressione. Per la terza volta la carovana di Assalto Sonoro riempie di suono le strade di Cesena, per farla finita con ogni forma di fascismo, militarismo, razzismo e discriminazione.'
+  en: 'Full volume against war and repression. For the third time the Assalto Sonoro caravan fills the streets of Cesena with sound, to put an end to every form of fascism, militarism, racism and discrimination.'
 gallery:
 - src: https://player.vimeo.com/video/1256917438?title=0&byline=0&portrait=0&dnt=1
   kind: embed
   caption:
     it: 'Assalto Sonoro III, 19 dicembre 2026. Audio originale: alzate il volume.'
     en: 'Assalto Sonoro III, 19 December 2026. Original sound: turn it up.'
+- src: /media/assalto-sonoro-iii-2026/locandina.jpg
+  caption:
+    it: Locandina della terza edizione.
+    en: Poster for the third edition.
 links:
+- label:
+    it: Annuncio su Instagram
+    en: Announcement on Instagram
+  url: https://www.instagram.com/p/DfH0BbAoKex/
 - label:
     it: Video su Vimeo
     en: Video on Vimeo
