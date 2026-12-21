@@ -1,0 +1,36 @@
+title:
+  it: Assalto Sonoro III
+  en: Assalto Sonoro III
+year: 2026
+discipline: assalto-sonoro
+context: rumore-b
+featured: true
+order: 7
+summary:
+  it: 'Terza edizione del corteo sonoro per le strade di Cesena, 19 dicembre 2026: contro il riarmo, contro il fascismo, per la Palestina. Il video, da ascoltare con il suo audio originale, accompagna anche l''articolo «Oltre alla festa».'
+  en: 'Third edition of the street parade through Cesena, 19 December 2026: against rearmament, against fascism, for Palestine. The video, to be listened to with its original sound, also accompanies the article "Beyond the Party".'
+medium:
+  it: Corteo sonoro, impianto audio mobile, video
+  en: Street parade, mobile sound system, video
+place: Cesena
+event:
+  it: Assalto Sonoro, 3ª edizione · 19 dicembre 2026
+  en: Assalto Sonoro, 3rd edition · 19 December 2026
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: Mattia Piraccini
+  role:
+    it: montaggio e post-produzione del video
+    en: video editing and post-production
+gallery:
+- src: https://player.vimeo.com/video/1256917438?title=0&byline=0&portrait=0&dnt=1
+  kind: embed
+  caption:
+    it: 'Assalto Sonoro III, 19 dicembre 2026. Audio originale: alzate il volume.'
+    en: 'Assalto Sonoro III, 19 December 2026. Original sound: turn it up.'
+links:
+- label:
+    it: Video su Vimeo
+    en: Video on Vimeo
+  url: https://vimeo.com/1256917438

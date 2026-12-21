@@ -98,7 +98,7 @@ const specs = [
             </dd></div>
           )}
           {d.trip?.source && <div><dt class="meta">→</dt><dd><a href={d.trip.source}>{ui('originalPost', lang)} ↗</a></dd></div>}
-          {d.links.map((l: any) => <div><dt class="meta">→</dt><dd><a href={l.url}>{tr(l.label, lang)} ↗</a></dd></div>)}
+          {d.links.map((l: any) => { const inside = l.url.startsWith('site:'); return <div><dt class="meta">→</dt><dd><a href={inside ? href(lang, l.url.slice(5)) : l.url}>{tr(l.label, lang)} {inside ? '→' : '↗'}</a></dd></div>; })}
         </dl>
       </aside>
     </div>

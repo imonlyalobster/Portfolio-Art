@@ -1,9 +1,8 @@
 title:
-  it: Assalto Sonoro
-  en: Assalto Sonoro
+  it: Assalto Sonoro I
+  en: Assalto Sonoro I
 year: 2025
-discipline: installations
-subsection: street-parade
+discipline: assalto-sonoro
 context: rumore-b
 summary:
   it: 'Corteo sonoro con impianto audio per le strade di Cesena, 24 maggio 2025: contro il riarmo, contro il fascismo, per la Palestina.'
@@ -13,8 +12,8 @@ medium:
   en: Street parade, mobile sound system
 place: Cesena
 event:
-  it: Assalto Sonoro · 24 maggio 2025
-  en: Assalto Sonoro · 24 May 2025
+  it: Assalto Sonoro, 1ª edizione · 24 maggio 2025
+  en: Assalto Sonoro, 1st edition · 24 May 2025
 credits:
 - name: rumore b
   url: https://www.instagram.com/rumore_b_/
@@ -43,3 +42,4 @@ links:
     it: Post originale
     en: Original post
   url: https://www.instagram.com/p/DKG1pHHokob/
+order: 9

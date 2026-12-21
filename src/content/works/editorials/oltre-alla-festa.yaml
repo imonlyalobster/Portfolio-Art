@@ -86,11 +86,11 @@ cover:
     it: Autocostruzione di una replica Martin Audio B115
     en: Self-built Martin Audio B115 replica
 gallery:
-- src: https://player.vimeo.com/video/1256917438
+- src: https://player.vimeo.com/video/1256917438?title=0&byline=0&portrait=0&dnt=1
   kind: embed
   caption:
-    it: '«Ascoltare rumore»: il video che accompagna l''articolo. Da ascoltare a volume alto.'
-    en: '"Listening to rumore": the video that accompanies the article. Listen at high volume.'
+    it: '«Ascoltare rumore»: il video su Assalto Sonoro III (19 dicembre 2026) che accompagna l''articolo. Da ascoltare a volume alto.'
+    en: '"Listening to rumore": the video on Assalto Sonoro III (19 December 2026) that accompanies the article. Listen at high volume.'
 - src: /media/oltre-alla-festa/01.jpg
   caption:
     it: 'Immagine 1 – Rifugio del Lupo. Foto: rumore b'
@@ -148,6 +148,10 @@ gallery:
     it: 'Immagine 14 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 luglio 2025. Foto: rumore b'
     en: 'Image 14 – Origini Future II, Ca'' dei Monti, Tredozio (FC), 17–20 July 2025. Photo: rumore b'
 links:
+- label:
+    it: Assalto Sonoro III
+    en: Assalto Sonoro III
+  url: site:work/assalto-sonoro-iii-2026
 - label:
     it: Video su Vimeo
     en: Video on Vimeo

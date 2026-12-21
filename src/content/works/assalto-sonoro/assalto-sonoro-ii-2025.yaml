@@ -2,8 +2,7 @@ title:
   it: Assalto Sonoro II
   en: Assalto Sonoro II
 year: 2025
-discipline: installations
-subsection: street-parade
+discipline: assalto-sonoro
 context: rumore-b
 summary:
   it: 'Corteo sonoro con impianto audio per le strade di Cesena, 20 dicembre 2025: contro il riarmo, contro il fascismo, per la Palestina.'
@@ -45,3 +44,4 @@ links:
     it: Post originale
     en: Original post
   url: https://www.instagram.com/p/DSm5EBkDKkv/
+order: 8

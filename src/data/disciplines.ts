@@ -22,12 +22,11 @@ export const DISCIPLINES = [
     group: 'space',
     label: { it: 'Installazioni', en: 'Installations' },
     intro: {
-      it: 'Lavori nello spazio: impianti sonori costruiti con rumore b, cortei sonori, sculture e oggetti.',
-      en: 'Work in space: sound systems built with rumore b, sound parades, sculptures and objects.',
+      it: 'Lavori nello spazio: impianti sonori costruiti con rumore b, installazioni ambientali, sculture e oggetti.',
+      en: 'Work in space: sound systems built with rumore b, environmental installations, sculptures and objects.',
     },
     subsections: [
       { id: 'sound-system', label: { it: 'Impianti sonori', en: 'Sound systems' } },
-      { id: 'street-parade', label: { it: 'Cortei sonori', en: 'Street parades' } },
       { id: 'environmental', label: { it: 'Installazioni ambientali', en: 'Environmental installations' } },
       { id: 'sculptures-objects', label: { it: 'Sculture e oggetti', en: 'Sculptures and objects' } },
       { id: 'residencies', label: { it: 'Residenze', en: 'Residencies' } },
@@ -40,6 +39,16 @@ export const DISCIPLINES = [
     intro: {
       it: 'Azioni dal vivo in cui suono, luce, parola e immagine si intrecciano. Il primo esperimento è Cronotropismo, nato per il Festival delle Caose.',
       en: 'Live actions where sound, light, words and images interweave. The first experiment is Cronotropismo, made for the Festival delle Caose.',
+    },
+    subsections: [],
+  },
+  {
+    id: 'assalto-sonoro',
+    group: 'space',
+    label: { it: 'Assalto Sonoro', en: 'Assalto Sonoro' },
+    intro: {
+      it: 'Corteo sonoro per le strade di Cesena con l\'impianto di rumore b: contro il riarmo, contro il fascismo, per la Palestina. Tre edizioni, dal 2025.',
+      en: 'A street parade through Cesena with the rumore b sound system: against rearmament, against fascism, for Palestine. Three editions since 2025.',
     },
     subsections: [],
   },
