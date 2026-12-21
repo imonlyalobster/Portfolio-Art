@@ -22,7 +22,7 @@ const count = (id: string, archive: boolean) => all.filter((w) => w.data.discipl
   </section>
   {GROUPS.map((g) => (
     <section class="wrap section" style="padding-top:28px">
-      <div class="section-head"><h2 style="font-size:clamp(1.1rem,2.4vw,1.6rem)">{tr(g.label, lang)}</h2></div>
+      <h2 class="group-title">{tr(g.label, lang)}</h2>
       <div class="disc-grid">
         {DISCIPLINES.filter((d) => d.group === g.id).map((d) => {
           const i = DISCIPLINES.findIndex((x) => x.id === d.id);

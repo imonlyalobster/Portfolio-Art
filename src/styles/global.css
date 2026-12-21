@@ -439,3 +439,16 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
 .dl { display: inline-block; font-family: var(--font-meta); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none;
   padding: 10px 14px; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: var(--radius); }
 .dl:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Titoli dei macro-gruppi nella pagina Progetti: grandi e sempre arancioni */
+.group-title {
+  font-size: clamp(2.2rem, 6.5vw, 5rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #ff5a1f;
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #ff5a1f;
+}
