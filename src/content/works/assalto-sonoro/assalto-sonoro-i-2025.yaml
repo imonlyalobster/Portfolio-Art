@@ -18,8 +18,18 @@ credits:
 - name: rumore b
   url: https://www.instagram.com/rumore_b_/
 cover:
-  src: /media/assalto-sonoro-2025/01.jpg
+  src: /media/assalto-sonoro-2025/locandina.jpg
+  alt:
+    it: 'Locandina di Assalto Sonoro, street parade a Cesena, sabato 24 maggio, parcheggio dellIppodromo'
+    en: 'Poster for Assalto Sonoro, street parade in Cesena, Saturday 24 May, Ippodromo car park'
+concept:
+  it: 'Scendere in strada a ritmo di musica per riprendersi spazio e contrastare le politiche belligeranti e le strategie repressive dei governi. No al riarmo in Europa, no alleconomia di guerra, no al decreto sicurezza, per una Palestina libera. Partenza dal parcheggio dellIppodromo, con sonorità elettroniche e tanta voglia di stare insieme.'
+  en: 'Taking to the streets to the rhythm of music, to reclaim space and push back against governments warmongering policies and repressive strategies. No to rearmament in Europe, no to the war economy, no to the security decree, for a free Palestine. Starting from the Ippodromo car park, with electronic sounds and good vibes.'
 gallery:
+- src: /media/assalto-sonoro-2025/locandina.jpg
+  caption:
+    it: Locandina della prima edizione.
+    en: Poster for the first edition.
 - src: /media/assalto-sonoro-2025/01.jpg
 - src: /media/assalto-sonoro-2025/02.jpg
 - src: /media/assalto-sonoro-2025/03.jpg

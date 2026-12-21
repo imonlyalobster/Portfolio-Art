@@ -18,8 +18,18 @@ credits:
 - name: rumore b
   url: https://www.instagram.com/rumore_b_/
 cover:
-  src: /media/assalto-sonoro-ii-2025/16.jpg
+  src: /media/assalto-sonoro-ii-2025/locandina.jpg
+  alt:
+    it: 'Locandina di Assalto Sonoro, street parade a Cesena, sabato 20 dicembre: sette carri a tutto volume'
+    en: 'Poster for Assalto Sonoro, street parade in Cesena, Saturday 20 December: seven floats at full volume'
+concept:
+  it: 'Sette carri a tutto volume per inondare di musica e rumore le strade della città. Contro la presenza fascista a Cesena, le aggressioni recenti e il razzismo che vorrebbe legittimarle; contro il riarmo della Nato e dellEuropa e gli investimenti bellici; contro la deriva autoritaria e la violenza poliziesca sulle grandi mobilitazioni dei mesi precedenti; per una Palestina realmente libera e lautodeterminazione dei popoli.'
+  en: 'Seven floats at full volume, flooding the city streets with music and noise. Against the fascist presence in Cesena, the recent assaults and the racism that seeks to legitimise them; against NATO and European rearmament and military spending; against the authoritarian drift and the police violence that marked the large mobilisations of the previous months; for a truly free Palestine and the self-determination of peoples.'
 gallery:
+- src: /media/assalto-sonoro-ii-2025/locandina.jpg
+  caption:
+    it: Locandina della seconda edizione.
+    en: Poster for the second edition.
 - src: /media/assalto-sonoro-ii-2025/01.mp4
   poster: /media/assalto-sonoro-ii-2025/01-poster.jpg
   kind: video
