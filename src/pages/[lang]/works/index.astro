@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Media from '../../../components/Media.astro';
 import { PROJECT_DISCIPLINES as DISCIPLINES, GROUPS } from '../../../data/disciplines';
 import { langPaths } from '../../../lib/content';
+import { yearsOf } from '../../../lib/years';
 import { tr, ui, href, type Locale } from '../../../i18n';
 
 export const getStaticPaths = langPaths;
@@ -17,6 +18,7 @@ const pick = (id: string) => {
   const main = list.filter((w) => !w.data.archive).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
   return (main[0] ?? list[0])?.data.cover;
 };
+const yearsFor = (id: string) => [...new Set(all.filter((w) => w.data.discipline === id).flatMap((w) => yearsOf(w.data.year)))].join(' ');
 const count = (id: string, archive: boolean) => all.filter((w) => w.data.discipline === id && w.data.archive === archive).length;
 ---
 <Base lang={lang} title={ui('works', lang)} section="works">
@@ -24,14 +26,14 @@ const count = (id: string, archive: boolean) => all.filter((w) => w.data.discipl
     <h1>{ui('works', lang)}</h1>
   </section>
   {GROUPS.map((g) => (
-    <section class="wrap section" style="padding-top:28px">
+    <section class="wrap section" style="padding-top:28px" data-year-group>
       <h2 class="group-title">{tr(g.label, lang)}</h2>
       <div class="disc-grid">
         {DISCIPLINES.filter((d) => d.group === g.id).map((d) => {
           const i = DISCIPLINES.findIndex((x) => x.id === d.id);
           const n = count(d.id, false), a = count(d.id, true);
           return (
-            <a class="disc-tile" href={href(lang, `works/${d.id}`)}>
+            <a class="disc-tile" href={href(lang, `works/${d.id}`)} data-years={yearsFor(d.id)}>
               <Media item={pick(d.id)} lang={lang} label={tr(d.label, lang)} ratio="3 / 2" />
               <div class="row">
                 <span class="head">{tr(d.label, lang)}</span>

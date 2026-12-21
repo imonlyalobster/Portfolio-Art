@@ -45,6 +45,10 @@ const tree = GROUPS.map((g) => ({
   }),
 }));
 const numberOf = (id: string) => String(DISCIPLINES.findIndex((d) => d.id === id) + 1).padStart(2, '0');
+// Barra laterale del filtro per anno: tutti gli anni dei progetti (fotografia esclusa)
+import { yearsOf } from '../lib/years';
+const projectIds = new Set(DISCIPLINES.map((d) => d.id));
+const allYears = [...new Set(works.filter((w) => projectIds.has(w.data.discipline)).flatMap((w) => yearsOf(w.data.year)))].sort((a, b) => b - a);
 const current = tree.flatMap((g) => g.items).find((d) => d.id === discipline);
 
 // sottomenù delle altre sezioni
@@ -197,6 +201,41 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
     )}
 
     <main><slot /></main>
+
+    <aside class="yearbar" data-yearbar hidden aria-label={lang === 'it' ? 'Filtra per anno' : 'Filter by year'}>
+      <span class="yb-label">{lang === 'it' ? 'Anno' : 'Year'}</span>
+      <button type="button" data-y="" aria-pressed="true">{lang === 'it' ? 'Tutti' : 'All'}</button>
+      {allYears.map((y) => <button type="button" data-y={String(y)} aria-pressed="false">{y}</button>)}
+      <p class="yb-empty" data-yb-empty hidden>{lang === 'it' ? 'Nessun progetto in questo anno.' : 'No projects in this year.'}</p>
+    </aside>
+    <script>
+      // Filtro per anno: nasconde gli elementi con data-years che non contengono l'anno scelto.
+      // La scelta resta tra una pagina e l'altra.
+      const bar = document.querySelector<HTMLElement>('[data-yearbar]');
+      if (bar && document.querySelector('[data-years]')) {
+        bar.hidden = false;
+        document.documentElement.classList.add('has-yearbar');
+        const btns = [...bar.querySelectorAll<HTMLButtonElement>('button[data-y]')];
+        const empty = bar.querySelector<HTMLElement>('[data-yb-empty]')!;
+        const apply = (y: string) => {
+          btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.y === y)));
+          document.querySelectorAll<HTMLElement>('[data-years]').forEach((el) => {
+            el.classList.toggle('year-off', !!y && !(el.dataset.years ?? '').split(' ').includes(y));
+          });
+          document.querySelectorAll<HTMLElement>('[data-year-group]').forEach((g) => {
+            const items = g.querySelectorAll('[data-years]');
+            g.classList.toggle('year-off', !!y && items.length > 0 && !g.querySelector('[data-years]:not(.year-off)'));
+          });
+          const visible = document.querySelector('main [data-years]:not(.year-off)');
+          empty.hidden = !y || !!visible;
+          try { y ? localStorage.setItem('yearFilter', y) : localStorage.removeItem('yearFilter'); } catch {}
+        };
+        btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.y ?? '')));
+        let saved = '';
+        try { saved = localStorage.getItem('yearFilter') ?? ''; } catch {}
+        if (saved && btns.some((b) => b.dataset.y === saved)) apply(saved);
+      }
+    </script>
 
     <footer class="site-footer">
       <div class="wrap">

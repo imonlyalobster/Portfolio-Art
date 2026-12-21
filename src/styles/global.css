@@ -458,3 +458,41 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
 .disc-groups .disc-list { counter-reset: none; }
 .disc-group + .disc-group { margin-top: 48px; }
 .group-title--home { font-size: clamp(1.9rem, 5vw, 4rem); margin: 0 0 4px; }
+
+/* Filtro per anno: barra laterale fissa (in basso su mobile) */
+.year-off { display: none !important; }
+.yearbar {
+  position: fixed; left: 14px; top: 50%; transform: translateY(-50%); z-index: 40;
+  display: flex; flex-direction: column; gap: 4px; align-items: stretch;
+  padding: 10px 8px; background: var(--bg); border: var(--rule);
+  font-family: var(--font-meta); font-size: 11px;
+}
+.yearbar[hidden] { display: none; }
+.yearbar .yb-label { text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 0 4px 4px; border-bottom: var(--rule); margin-bottom: 2px; }
+.yearbar button {
+  font: inherit; color: inherit; background: none; border: 1px solid transparent; cursor: pointer;
+  padding: 4px 6px; text-align: left; letter-spacing: .04em;
+}
+.yearbar button:hover { color: #ff5a1f; }
+.yearbar button[aria-pressed='true'] { background: #ff5a1f; color: #fff; border-color: #ff5a1f; }
+.yearbar .yb-empty { margin: 6px 0 0; max-width: 9em; color: var(--muted); font-size: 10px; line-height: 1.3; }
+@media (min-width: 1100px) { .has-yearbar main { padding-left: 64px; } }
+@media (max-width: 1099px) {
+  .yearbar {
+    top: auto; bottom: 12px; left: 12px; right: 12px; transform: none;
+    flex-direction: row; overflow-x: auto; align-items: center; padding: 6px 8px;
+  }
+  .yearbar .yb-label { border-bottom: 0; border-right: var(--rule); padding: 0 8px 0 2px; margin: 0 2px 0 0; }
+  .yearbar button { white-space: nowrap; }
+  .yearbar .yb-empty { display: none; }
+  .has-yearbar .site-footer { padding-bottom: 72px; }
+}
+@media (max-width: 1099px) {
+  .yearbar { gap: 2px; padding: 5px 6px; justify-content: space-between; }
+  .yearbar .yb-label { display: none; }
+  .yearbar button { padding: 4px 5px; font-size: 10.5px; }
+}
+@media (max-width: 1099px) {
+  .yearbar { gap: 0; padding: 4px; }
+  .yearbar button { padding: 4px 3px; font-size: 10px; letter-spacing: 0; flex: 1 1 auto; text-align: center; }
+}

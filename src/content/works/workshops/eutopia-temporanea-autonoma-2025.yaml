@@ -1,0 +1,43 @@
+title:
+  it: Eutopia Temporanea Autonoma
+  en: Eutopia Temporanea Autonoma
+year: 2025
+discipline: workshops
+subsection: build-up
+context: rumore-b
+summary:
+  it: 'Chiamata aperta e progettazione partecipata con ardeidestudio, febbraio–aprile 2025: raccogliere visioni, modellarle insieme e allestire con le proprie mani lo spazio dell''evento a Oriola.'
+  en: 'Open call and participatory design with ardeidestudio, February–April 2025: gathering visions, shaping them together and building the event space by hand in Oriola.'
+concept:
+  it: |-
+    Un luogo sospeso tra reale ed evanescente, un carnevale etereo in cui ribellione, sparizione e poesia si intrecciano: lo spazio si sgretola per lasciare posto a un'eutopia condivisa, un'insurrezione poetica collettiva. In vista dell'evento, rumore b e ardeidestudio hanno scelto di non progettare da soli ma di aprire un processo condiviso, senza sapere in anticipo come sarebbe andato, per costruire lo spazio insieme a chi voleva prenderne parte.
+
+    Il percorso si è articolato in tre fasi. Prima, la poetica: una chiamata aperta per raccogliere disegni, testi, suoni, sogni e desideri, fino a fine febbraio. Poi, la modellazione: un incontro di condivisione e progettazione, il 9 marzo, per ibridare le idee e trasformarle in progetti concreti con materiali di recupero. Infine, la realizzazione: due giornate di allestimento collettivo, il 16 e 17 aprile, e l'evento del 18 aprile 2025, in cui l'eutopia ha preso forma in installazioni e performance.
+  en: |-
+    A place suspended between the real and the evanescent, an ethereal carnival where rebellion, disappearance and poetry intertwine: space crumbles to make room for a shared eutopia, a collective poetic insurrection. Ahead of the event, rumore b and ardeidestudio chose not to design alone but to open a shared process, without knowing in advance how it would unfold, and to build the space together with whoever wanted to take part.
+
+    The process unfolded in three phases. First, the poetics: an open call collecting drawings, texts, sounds, dreams and desires until the end of February. Then, the modelling: a sharing and design meeting on 9 March to hybridise the ideas and turn them into concrete projects using reclaimed materials. Finally, the making: two days of collective set-up on 16 and 17 April, and the event on 18 April 2025, where the eutopia took shape in installations and performances.
+medium:
+  it: Chiamata aperta, progettazione condivisa, allestimento collettivo con materiali di recupero
+  en: Open call, shared design, collective set-up with reclaimed materials
+place: Oriola
+event:
+  it: 'Chiamata aperta da febbraio 2025 · incontro 9 marzo · allestimento 16–17 aprile · evento 18 aprile 2025'
+  en: 'Open call from February 2025 · meeting 9 March · set-up 16–17 April · event 18 April 2025'
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: ardeidestudio
+  url: https://www.instagram.com/ardeidestudio/
+cover:
+  src: /media/eutopia-temporanea-autonoma-2025/01.jpg
+  alt:
+    it: 'Sedie di plastica bianche in cerchio su un prato, con la scritta «Open call · Eutopia Temporanea Autonoma»'
+    en: 'White plastic chairs in a circle on a lawn, with the words "Open call · Eutopia Temporanea Autonoma"'
+gallery:
+- src: /media/eutopia-temporanea-autonoma-2025/01.jpg
+- src: /media/eutopia-temporanea-autonoma-2025/02.jpg
+  alt:
+    it: 'Testo della chiamata: «Immagina un luogo sospeso tra reale ed evanescente…»'
+    en: 'Text of the call: "Imagine a place suspended between the real and the evanescent…"'
+order: 50

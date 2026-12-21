@@ -2,13 +2,14 @@
 import Media from './Media.astro';
 import { tr, ui, href, type Locale } from '../i18n';
 import { getDiscipline } from '../data/disciplines';
+import { yearsAttr } from '../lib/years';
 interface Props { work: any; lang: Locale; showDiscipline?: boolean }
 const { work, lang, showDiscipline } = Astro.props;
 const d = work.data;
 const disc = getDiscipline(d.discipline);
 const sub = disc?.subsections.find((s) => s.id === d.subsection);
 ---
-<a class="card" href={href(lang, `work/${work.id}`)}>
+<a class="card" href={href(lang, `work/${work.id}`)} data-years={yearsAttr(d.year)}>
   <Media item={d.embargo ? undefined : d.cover} lang={lang} label={d.embargo ? '—' : `${disc?.label.en ?? ''} / ${d.year}`} ratio="4 / 3" />
   <div class="body">
     <div class="meta">

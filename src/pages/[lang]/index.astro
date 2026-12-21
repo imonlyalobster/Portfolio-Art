@@ -4,12 +4,14 @@ import WorkCard from '../../components/WorkCard.astro';
 import { PROJECT_DISCIPLINES as DISCIPLINES, GROUPS } from '../../data/disciplines';
 import { SITE } from '../../data/site';
 import { getWorks, langPaths } from '../../lib/content';
+import { yearsOf } from '../../lib/years';
 import { tr, ui, href, type Locale } from '../../i18n';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const works = await getWorks();
 const featured = works.filter((w) => w.data.featured).slice(0, 6);
+const yearsFor = (id: string) => [...new Set(works.filter((w) => w.data.discipline === id).flatMap((w) => yearsOf(w.data.year)))].join(' ');
 const count = (id: string) => works.filter((w) => w.data.discipline === id).length;
 ---
 <Base lang={lang}>
@@ -23,11 +25,11 @@ const count = (id: string) => works.filter((w) => w.data.discipline === id).leng
     <div class="section-head"><h2>{ui('works', lang)}</h2><span class="meta">{works.length} {ui('results', lang)}</span></div>
     <div class="disc-groups">
       {GROUPS.map((g) => (
-        <div class="disc-group">
+        <div class="disc-group" data-year-group>
           <h3 class="group-title group-title--home">{tr(g.label, lang)}</h3>
           <ol class="disc-list">
             {DISCIPLINES.filter((d) => d.group === g.id).map((d) => (
-              <li>
+              <li data-years={yearsFor(d.id)}>
                 <a href={href(lang, `works/${d.id}`)}>
                   <span class="head">{tr(d.label, lang)}</span>
                   <span class="meta">{count(d.id) || '—'}</span>

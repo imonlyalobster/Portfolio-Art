@@ -4,6 +4,7 @@ import WorkCard from '../../../components/WorkCard.astro';
 import Media from '../../../components/Media.astro';
 import { PROJECT_DISCIPLINES as DISCIPLINES } from '../../../data/disciplines';
 import { getWorks } from '../../../lib/content';
+import { yearsAttr } from '../../../lib/years';
 import { ACTIVE_LOCALES, tr, ui, href, type Locale } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -29,14 +30,14 @@ const subs = d.subsections.filter((s) => [...works, ...archived].some((w) => w.d
       </div>
     )}
     {works.length > 0 && (
-      <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''}><WorkCard work={w} lang={lang} /></div>)}</div>
+      <div class="grid">{works.map((w) => <div data-item data-sub={w.data.subsection ?? ''} data-years={yearsAttr(w.data.year)}><WorkCard work={w} lang={lang} /></div>)}</div>
     )}
     {archived.length > 0 && (
-      <div class:list={[{ section: works.length > 0 }]} data-archive-block>
+      <div class:list={[{ section: works.length > 0 }]} data-archive-block data-year-group>
         <div class="section-head"><h2 style="font-size:clamp(1.3rem,3vw,2rem)">{ui('archive', lang)}</h2><span class="meta">{archived.length}</span></div>
         <div class="mini">
           {archived.map((w) => (
-            <a href={href(lang, `work/${w.id}`)} data-item data-archived data-sub={w.data.subsection ?? ''}>
+            <a href={href(lang, `work/${w.id}`)} data-item data-archived data-sub={w.data.subsection ?? ''} data-years={yearsAttr(w.data.year)}>
               <Media item={w.data.cover} lang={lang} label={String(w.data.year)} ratio="1" />
               <span class="t">{tr(w.data.title, lang)}</span>
             </a>
