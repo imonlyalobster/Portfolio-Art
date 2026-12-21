@@ -44,6 +44,7 @@ const works = defineCollection({
 
     summary: t,                                      // 2–3 righe
     concept: t.optional(),                           // testo lungo
+    research: t.optional(),                          // ricerca e strumenti di progetto (visibile anche sotto embargo)
     medium: t.optional(),                            // tecnica
     materials: z.array(z.union([z.string(), t])).default([]),      // materiali / strumenti / software
     dimensions: z.string().optional(),               // dimensioni o durata

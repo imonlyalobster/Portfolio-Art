@@ -55,6 +55,12 @@ const specs = [
             {paras(tr(d.concept, lang)).map((p) => <p>{p}</p>)}
           </section>
         )}
+        {d.research && (
+          <section class="prose research">
+            <p class="label">{ui('research', lang)}</p>
+            {paras(tr(d.research, lang)).map((p) => <p>{p}</p>)}
+          </section>
+        )}
         {!d.embargo && d.process.length > 0 && (
           <section class="process">
             <p class="label">{d.process.length === 1 && d.process[0].caption ? tr(d.process[0].caption, lang) : ui('process', lang)}</p>

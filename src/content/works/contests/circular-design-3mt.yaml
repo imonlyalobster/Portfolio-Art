@@ -34,6 +34,31 @@ concept:
     Timeline: submission 17 January 2027 · anonymous jury selection by 14 February · for selected entries, technical review with SuperForma and prototype printing between February and March 2027.
 
     '
+research:
+  it: |-
+    La ricerca è partita dai documenti ufficiali: brief e regolamento letti in parallelo, con i vincoli raccolti in un'unica scheda (volume, supporti, sbalzi, parti non stampate, finiture, colore, uso) e i pesi di valutazione verificati su entrambi i testi. Sono emersi anche alcuni punti da chiarire con l'organizzazione, come la soglia di sbalzo, indicata come riferimento nel brief ma potenzialmente escludente nel regolamento.
+
+    In parallelo, una mappatura di progetti di riferimento nella stampa da granuli di grande formato e nel design con plastica riciclata, confrontabili per tipologia, materiale e tecnologia. Ne è uscita una sintesi operativa: le tipologie più esplorate (sedute, sgabelli, installazioni modulari) e alcune ipotesi di lavoro, ognuna con il suo rischio e un primo test da fare, come una prova di slicing o un campione di granulo per misurare il ritiro.
+
+    Il simulatore è il primo strumento di progetto: un modello 3D parametrico, nato per esplorare forme che rispettino i vincoli prima ancora di disegnarle in Rhino. I requisiti con cui è stato costruito vengono direttamente dal bando. Il volume di stampa massimo, Ø 100 × h 100 cm, fa da limite fisso della forma. La regola «niente supporti e niente pause» si traduce in una mappa degli sbalzi strato per strato: verde fino a 35°, giallo e arancio tra 35° e 45°, rosso oltre. Più moduli sono possibili, ma tutti sullo stesso piano. Ugello e altezza dello strato sono quelli della stampa da granuli di grande formato, con lo strato lasciato visibile come texture.
+
+    Per ogni forma il simulatore stima ingombro, peso (a guscio e a solido pieno), stabilità al ribaltamento e tempo di stampa, e calcola un punteggio indicativo con gli stessi pesi della giuria: fattibilità 40%, ottimizzazione del materiale 25%, impatto formale 20%, funzionalità 15%. Un cursore sposta l'equilibrio tra estetica e funzione, e alcuni preset partono dal tipo di oggetto (seduta, vaso, lampada, mensola, ganci, tavolino, oppure nessuna funzione). La forma si ricalcola dal vivo a ogni modifica.
+
+    Il simulatore esporta la forma in diversi formati (STL, OBJ, PLY con la mappa degli sbalzi a colori, GLB, 3MF, DXF con le sezioni, SVG, CSV per strato), insieme alla configurazione completa e a uno script che la ricrea in Rhino, dove il progetto viene poi rifinito e verificato. Le tavole generate sono anonime, senza autore nei metadati, come richiede la selezione. Tutti i valori sono stime di progetto e non verifiche strutturali: il riferimento resta la prova di slicing dell'organizzazione.
+
+    Forma, tipologia e scelte progettuali della proposta consegnata restano riservate fino alla fine della selezione anonima.
+  en: |-
+    The research started from the official documents: the brief and the rules read side by side, with all constraints gathered in a single sheet (volume, supports, overhangs, non-printed parts, finishing, colour, use) and the evaluation weights checked against both texts. A few points to clarify with the organisers emerged, such as the overhang threshold, given as a reference in the brief but potentially disqualifying in the rules.
+
+    In parallel, a survey of reference projects in large-format pellet printing and in design with recycled plastics, comparable by typology, material and technology. It led to an operational summary: the most explored typologies (seats, stools, modular installations) and a few working hypotheses, each with its risk and a first test to run, such as a slicing trial or a pellet sample to measure shrinkage.
+
+    The simulator is the first design tool: a parametric 3D model, built to explore forms that respect the constraints before drawing them in Rhino. The requirements it was built on come straight from the call. The maximum build volume, Ø 100 × h 100 cm, is a hard limit on the form. The "no supports, no pauses" rule becomes a layer-by-layer overhang map: green up to 35°, yellow and orange between 35° and 45°, red beyond. Several modules are allowed, but all on the same plane. Nozzle and layer height are those of large-format pellet printing, with the layer left visible as texture.
+
+    For each form the simulator estimates footprint, weight (as a shell and as a solid), resistance to tipping and print time, and computes an indicative score using the jury's own weights: feasibility 40%, material optimisation 25%, formal impact 20%, function 15%. A slider shifts the balance between aesthetics and function, and presets start from the type of object (seat, vase, lamp, shelf, hooks, side table, or no function). The form is recalculated live with every change.
+
+    The simulator exports the form in several formats (STL, OBJ, PLY with the overhang map in colour, GLB, 3MF, DXF with sections, SVG, per-layer CSV), together with the full configuration and a script that rebuilds it in Rhino, where the design is then refined and checked. The generated boards are anonymous, with no author in the metadata, as the selection requires. All values are design estimates, not structural verification: the organisers' slicing test remains the reference.
+
+    The form, typology and design choices of the submitted proposal remain confidential until the anonymous selection is over.
 medium:
   it: Stampa 3D da granuli (grande formato)
   en: Pellet 3D printing (LFAM)
@@ -42,6 +67,8 @@ materials:
   en: recycled PLA
 - WASP Delta 3MT
 - Rhino
+- it: simulatore parametrico 3D nel browser
+  en: parametric 3D browser simulator
 embargo:
   it: Il progetto sarà pubblicato al termine della selezione anonima (febbraio 2027).
   en: The project will be published once the anonymous selection is over (February 2027).
