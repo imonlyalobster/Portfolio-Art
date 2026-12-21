@@ -16,6 +16,8 @@ export interface Discipline {
   group: string;
   /** Progetto la cui copertina rappresenta la sezione nella pagina Progetti. */
   coverWork?: string;
+  /** Immagine fissa per la tessera della sezione (es. il logo di un collettivo). */
+  coverImage?: { src: string; alt?: L };
 }
 
 export const DISCIPLINES = [
@@ -83,6 +85,7 @@ export const DISCIPLINES = [
   {
     id: 'rumore-b',
     group: 'together',
+    coverImage: { src: '/media/rumore-b/logo.png', alt: { it: 'Logo di rumore b', en: 'rumore b logo' } },
     label: { it: 'rumore b', en: 'rumore b' },
     intro: {
       it: 'Collettivo romagnolo nato senza saperlo una notte dell\'estate 2021, alle Cascate di Civorio, con un generatore e la voglia di stare insieme e in festa. Dal luglio 2022 ha una casa sui colli cesenati: un bar sociale dove si costruiscono impianti, si organizzano feste e si fa comunità, fuori dalle logiche di consumo della Riviera. Qui sotto, le serate organizzate dal collettivo, raccontate attraverso le loro locandine.',

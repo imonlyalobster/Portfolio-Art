@@ -11,7 +11,9 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const all = await getCollection('works');
 const pick = (id: string) => {
-  const forced = (DISCIPLINES.find((d) => d.id === id) as { coverWork?: string } | undefined)?.coverWork;
+  const disc = DISCIPLINES.find((d) => d.id === id) as { coverWork?: string; coverImage?: any } | undefined;
+  if (disc?.coverImage) return disc.coverImage;
+  const forced = disc?.coverWork;
   const f = forced && all.find((w) => w.id === forced);
   if (f) return f.data.cover;
   const list = all.filter((w) => w.data.discipline === id && !w.data.embargo);

@@ -1,0 +1,35 @@
+title:
+  it: rumore b · 31 marzo 2024
+  en: rumore b · 31 March 2024
+year: 2024
+date: '2024-03-31'
+discipline: rumore-b
+context: rumore-b
+summary:
+  it: 'La locandina più vecchia di questa raccolta, con le due sale del bar sociale: Rumore e Noord.'
+  en: 'The oldest poster in this collection, with the two rooms of the social bar: Rumore and Noord.'
+concept:
+  it: La serata del 31 marzo 2024. Nella sala Rumore Damon, Dok, Davide Lin e SR.SR.SR.; nella sala Noord Ivan e Lemethi.
+  en: The night of 31 March 2024. In the Rumore room Damon, Dok, Davide Lin and SR.SR.SR.; in the Noord room Ivan and Lemethi.
+medium:
+  it: Serata, locandina
+  en: Night, poster
+place: Colli cesenati
+credits:
+- name: rumore b
+  url: https://www.instagram.com/rumore_b_/
+- name: cadetto_lin
+  role:
+    it: grafica
+    en: graphic design
+  url: https://www.instagram.com/cadetto_lin/
+cover:
+  src: /media/rumore-b-2024-03-31/01.jpg
+gallery:
+- src: /media/rumore-b-2024-03-31/01.jpg
+links:
+- label:
+    it: Post originale
+    en: Original post
+  url: https://www.instagram.com/p/C4yVKamoYeX/
+order: 101
