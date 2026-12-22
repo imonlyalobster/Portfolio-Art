@@ -1,0 +1,72 @@
+title:
+  it: Sbirulino · un carattere nato da un filo
+  en: Sbirulino · a typeface born from a thread
+year: 2024
+date: '2024-12-20'
+discipline: workshops
+subsection: knowledge-sharing
+context: rumore-b
+featured: true
+summary:
+  it: 'Il font nato alla Temporary Printing Unit di Habitat al Magazzino Parallelo di Cesena, organizzata da rumore b: un unico filo di lana fatto girare intorno a un tavolo, tornato come carattere morbido e grezzo.'
+  en: 'The font born at Habitat’s Temporary Printing Unit at Magazzino Parallelo in Cesena, organised by rumore b: a single thread of yarn passed around a table, returned as a soft, raw typeface.'
+concept:
+  it: |-
+    Sbirulino nasce durante una sessione della T.P.U. (Temporary Printing Unit), la tipografia temporanea di Habitat, ospitata da rumore b al Magazzino Parallelo di Cesena la sera del 20 dicembre 2024.
+
+    Il punto di partenza è un solo filo di lana, passato di mano in mano intorno a un tavolo: ogni partecipante lo ha piegato, annodato e posato fino a dare forma alle lettere. Il filo è tornato indietro come un carattere morbido e grezzo, «soft-core, difficile da leggere», in cui ogni segno conserva i nodi e le curve del gesto collettivo.
+
+    Il font è libero e scaricabile dalla Tipoteca di Habitat, la raccolta di caratteri sperimentali nati dai suoi laboratori.
+  en: |-
+    Sbirulino was born during a session of the T.P.U. (Temporary Printing Unit), Habitat’s temporary print shop, hosted by rumore b at Magazzino Parallelo in Cesena on the evening of 20 December 2024.
+
+    The starting point was a single thread of yarn, passed from hand to hand around a table: each participant bent, knotted and laid it down until the letters took shape. The thread came back as a soft, raw typeface, “soft-core, hard to read”, where every glyph keeps the knots and curves of the collective gesture.
+
+    The font is free to download from Habitat’s Tipoteca, the collection of experimental typefaces born from its workshops.
+medium:
+  it: Laboratorio collettivo, filo di lana, carattere tipografico libero
+  en: Collective workshop, yarn, free typeface
+place: Magazzino Parallelo, Cesena
+event:
+  it: Temporary Printing Unit di Habitat, ospitata da rumore b · 20 dicembre 2024
+  en: Habitat’s Temporary Printing Unit, hosted by rumore b · 20 December 2024
+credits:
+- name: T.P.U. Habitat
+  url: https://habitattt.it/
+- name: rumore b
+  role:
+    it: organizzazione
+    en: organisation
+  url: https://www.instagram.com/rumore_b_/
+- name: Simone, Lia, Andrea, Isabella, Anna e Luca
+  role:
+    it: al tavolo
+    en: at the table
+cover:
+  src: /media/sbirulino-2024/01.jpg
+  alt:
+    it: "La parola «SBIRULINO» composta con il carattere: lettere fatte di un filo continuo, con nodi e anelli"
+    en: "The word “SBIRULINO” set in the typeface: letters made of one continuous thread, with knots and loops"
+gallery:
+- src: /media/sbirulino-2024/01.jpg
+- src: /media/sbirulino-2024/02.jpg
+  alt:
+    it: L'alfabeto di Sbirulino dalla A alla Z e le cifre da 0 a 9
+    en: The Sbirulino alphabet from A to Z and the digits 0 to 9
+  caption:
+    it: L'alfabeto e le cifre, composti con il font.
+    en: The alphabet and digits, set in the font.
+links:
+- label:
+    it: Sbirulino nella Tipoteca (prova e scarica il font)
+    en: Sbirulino in the Tipoteca (try and download the font)
+  url: https://habitattt.it/tipoteca/sbirulino/
+- label:
+    it: La serata al Magazzino Parallelo
+    en: The evening at Magazzino Parallelo
+  url: site:work/laboratori-magazzino-parallelo-2024
+- label:
+    it: Licenza
+    en: Licence
+  url: https://habitattt.it/license
+order: 5
