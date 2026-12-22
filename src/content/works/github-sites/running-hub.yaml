@@ -9,13 +9,13 @@ summary:
   en: 'A personal running dashboard on GitHub Pages: race calendar, training plans and analysis, with Strava data refreshed every day.'
 concept:
   it: |-
-    Un sito unico per tenere insieme gare, allenamento e analisi, al posto di app e fogli sparsi. La pagina iniziale riassume i numeri che contano: l'ultima gara con il ritmo medio, la differenza tra prima e seconda metà, i chilometri della settimana e i migliori tempi su 5 e 10 km.
+    Un sito unico per tenere insieme gare, allenamento e analisi, al posto di app e fogli sparsi. La pagina iniziale è un cruscotto: l'obiettivo della stagione con il conto alla rovescia alla prossima gara, i chilometri degli ultimi sette giorni e delle ultime settimane rispetto all'obiettivo, le sedute per tipo, le prossime gare. Sotto, l'ultima gara con il ritmo medio e i migliori tempi su 5 e 10 km.
 
     Il menù segue l'anno sportivo: Calendario, con la prossima gara e l'analisi dell'ultima; Allenamenti, con palestra e recupero; Crusher Running, con lo scouting. I grafici mostrano il ritmo chilometro per chilometro rispetto al piano di gara e i chilometri settimanali rispetto all'obiettivo.
 
     I dati arrivano da Strava: un controllo quotidiano aggiorna i file di dati nel repository e il sito, statico, si ricostruisce da lì. Ha un tema chiaro e uno scuro e una vista pensata per iPhone.
   en: |-
-    A single site that brings races, training and analysis together, instead of scattered apps and spreadsheets. The home page sums up the numbers that matter: the latest race with its average pace, the gap between first and second half, the week's distance and best times over 5 and 10 km.
+    A single site that brings races, training and analysis together, instead of scattered apps and spreadsheets. The home page is a dashboard: the season goal with a countdown to the next race, distance over the last seven days and recent weeks against the target, sessions by type, upcoming races. Below, the latest race with its average pace and best times over 5 and 10 km.
 
     The menu follows the sporting year: Calendar, with the next race and an analysis of the last; Training, with gym and recovery; Crusher Running, with scouting. Charts show pace kilometre by kilometre against the race plan, and weekly distance against the target.
 
@@ -30,8 +30,8 @@ materials:
 cover:
   src: /media/running-hub/01.jpg
   alt:
-    it: La pagina iniziale di Running Hub con i numeri dell'ultima gara e il menù laterale
-    en: The Running Hub home page with the latest race figures and the side menu
+    it: "La pagina iniziale di Running Hub, nel tema scuro: l'obiettivo di stagione, i chilometri degli ultimi sette giorni e delle ultime settimane, le sedute di allenamento"
+    en: "The Running Hub home page in the dark theme: the season goal, distance over the last seven days and recent weeks, training sessions"
 gallery:
 - src: /media/running-hub/01.jpg
 links:
