@@ -540,3 +540,7 @@ dialog.lightbox .lb-next { right: 14px; top: 50%; }
   .jroute li > div { grid-column: 2; }
   .jafter .row-item { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* Testi giustificati su tutto il sito, con sillabazione per evitare spazi larghi */
+main p, main li, .prose, .lead { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+main .meta, main .label, main .chips, main .tag, main figcaption.meta, .yearbar, .cal { text-align: left; hyphens: manual; }

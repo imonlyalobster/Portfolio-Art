@@ -116,6 +116,7 @@ export const DISCIPLINES = [
   {
     id: 'workshops',
     group: 'together',
+    coverWork: 'laboratori-magazzino-parallelo-2024',
     label: { it: 'Laboratori', en: 'Workshops' },
     intro: { it: 'Condividere il sapere e costruire insieme.', en: 'Sharing knowledge and building together.' },
     subsections: [

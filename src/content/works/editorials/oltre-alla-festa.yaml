@@ -8,8 +8,8 @@ status: forthcoming
 featured: true
 order: 1
 summary:
-  it: 'Articolo di rumore b selezionato per roots§routes n. 53, «§AFTER PARTY» (anno XVII, gennaio–aprile 2027): una bozza di manifesto in cinque punti sul fare festa fuori dai circuiti commerciali, con un video da ascoltare a volume alto.'
-  en: 'An article by rumore b selected for roots§routes no. 53, "§AFTER PARTY" (year XVII, January–April 2027): a draft manifesto in five points on partying outside commercial circuits, with a video to be listened to at high volume.'
+  it: 'Articolo di rumore b selezionato per roots§routes n. 53, «§AFTER PARTY» (anno XVII, gennaio–aprile 2027), diventato anche una zine da stampare: una bozza di manifesto in cinque punti sul fare festa fuori dai circuiti commerciali, con un video da ascoltare a volume alto.'
+  en: 'An article by rumore b selected for roots§routes no. 53, "§AFTER PARTY" (year XVII, January–April 2027), also turned into a print-ready zine: a draft manifesto in five points on partying outside commercial circuits, with a video to be listened to at high volume.'
 concept:
   it: 'Il contesto. roots§routes è una rivista di ricerca sulle arti e le culture visive. Per il numero 53, «§AFTER PARTY», a cura di Alessia Prati e Alessandro Tollari, la redazione ha cercato contributi su cosa resta dopo la festa e chiesto anche una parte audio o video capace di far sentire un modo di far festa. rumore b ha risposto come collettivo, la proposta è stata selezionata e l''articolo è stato consegnato il 21 dicembre 2026, in italiano e in inglese.
 
@@ -71,6 +71,16 @@ credits:
   url: https://www.roots-routes.org/
 downloads:
 - label:
+    it: zine in italiano, da stampare (PDF, A4 fronte-retro)
+    en: zine in Italian, print-ready (PDF, A4 duplex)
+  file: /docs/Oltre-alla-festa_rumore-b_zine_12-2026_IT_A4-fronte-retro.pdf
+  lang: it
+- label:
+    it: zine in inglese, da stampare (PDF, A4 fronte-retro)
+    en: zine in English, print-ready (PDF, A4 duplex)
+  file: /docs/Beyond-the-party_rumore-b_zine_12-2026_EN_A4-duplex.pdf
+  lang: en
+- label:
     it: articolo in italiano (PDF)
     en: article in Italian (PDF)
   file: /docs/Oltre-alla-festa_rumore-b_roots-routes-53_IT.pdf
@@ -81,17 +91,35 @@ downloads:
   file: /docs/Beyond-the-party_rumore-b_roots-routes-53_EN.pdf
   lang: en
 cover:
-  src: /media/oltre-alla-festa/preambolo.jpg
-  focus: top
+  src: /media/oltre-alla-festa/zine/ita-01.jpg
   alt:
-    it: Prima pagina dell'articolo «Oltre alla festa», il preambolo
-    en: First page of the article "Beyond the Party", the preamble
+    it: "La zine «Oltre alla festa» aperta: in copertina il titolo a tutta pagina, sul retro la presentazione di rumore b e la frase «Non documentiamo le nostre feste»"
+    en: "The zine “Oltre alla festa” laid open: the full-page title on the cover, rumore b’s introduction and the line “We don’t document our parties” on the back"
 gallery:
 - src: https://player.vimeo.com/video/1256917438?title=0&byline=0&portrait=0&dnt=1
   kind: embed
   caption:
     it: '«Ascoltare rumore»: il video su Assalto Sonoro III (19 dicembre 2026) che accompagna l''articolo. Da ascoltare a volume alto.'
     en: '"Listening to rumore": the video on Assalto Sonoro III (19 December 2026) that accompanies the article. Listen at high volume.'
+- src: /media/oltre-alla-festa/zine/ita-01.jpg
+  caption:
+    it: 'La zine stampata in A4 fronte-retro: dodici fogli, da piegare a metà.'
+    en: 'The zine printed on A4 duplex: twelve sheets, to fold in half.'
+- src: /media/oltre-alla-festa/zine/ita-02.jpg
+- src: /media/oltre-alla-festa/zine/ita-03.jpg
+- src: /media/oltre-alla-festa/zine/ita-04.jpg
+- src: /media/oltre-alla-festa/zine/ita-05.jpg
+- src: /media/oltre-alla-festa/zine/ita-06.jpg
+- src: /media/oltre-alla-festa/zine/ita-07.jpg
+- src: /media/oltre-alla-festa/zine/ita-08.jpg
+- src: /media/oltre-alla-festa/zine/ita-09.jpg
+- src: /media/oltre-alla-festa/zine/ita-10.jpg
+- src: /media/oltre-alla-festa/zine/ita-11.jpg
+- src: /media/oltre-alla-festa/zine/ita-12.jpg
+- src: /media/oltre-alla-festa/zine/eng-01.jpg
+  caption:
+    it: La versione inglese, «Beyond the Party».
+    en: The English version, “Beyond the Party”.
 - src: /media/oltre-alla-festa/01.jpg
   caption:
     it: 'Immagine 1 – Rifugio del Lupo. Foto: rumore b'
