@@ -10,7 +10,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { SITE } from '../data/site';
 import { ACTIVE_LOCALES, LOCALE_NAMES, BASE, asset, href, tr, ui, type Locale } from '../i18n';
-import { PROJECT_DISCIPLINES as DISCIPLINES, GROUPS } from '../data/disciplines';
+import { PROJECT_DISCIPLINES as DISCIPLINES } from '../data/disciplines';
 import { getCollection } from 'astro:content';
 
 interface Props { lang: Locale; title?: string; description?: string; section?: string; discipline?: string; sub?: string; page?: string }
@@ -20,50 +20,17 @@ const desc = description ?? SITE.tagline[lang as 'it' | 'en'] ?? SITE.tagline.en
 
 // percorso della stessa pagina nelle altre lingue
 const rest = Astro.url.pathname.slice(BASE.length).replace(/^[a-z]{2}\//, '');
-// Primo livello: cinque voci, in ordine di priorità (lavoro fatto → suono → futuro → passato → chi sono)
-const nav = [
-  { key: 'works', path: 'works' },
-  { key: 'radio', path: 'radio' },
-  { key: 'research', path: 'research' },
-  { key: 'archive', path: 'archive' },
-  { key: 'about', path: 'about' },
-] as const;
-
-// Secondo e terzo livello dei Progetti: gruppi → discipline → sottosezioni (solo quelle con contenuti)
+// Navigazione: un solo albero per il menù ad anelli (computer) e a livelli (telefono)
+import RadialMenu from '../components/RadialMenu.astro';
+import { buildNav, currentPath } from '../lib/nav';
 const works = await getCollection('works');
-const tree = GROUPS.map((g) => ({
-  ...g,
-  items: DISCIPLINES.filter((d) => d.group === g.id).map((d) => {
-    const list = works.filter((w) => w.data.discipline === d.id);
-    const archived = list.filter((w) => w.data.archive).length;
-    return {
-      ...d,
-      n: list.length - archived,
-      archived,
-      subs: d.subsections.map((s) => ({ ...s, n: list.filter((w) => w.data.subsection === s.id && !w.data.archive).length })).filter((s) => s.n > 0),
-    };
-  }),
-}));
-const numberOf = (id: string) => String(DISCIPLINES.findIndex((d) => d.id === id) + 1).padStart(2, '0');
+const navTree = buildNav(lang, works, SITE.name);
+const navCurrent = currentPath(lang, { section, discipline, sub, page });
+const isHome = !section && !page;
 // Barra laterale del filtro per anno: tutti gli anni dei progetti (fotografia esclusa)
 import { yearsOf } from '../lib/years';
 const projectIds = new Set(DISCIPLINES.map((d) => d.id));
 const allYears = [...new Set(works.filter((w) => projectIds.has(w.data.discipline)).flatMap((w) => yearsOf(w.data.year)))].sort((a, b) => b - a);
-const current = tree.flatMap((g) => g.items).find((d) => d.id === discipline);
-
-// sottomenù delle altre sezioni
-const subMenus: Record<string, { key: string; path: string; label: string }[]> = {
-  research: [
-    { key: 'research', path: 'research', label: ui('research', lang) },
-    { key: 'furniture', path: 'research/furniture', label: ui('furniture', lang) },
-    { key: 'japan', path: 'research/japan', label: ui('japan', lang) },
-  ],
-  about: [
-    { key: 'about', path: 'about', label: ui('about', lang) },
-    { key: 'recognitions', path: 'recognitions', label: ui('recognitions', lang) },
-    { key: 'contact', path: 'contact', label: ui('contact', lang) },
-  ],
-};
 ---
 <!doctype html>
 <html lang={lang} data-dir={SITE.theme}>
@@ -93,17 +60,13 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={href(lang)}>{SITE.name}</a>
-        <nav class="nav" aria-label="Main">
-          {nav.map((n) => (
-            <a href={href(lang, n.path)} aria-current={section === n.key ? 'page' : undefined}>{ui(n.key, lang)}</a>
-          ))}
-        </nav>
+        <noscript><nav class="nav" aria-label="Main">{navTree.children?.map((n) => <a href={n.href}>{n.label}</a>)}</nav></noscript>
         <div class="tools">
           <button type="button" class="tool" data-ambient-toggle aria-pressed="false" aria-label={lang === 'it' ? 'Musica di sottofondo' : 'Background music'} title={lang === 'it' ? 'Musica di sottofondo' : 'Background music'}>♪</button>
           <button type="button" class="tool" data-mode-toggle aria-label={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'} title={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'}>◐</button>
           {SITE.SHOW_DEVICE_PREVIEW && <button type="button" class="tool" data-device-open aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'} title={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>▯</button>}
         </div>
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">{lang === 'it' ? 'Menù' : 'Menu'}</button>
+        {!isHome && <button type="button" class="menu-btn" data-rmenu-open aria-haspopup="dialog" aria-expanded="false">{lang === 'it' ? 'Menù' : 'Menu'}</button>}
         <div class="langs">
           {ACTIVE_LOCALES.map((l) => (
             <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>
@@ -112,94 +75,7 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
       </div>
     </header>
 
-    <nav id="mobile-menu" class="mobile-menu" aria-label={lang === 'it' ? 'Menù' : 'Menu'} hidden>
-      <ul class="tree">
-        <li>
-          <a href={href(lang, 'works')} aria-current={section === 'works' && !discipline ? 'page' : undefined}>{ui('works', lang)}</a>
-          {tree.map((g) => (
-            <div class="grp">
-              <p class="label">{tr(g.label, lang)}</p>
-              <ul>
-                {g.items.map((d) => (
-                  <li>
-                    <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id && !sub ? 'page' : undefined}><span class="meta">{numberOf(d.id)}</span> {tr(d.label, lang)} <span class="meta">{d.n || ''}</span></a>
-                    {(d.subs.length > 1 || d.archived > 0) && (
-                      <ul class="leaf">
-                        {d.archived > 0 && <li><a href={href(lang, `works/${d.id}`) + '#archive'}>{ui('archive', lang)} <span class="meta">{d.archived}</span></a></li>}
-                        {d.subs.length > 1 && d.subs.map((x) => <li><a href={href(lang, `works/${d.id}`) + `#${x.id}`} aria-current={discipline === d.id && sub === x.id ? 'page' : undefined}>{tr(x.label, lang)} <span class="meta">{x.n}</span></a></li>)}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </li>
-        <li><a href={href(lang, 'radio')} aria-current={section === 'radio' ? 'page' : undefined}>{ui('radio', lang)}</a></li>
-        <li>
-          <a href={href(lang, 'research')} aria-current={section === 'research' && page !== 'furniture' && page !== 'japan' ? 'page' : undefined}>{ui('research', lang)}</a>
-          <ul><li><a href={href(lang, 'research/furniture')} aria-current={page === 'furniture' ? 'page' : undefined}>{ui('furniture', lang)}</a></li><li><a href={href(lang, 'research/japan')} aria-current={page === 'japan' ? 'page' : undefined}>{ui('japan', lang)}</a></li></ul>
-        </li>
-        <li><a href={href(lang, 'archive')} aria-current={section === 'archive' ? 'page' : undefined}>{ui('archive', lang)}</a></li>
-        <li>
-          <a href={href(lang, 'about')} aria-current={section === 'about' && (!page || page === 'about') ? 'page' : undefined}>{ui('about', lang)}</a>
-          <ul>
-            <li><a href={href(lang, 'recognitions')} aria-current={page === 'recognitions' ? 'page' : undefined}>{ui('recognitions', lang)}</a></li>
-            <li><a href={href(lang, 'contact')} aria-current={page === 'contact' ? 'page' : undefined}>{ui('contact', lang)}</a></li>
-          </ul>
-        </li>
-      </ul>
-      <p class="langs-m" style="display:flex;gap:14px;margin-top:20px;font-family:var(--font-meta);font-size:13px">
-        {ACTIVE_LOCALES.map((l) => <a href={`${BASE}${l}/${rest}`} aria-current={l === lang ? 'true' : 'false'} hreflang={l}>{LOCALE_NAMES[l]}</a>)}
-      </p>
-    </nav>
-
-    {section === 'works' && (
-      <nav class="subnav" aria-label={ui('works', lang)}>
-        <div class="wrap level2 groups">
-          <a href={href(lang, 'works')} aria-current={!discipline ? 'page' : undefined}>{ui('all', lang)}</a>
-          {tree.map((g) => {
-            const here = g.items.find((d) => d.id === discipline);
-            return (
-              <details class="dd" data-dd>
-                <summary aria-current={here ? 'true' : undefined}>
-                  {tr(g.label, lang)}{here && <span class="here"> · {numberOf(here.id)} {tr(here.label, lang)}</span>} <span class="caret">▾</span>
-                </summary>
-                <div class="dd-panel">
-                  {g.items.map((d) => (
-                    <div class="dd-item">
-                      <a href={href(lang, `works/${d.id}`)} aria-current={discipline === d.id ? 'page' : undefined}>
-                        <span class="num">{numberOf(d.id)}</span> {tr(d.label, lang)} <span class="meta">{d.n || ''}</span>
-                      </a>
-                      {(d.subs.length > 1 || d.archived > 0) && (
-                        <ul>
-                          {d.archived > 0 && <li><a href={href(lang, `works/${d.id}`) + '#archive'}>{ui('archive', lang)} <span class="meta">{d.archived}</span></a></li>}
-                          {d.subs.length > 1 && d.subs.map((x) => <li><a href={href(lang, `works/${d.id}`) + `#${x.id}`}>{tr(x.label, lang)} <span class="meta">{x.n}</span></a></li>)}
-                        </ul>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </details>
-            );
-          })}
-        </div>
-        {current && (current.subs.length > 1 || current.archived > 0) && (
-          <div class="wrap level3">
-            <span class="label">↳ {tr(current.label, lang)}</span>
-            {current.archived > 0 && <a href={href(lang, `works/${current.id}`) + '#archive'} data-hash="archive">{ui('archive', lang)} · {current.archived}</a>}
-            {current.subs.length > 1 && current.subs.map((x) => <a href={href(lang, `works/${current.id}`) + `#${x.id}`} data-hash={x.id} aria-current={sub === x.id ? 'page' : undefined}>{tr(x.label, lang)} · {x.n}</a>)}
-          </div>
-        )}
-      </nav>
-    )}
-    {section && subMenus[section] && (
-      <nav class="subnav" aria-label={ui(section as any, lang)}>
-        <div class="wrap level2">
-          {subMenus[section].map((m) => <a href={href(lang, m.path)} aria-current={(page ?? section) === m.key ? 'page' : undefined}>{m.label}</a>)}
-        </div>
-      </nav>
-    )}
+    {!isHome && <RadialMenu tree={navTree} current={navCurrent} lang={lang} mode="overlay" />}
 
     <main><slot /></main>
 
@@ -291,22 +167,9 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
       });
       sync();
 
-      // Tendine dei gruppi: una aperta alla volta, si chiudono cliccando fuori o con Esc
-      const dds = [...document.querySelectorAll<HTMLDetailsElement>('[data-dd]')];
-      dds.forEach((d) => d.addEventListener('toggle', () => { if (d.open) dds.forEach((o) => o !== d && (o.open = false)); }));
-      document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('[data-dd]')) dds.forEach((o) => (o.open = false)); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dds.forEach((o) => (o.open = false)); });
-
-      // Menù su schermi piccoli: albero delle sezioni a tutta pagina
-      const mbtn = document.querySelector<HTMLButtonElement>('.menu-btn');
-      const mmenu = document.getElementById('mobile-menu');
-      mbtn?.addEventListener('click', () => {
-        const open = mbtn.getAttribute('aria-expanded') !== 'true';
-        mbtn.setAttribute('aria-expanded', String(open));
-        if (mmenu) mmenu.hidden = !open;
-        document.body.classList.toggle('menu-open', open);
-      });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mbtn?.getAttribute('aria-expanded') === 'true') mbtn.click(); });
+      // Menù concentrico ad anelli / a livelli
+      import { initRadialMenus } from '../scripts/radial';
+      initRadialMenus();
 
       // Ingrandimento: un clic su un'immagine di un progetto la apre intera, senza ritagli
       const lb = document.querySelector<HTMLDialogElement>('dialog.lightbox');

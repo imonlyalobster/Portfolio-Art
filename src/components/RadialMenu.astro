@@ -1,0 +1,50 @@
+---
+/**
+ * Menù concentrico ad anelli (computer) e a livelli (telefono), dallo stesso albero.
+ * mode="embedded": sempre visibile (Home). mode="overlay": dentro un dialogo a tutto schermo.
+ */
+import type { NavNode } from '../lib/nav';
+import type { Locale } from '../i18n';
+interface Props { tree: NavNode; current: string[]; lang: Locale; mode: 'embedded' | 'overlay' }
+const { tree, current, lang, mode } = Astro.props;
+const it = lang === 'it';
+const ui = {
+  menu: it ? 'Menù' : 'Menu',
+  open: it ? 'Apri' : 'Open',
+  go: it ? 'apri →' : 'open →',
+  home: it ? 'Home' : 'Home',
+  back: it ? 'Indietro' : 'Back',
+};
+const hint = it
+  ? 'Passa sopra o clicca una voce per aprire il livello successivo; clicca di nuovo per andare alla pagina. Tastiera: frecce destra e sinistra tra le voci, Invio o freccia giù per aprire, Esc o freccia su per tornare indietro.'
+  : 'Hover or click an item to open the next level; click again to go to the page. Keyboard: left and right arrows move between items, Enter or down arrow opens, Esc or up arrow goes back.';
+---
+{mode === 'overlay' ? (
+  <dialog class="rm-dialog" aria-label={ui.menu}>
+    <button type="button" class="tool rm-close" data-rmenu-close aria-label={it ? 'Chiudi il menù' : 'Close menu'}>✕</button>
+    <div class="rmenu" data-rmenu data-mode="overlay">
+      <div class="rm-radial"></div>
+      <nav class="rm-drill" aria-label={ui.menu}></nav>
+      <p class="rm-hint meta">{hint}</p>
+      <script type="application/json" set:html={JSON.stringify({ tree, current, ui })} />
+    </div>
+  </dialog>
+) : (
+  <div class="rmenu" data-rmenu data-mode="embedded">
+    <div class="rm-radial"></div>
+    <nav class="rm-drill" aria-label={ui.menu}></nav>
+    <ul class="rm-fallback">
+      {tree.children?.map((a) => (
+        <li><a href={a.href}>{a.label}</a>
+          {a.children && <ul>{a.children.map((b) => (
+            <li><a href={b.href}>{b.label}</a>
+              {b.children && <ul>{b.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>}
+            </li>
+          ))}</ul>}
+        </li>
+      ))}
+    </ul>
+    <p class="rm-hint meta">{hint}</p>
+    <script type="application/json" set:html={JSON.stringify({ tree, current, ui })} />
+  </div>
+)}
