@@ -1,0 +1,29 @@
+---
+/** Mappa radiale della navigazione (solo computer). mode="embedded" in Home, "overlay" nel dialogo. */
+import type { NavNode } from '../lib/nav';
+import type { Locale } from '../i18n';
+interface Props { tree: NavNode; current: string[]; lang: Locale; mode: 'embedded' | 'overlay' }
+const { tree, current, lang, mode } = Astro.props;
+const it = lang === 'it';
+const ui = { open: it ? 'Apri' : 'Open', go: it ? 'apri →' : 'open →', home: 'Home' };
+const hint = it
+  ? 'Passa sopra un nodo per aprire il suo insieme, clicca per fissarlo, clicca di nuovo per andare alla pagina. Tastiera: frecce per muoverti, Invio per aprire, Esc per chiudere un livello.'
+  : 'Hover a node to open its set, click to pin it, click again to go to the page. Keyboard: arrows to move, Enter to open, Esc to close a level.';
+const data = JSON.stringify({ tree, current, ui });
+---
+{mode === 'overlay' ? (
+  <dialog class="nm-dialog" aria-label={it ? 'Mappa del sito' : 'Site map'}>
+    <button type="button" class="tool nm-close" data-navmap-close aria-label={it ? 'Chiudi' : 'Close'}>✕</button>
+    <div class="navmap" data-navmap>
+      <div class="nm-host"></div>
+      <p class="nm-hint meta">{hint}</p>
+      <script type="application/json" set:html={data} />
+    </div>
+  </dialog>
+) : (
+  <div class="navmap" data-navmap hidden>
+    <div class="nm-host"></div>
+    <p class="nm-hint meta">{hint}</p>
+    <script type="application/json" set:html={data} />
+  </div>
+)}

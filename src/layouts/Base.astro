@@ -49,6 +49,12 @@ const numberOf = (id: string) => String(DISCIPLINES.findIndex((d) => d.id === id
 import { yearsOf } from '../lib/years';
 const projectIds = new Set(DISCIPLINES.map((d) => d.id));
 const allYears = [...new Set(works.filter((w) => projectIds.has(w.data.discipline)).flatMap((w) => yearsOf(w.data.year)))].sort((a, b) => b - a);
+// Mappa radiale (in aggiunta ai menù esistenti, solo su computer)
+import NavMap from '../components/NavMap.astro';
+import { buildNav, currentPath } from '../lib/nav';
+const navTree = buildNav(lang, works, SITE.name);
+const navCurrent = currentPath(lang, { section, discipline, sub, page });
+const isHome = !section && !page;
 const current = tree.flatMap((g) => g.items).find((d) => d.id === discipline);
 
 // sottomenù delle altre sezioni
@@ -99,6 +105,7 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
           ))}
         </nav>
         <div class="tools">
+          {!isHome && <button type="button" class="tool nm-open" data-navmap-open aria-haspopup="dialog" aria-expanded="false" aria-label={lang === 'it' ? 'Mappa del sito' : 'Site map'} title={lang === 'it' ? 'Mappa del sito' : 'Site map'}>◎</button>}
           <button type="button" class="tool" data-ambient-toggle aria-pressed="false" aria-label={lang === 'it' ? 'Musica di sottofondo' : 'Background music'} title={lang === 'it' ? 'Musica di sottofondo' : 'Background music'}>♪</button>
           <button type="button" class="tool" data-mode-toggle aria-label={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'} title={lang === 'it' ? 'Tema chiaro/scuro' : 'Light/dark theme'}>◐</button>
           {SITE.SHOW_DEVICE_PREVIEW && <button type="button" class="tool" data-device-open aria-label={lang === 'it' ? 'Vista per dispositivo' : 'Device view'} title={lang === 'it' ? 'Vista per dispositivo' : 'Device view'}>▯</button>}
@@ -201,6 +208,7 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
       </nav>
     )}
 
+    {!isHome && <NavMap tree={navTree} current={navCurrent} lang={lang} mode="overlay" />}
     <main><slot /></main>
 
     <aside class="yearbar" data-yearbar hidden aria-label={lang === 'it' ? 'Filtra per anno' : 'Filter by year'}>
@@ -278,7 +286,9 @@ const subMenus: Record<string, { key: string; path: string; label: string }[]> =
 
     <script>
       import { initAmbient } from '../scripts/ambient';
+      import { initNavMaps } from '../scripts/navmap';
       initAmbient();
+      initNavMaps();
       const root = document.documentElement;
       const sw = document.querySelector('.theme-switch');
       const sync = () => sw?.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === root.dataset.dir)));
