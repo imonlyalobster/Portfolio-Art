@@ -12,20 +12,27 @@ const { lang } = Astro.props as { lang: Locale };
   <section class="hero wrap"><h1>{ui('about', lang)}</h1></section>
   <section class="wrap work-layout">
     <div class="prose">
-      <p class="label">{ui('bio', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
+      <p class="label">{ui('bio', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'bozza' : 'draft'}</span></p>
       {lang === 'it' ? (
         <>
-          <p>Mattia Piraccini è un artista multidisciplinare. Il suo lavoro attraversa installazione, luce e suono, codice, pittura, fotografia e fabbricazione. Con il collettivo rumore b realizza installazioni fisiche e digitali, curandone concept, sviluppo tecnico, suono, luce e allestimento.</p>
-          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
-          <p>Il filo conduttore, da mettere in parole a partire dalle opere.</p>
+          <p>Mattia Piraccini (1997) è un artista multidisciplinare. Esplora le forme dell'arte visiva, dalla pittura alla fotografia fino al disegno generativo in Processing, e insieme la dimensione materica e funzionale degli oggetti: impianti sonori, installazioni, arredi, prototipi stampati in 3D. Con il collettivo romagnolo rumore b cura concept, sviluppo tecnico, suono, luce e allestimento di feste, cortei sonori e installazioni che si costruiscono insieme alla comunità.</p>
+          <p>Di formazione e di mestiere viene da un'altra parte: dopo gli studi in ingegneria gestionale, culture moderne e management dell'innovazione, da sei anni lavora come consulente di strategia IT nei servizi finanziari, tra architetture di sistemi, dati, automazione, sicurezza e governo dei fornitori. Da questo lavoro porta nella pratica artistica un modo di pensare per sistemi, flussi e moduli, e l'abitudine a progettare strutture che reggano nel tempo e si possano smontare, capire e ricomporre.</p>
+          <p>Il filo che tiene insieme le due cose è la reversibilità: preferisce materiali ed elementi che non chiudono il loro significato in un solo uso. Una cassa che diventa seduta, un carro che torna officina, plastica riciclata che può essere rifusa, legno e metallo di recupero assemblati a secco.</p>
+          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'bozza' : 'draft'}</span></p>
+          <p>Lavoro su oggetti e spazi che si possono attraversare, ascoltare, usare e poi rimettere in circolo. Mi interessa il momento in cui una forma cambia funzione senza perdere la sua storia: un impianto audio costruito a mano per una festa, che poi diventa arredo; una scultura che è anche cassa di risonanza; un font nato da un filo di lana passato tra le mani di sei persone. Progetto pensando a come le cose verranno smontate, prima ancora di come verranno montate, e cerco materiali che lo permettano.</p>
+          <p>Negli ultimi anni questa ricerca si è spostata verso il legno, il metallo, il cemento e la plastica riciclata, e verso la luce e il suono come materiali dello spazio. Il prossimo passo è imparare dai mestieri, in Giappone e poi in Europa, per dare a queste idee una mano più precisa.</p>
         </>
       ) : (
         <>
-          <p>Mattia Piraccini is a multidisciplinary artist working across installation, light and sound, code, painting, photography and fabrication. With the collective rumore b he creates physical and digital installations, handling concept, technical development, sound, light and set-up.</p>
-          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'da scrivere' : 'to be written'}</span></p>
-          <p>The common thread, to be put into words starting from the works.</p>
+          <p>Mattia Piraccini (1997) is a multidisciplinary artist. He explores the forms of visual art, from painting and photography to generative drawing in Processing, alongside the material and functional side of objects: sound systems, installations, furniture, 3D-printed prototypes. With the Romagna-based collective rumore b he handles concept, technical development, sound, light and set-up for parties, sound parades and installations built together with the community.</p>
+          <p>By training and by trade he comes from elsewhere: after studying management engineering, modern cultures and innovation management, he has spent six years as an IT strategy consultant in financial services, working on system architecture, data, automation, security and vendor governance. From this work he brings into his practice a way of thinking in systems, flows and modules, and the habit of designing structures that last and can be taken apart, understood and put back together.</p>
+          <p>What holds the two together is reversibility: he favours materials and elements that do not lock their meaning into a single use. A speaker cabinet that becomes a seat, a float that turns back into a workshop, recycled plastic that can be melted down again, reclaimed wood and metal joined without glue.</p>
+          <p class="label">{ui('statement', lang)} · <span class="placeholder-badge">{lang === 'it' ? 'bozza' : 'draft'}</span></p>
+          <p>I work on objects and spaces that can be walked through, listened to, used and then put back into circulation. I am interested in the moment a form changes function without losing its history: a hand-built sound system for a party that later becomes furniture; a sculpture that is also a resonating cabinet; a typeface born from a thread of yarn passed between six pairs of hands. I design thinking about how things will be taken apart before how they will be assembled, and I look for materials that allow it.</p>
+          <p>In recent years this research has moved towards wood, metal, concrete and recycled plastic, and towards light and sound as materials of space. The next step is to learn from the crafts, in Japan and then in Europe, to give these ideas a more precise hand.</p>
         </>
       )}
+      <p class="meta" style="margin-top:24px">{lang === 'it' ? 'Profilo professionale' : 'Professional profile'}: <a href="https://imonlyalobster.github.io/Portfolio-2027/">{lang === 'it' ? 'portfolio tecnico, strategia IT nei servizi finanziari' : 'technical portfolio, IT strategy in financial services'} →</a></p>
     </div>
     <aside>
       <div class="ph" style="aspect-ratio:4/5"><span>ritratto</span></div>

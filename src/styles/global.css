@@ -591,3 +591,10 @@ main .meta, main .label, main .chips, main .tag, main figcaption.meta, .yearbar,
 .nm-band { stroke-width: 34; stroke-opacity: .09; }
 .nm-dialog { background: var(--bg); }
 .nm-dialog::backdrop { background: var(--bg); }
+
+/* mappa: inquadratura larga che segue i nodi; testo giustificato sulla stessa larghezza */
+.nm-host { width: 100%; }
+.nm-svg { width: 100%; max-width: none; aspect-ratio: 2.2 / 1; }
+.nm-dialog .nm-svg { width: 100%; height: calc(100vh - 170px); aspect-ratio: auto; }
+.nm-hint { max-width: none; width: 100%; text-align: justify; text-align-last: left; margin: 14px 0 0; }
+.navmap { margin-bottom: 56px; }

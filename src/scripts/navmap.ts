@@ -51,7 +51,38 @@ function mapMenu(host: HTMLElement, root: Node, current: string[], ui: Record<st
   let path: Node[] = [...pinned];
   let tIn = 0, tOut = 0;
 
-  const svg = svgEl('svg', { viewBox: `${-VB} ${-VB * 0.86} ${VB * 2} ${VB * 1.72}`, class: 'nm-svg', role: 'presentation' });
+  const svg = svgEl('svg', { viewBox: `${-VB} ${-VB / 2} ${VB * 2} ${VB}`, class: 'nm-svg', role: 'presentation', preserveAspectRatio: 'xMidYMid meet' });
+  // inquadratura che segue i nodi visibili, con una transizione morbida
+  let vb = [-VB, -VB / 2, VB * 2, VB];
+  let lastAll: Pos[] = [];
+  new ResizeObserver(() => lastAll.length && fit(lastAll)).observe(svg);
+  let raf = 0;
+  const fit = (all: Pos[]) => {
+    const box = svg.getBoundingClientRect();
+    const aspect = box.width && box.height ? box.width / box.height : 2;
+    let x0 = -70, x1 = 70, y0 = -70, y1 = 70;
+    all.forEach((p) => {
+      const w = (p.node.label.length + 3) * (p.level === 1 ? 10.5 : 8) + 24;
+      const c = Math.cos(rad(p.angle));
+      const lx0 = c > 0.15 ? p.x - 16 : c < -0.15 ? p.x - w : p.x - w / 2;
+      const lx1 = c > 0.15 ? p.x + w : c < -0.15 ? p.x + 16 : p.x + w / 2;
+      x0 = Math.min(x0, lx0); x1 = Math.max(x1, lx1); y0 = Math.min(y0, p.y - 34); y1 = Math.max(y1, p.y + 34);
+    });
+    let w = Math.max(x1 - x0, 900), h = Math.max(y1 - y0, 420);
+    if (w / h < aspect) w = h * aspect; else h = w / aspect;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const target = [cx - w / 2, cy - h / 2, w, h];
+    cancelAnimationFrame(raf);
+    if (still()) { vb = target; svg.setAttribute('viewBox', vb.map(f).join(' ')); return; }
+    const from = [...vb], t0 = performance.now(), dur = 520;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      vb = from.map((v, i) => v + (target[i] - v) * e);
+      svg.setAttribute('viewBox', vb.map(f).join(' '));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
   const gBands = svgEl('g', { class: 'nm-bands' });
   const gLinks = svgEl('g', { class: 'nm-links' });
   const gNodes = svgEl('g', { class: 'nm-nodes' });
@@ -172,6 +203,7 @@ function mapMenu(host: HTMLElement, root: Node, current: string[], ui: Record<st
       if (current[current.length - 1] === id) g.setAttribute('aria-current', 'page'); else g.removeAttribute('aria-current');
     });
     setCenter();
+    lastAll = all; fit(all);
     if (focusId) gNodes.querySelector<SVGAElement>(`.nm-node[data-id="${focusId}"]`)?.focus();
   };
 
